@@ -336,6 +336,50 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .ghead{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
 .ghead h2{margin:0}
 .gback{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(14,42,54,.1);font-size:20px;font-weight:700;color:var(--acc)}
+/* ---- Réglages gains ---- */
+.gcfg{background:#fff;border-radius:20px;padding:14px;margin-top:12px;box-shadow:0 6px 22px rgba(14,42,54,.08)}
+.gcfg h4{font-family:var(--disp);font-size:15px;margin:0 0 10px}
+.gcrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.gcrow label{font-size:12px;font-weight:700;color:var(--mut);display:block}
+.gcrow input[type=number]{margin-top:4px}
+.gcsw{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:14px;cursor:pointer}
+.gcsw input{width:22px;height:22px;accent-color:var(--coral);margin:0}
+.gcrow input:disabled{opacity:.35}
+.gcroue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gcroue input{text-align:center;padding:10px 4px}
+.gcbtns{display:flex;gap:8px;margin-top:10px}.gcbtns button{flex:1;padding:10px;border-radius:999px;background:var(--surf2);font-weight:700}
+/* ---- PFC / Pendu / Roue ---- */
+.gt-pfc{background:linear-gradient(150deg,#6A4FB3,#9A7FE0)}
+.gt-pd{background:linear-gradient(150deg,#B7652B,#E39B1B)}
+.gt-roue{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(120deg,#D94A6A,#F2603F 60%,#E39B1B)}
+.gt-roue .gtx{flex:1}.gt-roue .gs{margin:0}
+.gi svg{width:34px;height:34px}
+.gpd{font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:2px}
+.pfsc{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 12px}
+.pfsc div{text-align:center;min-width:90px}.pfsc small{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.pfsc b{font-family:var(--disp);font-size:40px;line-height:1.1}.pfsc span{font-family:var(--disp);font-size:24px;color:var(--mut)}
+.pfrev{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 22px rgba(14,42,54,.08)}
+.pfrev div{text-align:center}.pfrev svg{width:64px;height:64px}.pfrev small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.pfrev b{font-family:var(--disp);font-size:13px;text-align:center;color:var(--mut)}
+.pfch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pfch button{background:#fff;border-radius:22px;padding:14px 6px 10px;box-shadow:0 6px 18px rgba(14,42,54,.1);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;transition:transform .1s}
+.pfch button:active{transform:scale(.94)}.pfch svg{width:62px;height:62px}
+.pdtop{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 6px 22px rgba(14,42,54,.08)}
+.pdsvg{width:110px;height:110px;flex:none}
+.pderr{font-weight:700;color:var(--mut);margin-top:6px}.pderr b{font-family:var(--disp);font-size:30px;color:var(--coral)}
+.pdmot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:16px 0 14px}
+.pdmot span{display:flex;gap:3px}
+.pdmot i{font-style:normal;width:var(--w,26px);height:36px;border-bottom:3px solid var(--acc);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:calc(var(--w,26px) * .8)}
+.pdmot i.v{border-color:#B9C5CA}
+.pdkb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pdkb button{height:46px;border-radius:12px;background:#fff;font-family:var(--disp);font-weight:800;font-size:17px;box-shadow:0 2px 8px rgba(14,42,54,.08)}
+.pdkb button.ok{background:var(--teal);color:#fff;opacity:1}.pdkb button.ko{background:#FDE7E1;color:var(--coral);opacity:1}
+#shPFC .pos,#shPD .pos,#wRoue .pos{color:var(--teal)}#shPFC .neg,#shPD .neg,#wRoue .neg{color:var(--coral)}
+.rwrap{position:relative;width:min(100%,320px);margin:4px auto 6px}
+.rwrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(14,42,54,.2))}
+#roueG{transform-origin:150px 150px}
+.rptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--txt);z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+#roueTxt{text-align:center}
 /* ---- Flip 7 ---- */
 .x7hero{background:linear-gradient(150deg,#0B5E7E,#1A86A6);color:#fff;border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 10px 24px rgba(11,94,126,.25)}
 .x7top{display:flex;align-items:center;gap:12px}
@@ -443,6 +487,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <div id="wHub">
       <h2>Jeux</h2>
       <div class="hub">
+        <button class="gt gt-roue" data-g="roue">
+          <span class="gi"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7L8.7 31.3" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span>
+          <span class="gtx"><b>Roue de l’infortune</b><small>Un tour gratuit par jour</small></span>
+          <span class="gs" id="hubRoue"></span>
+        </button>
         <button class="gt gt-pc" data-g="pc">
           <span class="gi"><span class="gq">?</span></span>
           <span class="gtx"><b>Pour combien ?</b><small>Défie un collègue, le hasard décide</small></span>
@@ -458,6 +507,16 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
           <span class="gtx"><b>Bataille navale</b><small>Coule la flotte adverse</small></span>
           <span class="gs" id="hubBN"></span>
         </button>
+        <button class="gt gt-pfc" data-g="pfc">
+          <span class="gi"><svg viewBox="0 0 64 64"><path d="M24 39L49 7M40 39L15 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="47" r="8.5" fill="none" stroke="#fff" stroke-width="5"/><circle cx="45" cy="47" r="8.5" fill="none" stroke="#fff" stroke-width="5"/></svg></span>
+          <span class="gtx"><b>Pierre-feuille-ciseaux</b><small>2 manches gagnantes</small></span>
+          <span class="gs" id="hubPFC"></span>
+        </button>
+        <button class="gt gt-pd" data-g="pd">
+          <span class="gi"><span class="gpd">A_C</span></span>
+          <span class="gtx"><b>Pendu</b><small>Fais deviner un mot</small></span>
+          <span class="gs" id="hubPD"></span>
+        </button>
         <button class="gt gt-f7" data-g="f7">
           <span class="gi"><span class="gc"><i>7</i></span></span>
           <span class="gtx"><b>Flip 7</b><small>Compteur de points, carte par carte</small></span>
@@ -467,24 +526,46 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     </div>
     <div id="wPC" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Pour combien ?</h2></div>
-      <p class="note" style="margin:0 0 14px">Choisis un adversaire et lance-lui un défi. Celui qui ne fait pas le défi gagne <b id="pcGainTxt">+100</b> skegs.</p>
+      <p class="note" style="margin:0 0 14px">Choisis un adversaire et lance-lui un défi. Celui qui ne fait pas le défi gagne <b id="pcGainTxt">+100</b> skegs.<span class="ptx" data-k="pc"></span></p>
       <div id="pcPlayers"></div>
       <h2 style="margin-top:26px">Derniers défis</h2>
       <div id="pcHist"></div>
     </div>
     <div id="wP4" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>4 en ligne</h2></div>
-      <p class="note" style="margin:0 0 14px">Aligne 4 pions avant ton adversaire. Victoire = <b id="p4GainTxt">+10</b> skegs.</p>
+      <p class="note" style="margin:0 0 14px">Aligne 4 pions avant ton adversaire. Victoire = <b id="p4GainTxt">+10</b> skegs.<span class="ptx" data-k="p4"></span></p>
       <div id="p4Players"></div>
       <h2 style="margin-top:26px">Dernières parties</h2>
       <div id="p4Hist"></div>
     </div>
     <div id="wBN" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Bataille navale</h2></div>
-      <p class="note" style="margin:0 0 14px">Coule toute la flotte adverse avant lui. Victoire = <b id="bnGainTxt">+10</b> skegs.</p>
+      <p class="note" style="margin:0 0 14px">Coule toute la flotte adverse avant lui. Victoire = <b id="bnGainTxt">+10</b> skegs.<span class="ptx" data-k="bn"></span></p>
       <div id="bnPlayers"></div>
       <h2 style="margin-top:26px">Dernières batailles</h2>
       <div id="bnHist"></div>
+    </div>
+    <div id="wPFC" hidden>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Pierre-feuille-ciseaux</h2></div>
+      <p class="note" style="margin:0 0 14px">Le premier à 2 manches gagne <b id="pfcGainTxt">+10</b> skegs. Chacun choisit en secret.<span class="ptx" data-k="pfc"></span></p>
+      <div id="pfcPlayers"></div>
+      <h2 style="margin-top:26px">Dernières parties</h2>
+      <div id="pfcHist"></div>
+    </div>
+    <div id="wPD" hidden>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Pendu</h2></div>
+      <p class="note" style="margin:0 0 14px">Choisis un mot, ton adversaire doit le trouver avant d'être pendu. Le gagnant prend <b id="pdGainTxt">+20</b> skegs.<span class="ptx" data-k="pendu"></span></p>
+      <div id="pdPlayers"></div>
+      <h2 style="margin-top:26px">Dernières parties</h2>
+      <div id="pdHist"></div>
+    </div>
+    <div id="wRoue" hidden>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Roue de l’infortune</h2></div>
+      <div class="rwrap"><div class="rptr"></div><div id="roueWheel"></div></div>
+      <button class="btn btn-p" id="roueGo">Tourner la roue</button>
+      <p class="note" id="roueTxt"></p>
+      <h2 style="margin-top:22px">Aujourd'hui</h2>
+      <div id="roueHist"></div>
     </div>
     <div id="wF7" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Compteur Flip 7</h2></div>
@@ -511,6 +592,8 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <button class="duelbar" id="duelBar" hidden></button>
 <button class="duelbar" id="p4Bar" hidden></button>
 <button class="duelbar" id="bnBar" hidden></button>
+<button class="duelbar" id="pfcBar" hidden></button>
+<button class="duelbar" id="pdBar" hidden></button>
 <div class="scrim" id="scrim"></div>
 
 <section class="sheet" id="shLaunch">
@@ -519,6 +602,9 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <div class="slip"><div class="q">Adversaire</div><div class="o" id="lTarget"></div></div>
     <label class="lbl" for="lDefi">Pour combien tu...</label>
     <input type="text" id="lDefi" maxlength="120" placeholder="sautes dans la piscine tout habillé">
+    <label class="lbl" for="lMise">Mise en skegs (optionnel)</label>
+    <input type="number" id="lMise" inputmode="numeric" min="0" placeholder="Pas de mise">
+    <p class="note" id="lNote"></p>
     <p class="note">C'est ton adversaire qui choisira son max et s'il active le reverse.</p>
     <button class="btn btn-p" id="lSend">Envoyer le défi</button>
   </div>
@@ -527,6 +613,16 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <section class="sheet" id="shP4">
   <div class="sheet-h"><h3>4 en ligne</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b" id="p4Body"></div>
+</section>
+
+<section class="sheet" id="shPFC">
+  <div class="sheet-h"><h3>Pierre-feuille-ciseaux</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="pfcBody"></div>
+</section>
+
+<section class="sheet" id="shPD">
+  <div class="sheet-h"><h3>Pendu</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="pdBody"></div>
 </section>
 
 <section class="sheet" id="shBN">
@@ -581,6 +677,26 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   <p class="note">Si personne n'a misé sur le bon résultat, tout le monde est remboursé.</p></div>
 </section>
 
+<section class="sheet" id="shInv">
+  <div class="sheet-h"><h3 id="invT">Inviter</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <div class="slip"><div class="q">Adversaire</div><div class="o" id="invTarget"></div></div>
+    <label class="lbl" for="invMise">Mise en skegs (optionnel)</label>
+    <input type="number" id="invMise" inputmode="numeric" min="0" placeholder="Pas de mise">
+    <p class="note" id="invNote"></p>
+    <button class="btn btn-p" id="invSend">Envoyer l'invitation</button>
+  </div>
+</section>
+
+<section class="sheet" id="shGains">
+  <div class="sheet-h"><h3>Récompenses des jeux</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <p class="note" style="margin-top:0">Les nouveaux réglages s'appliquent aux parties qui se terminent après l'enregistrement (au lancement pour le Pour combien). Les parties déjà jouées gardent leurs montants.</p>
+    <div id="gcBody"></div>
+    <button class="btn btn-p" id="gcSave">Enregistrer les récompenses</button>
+  </div>
+</section>
+
 <section class="sheet" id="shAdmin">
   <div class="sheet-h"><h3>Administration</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -594,6 +710,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <label class="lbl" for="aCode">Code d'accès « Work in progress » (laisser vide pour garder l'actuel)</label>
     <input type="text" id="aCode" autocomplete="off">
     <button class="btn btn-p" id="aSave">Enregistrer</button>
+    <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
     <button class="btn btn-s" id="aQuit">Quitter le mode admin</button>
   </div>
 </section>
@@ -656,18 +773,48 @@ function gainsPari(p, mises) {
   return g;
 }
 var PC_GAIN = 100; /* skegs pour celui qui inflige un Pour combien */
+/* --- Réglages des récompenses (modifiables par l'admin) --- */
+var JEUX_K = ['pc', 'p4', 'bn', 'pfc', 'pendu'];
+function cfgJeux_(db) {
+  var c = (db.config && db.config.jeux) || {}, o = {};
+  var def = { pc: PC_GAIN, p4: P4_GAIN, bn: BN_GAIN, pfc: PFC_GAIN, pendu: PENDU_GAIN };
+  JEUX_K.forEach(function (k) { var x = c[k] || {}; o[k] = { gain: x.gain != null ? x.gain : def[k], perteOn: !!x.perteOn, perte: x.perte || 0 }; });
+  o.ration = c.ration != null ? c.ration : BONUS_JOUR;
+  o.roue = c.roue && c.roue.length ? c.roue : ROUE;
+  return o;
+}
+function fin_(db, k, g) {
+  if (g.mise) { g.gain = g.mise; g.perte = g.mise; return; }
+  var c = cfgJeux_(db)[k]; g.gain = c.gain; g.perte = c.perteOn ? c.perte : 0;
+}
+/* Mise optionnelle : le gagnant prend la mise, le perdant la perd */
+function miseLue_(db, a) {
+  var m = Math.floor(Number(a.mise) || 0);
+  if (m < 0 || m > 100000) throw new Error('Mise invalide.');
+  if (m && !(calcSoldes(db)[a.joueur] >= m)) throw new Error('Pas assez de skegs pour cette mise.');
+  return m;
+}
+function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) throw new Error('Pas assez de skegs pour suivre cette mise.'); }
+function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, roue: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
-  (db.p4 || []).forEach(function (g) { if (g.gagnant && g.gain && d[g.gagnant]) d[g.gagnant].p4 += g.gain; });
-  (db.bn || []).forEach(function (g) { if (g.gagnant && g.gain && d[g.gagnant]) d[g.gagnant].bn += g.gain; });
+  [['p4', db.p4], ['bn', db.bn], ['pfc', db.pfc], ['pendu', db.pendu]].forEach(function (t) {
+    (t[1] || []).forEach(function (g) {
+      if (!g.gagnant) return;
+      if (g.gain && d[g.gagnant]) d[g.gagnant][t[0]] += g.gain;
+      var l = perdantDe_(g); if (g.perte && d[l]) d[l][t[0]] -= g.perte;
+    });
+  });
+  (db.roue || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].roue += x.montant; });
   (db.defis || []).forEach(function (x) {
     if (x.statut !== 'fini' || !x.perdant) return;
     var w = x.perdant === x.de ? x.a : x.de;
     if (d[w]) d[w].pc += (x.gain || 10);
+    if (x.perte && d[x.perdant]) d[x.perdant].pc -= x.perte;
   });
   db.paris.forEach(function (p) {
     if (p.statut !== 'regle') return;
@@ -678,7 +825,7 @@ function detailSoldes(db) {
 }
 function calcSoldes(db) {
   var d = detailSoldes(db), s = {};
-  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn; }
+  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.roue; }
   return s;
 }
 /* --- Pour combien ? --- */
@@ -838,9 +985,58 @@ function statsBN(db) {
   });
   return s;
 }
+/* --- Pierre-feuille-ciseaux (2 manches gagnantes) --- */
+var PFC_GAIN = 10, PFC_TTL_ATTENTE = 10 * 60000, PFC_TTL_COUP = 30 * 60000;
+var PFC_BAT = { pierre: 'ciseaux', feuille: 'pierre', ciseaux: 'feuille' };
+function jxActif_(g) { return g.statut === 'attente' || g.statut === 'jeu'; }
+function advanceJx_(g, now, ttlA, ttlJ) {
+  if (g.statut === 'attente' && now - g.maj > ttlA) { g.statut = 'expire'; g.maj += ttlA; }
+  else if (g.statut === 'jeu' && now - g.maj > ttlJ) { g.statut = 'expire'; g.maj += ttlJ; }
+}
+function pfcVue_(g, moi) {
+  var c = JSON.parse(JSON.stringify(g)), r = moi === g.j1 ? 1 : (moi === g.j2 ? 2 : 0);
+  c.manches = c.manches.map(function (m) {
+    if (m[1] && m[2]) return m;
+    return { 1: m[1] ? (r === 1 ? m[1] : '?') : '', 2: m[2] ? (r === 2 ? m[2] : '?') : '' };
+  });
+  return c;
+}
+/* --- Pendu --- */
+var PENDU_GAIN = 20, PENDU_ERR = 7, PENDU_TTL_ATTENTE = 30 * 60000, PENDU_TTL_COUP = 60 * 60000;
+function penduNorm_(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z \-']/g, '').replace(/\s+/g, ' ').trim();
+}
+function penduMotif_(g) {
+  return g.mot.split('').map(function (ch) { return /[A-Z]/.test(ch) && g.lettres.indexOf(ch) < 0 ? '_' : ch; }).join('');
+}
+function penduVue_(g, moi) {
+  var c = JSON.parse(JSON.stringify(g));
+  c.motif = penduMotif_(g);
+  if (!(moi === g.j1 || g.statut === 'fini' || g.statut === 'expire')) delete c.mot;
+  return c;
+}
+/* --- Roue de la fortune (1 tour par jour) --- */
+var ROUE = [10, 50, 0, 20, -20, 100, 5, 30];
+function statsJx_(db, list) {
+  var s = {};
+  db.joueurs.forEach(function (j) { s[j] = { v: 0, d: 0, gain: 0 }; });
+  (list || []).forEach(function (g) {
+    if (g.statut !== 'fini' || !g.gagnant) return;
+    [g.j1, g.j2].forEach(function (j) {
+      if (!s[j]) return;
+      if (g.gagnant === j) { s[j].v++; s[j].gain += g.gain || 0; } else s[j].d++;
+    });
+  });
+  return s;
+}
+function jxInit_(db, now) {
+  db.pfc = db.pfc || []; db.pendu = db.pendu || []; db.roue = db.roue || [];
+  db.pfc.forEach(function (g) { advanceJx_(g, now, PFC_TTL_ATTENTE, PFC_TTL_COUP); });
+  db.pendu.forEach(function (g) { advanceJx_(g, now, PENDU_TTL_ATTENTE, PENDU_TTL_COUP); });
+}
 function publicState(db, now, code, moi) {
-  now = now || Date.now(); db.defis = db.defis || []; fixCotes_(db);
-  var acc = acces_(db, code);
+  now = now || Date.now(); db.defis = db.defis || []; fixCotes_(db); jxInit_(db, now);
+  var acc = acces_(db, code), cj = cfgJeux_(db);
   var paris = db.paris.filter(function (p) { return !p.secret || acc; });
   var vis = {}; paris.forEach(function (p) { vis[p.id] = 1; });
   var mises = db.mises.filter(function (m) { return vis[m.pari]; });
@@ -851,11 +1047,14 @@ function publicState(db, now, code, moi) {
   var p4 = db.p4.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30);
   db.bn = db.bn || []; db.bn.forEach(function (g) { advanceBN(g, now); });
   var bn = db.bn.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return bnVue_(g, moi || ''); });
-  return { ok: true, joueurs: db.joueurs, depart: db.config.depart, paris: paris, mises: mises, secretOk: acc, secretActif: !!db.config.codeSecret, soldes: calcSoldes(db), defis: defis, statsPC: statsPC(db), now: now, cotes: cotes, p4: p4, statsP4: statsP4(db), p4Gain: P4_GAIN, bn: bn, statsBN: statsBN(db), bnGain: BN_GAIN, bnN: BN_N,
-    bonusMontant: BONUS_JOUR, detail: detailSoldes(db), pcGain: PC_GAIN, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
+  return { ok: true, joueurs: db.joueurs, depart: db.config.depart, paris: paris, mises: mises, secretOk: acc, secretActif: !!db.config.codeSecret, soldes: calcSoldes(db), defis: defis, statsPC: statsPC(db), now: now, cotes: cotes, p4: p4, statsP4: statsP4(db), p4Gain: cj.p4.gain, bn: bn, statsBN: statsBN(db), bnGain: cj.bn.gain, bnN: BN_N,
+    pfc: db.pfc.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return pfcVue_(g, moi || ''); }), statsPFC: statsJx_(db, db.pfc), pfcGain: cj.pfc.gain,
+    pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
+    jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
+    bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
 }
 function applyAction(db, a, now) {
-  now = now || Date.now(); db.defis = db.defis || []; fixCotes_(db);
+  now = now || Date.now(); db.defis = db.defis || []; fixCotes_(db); jxInit_(db, now);
   db.defis.forEach(function (d) { advanceDuel(d, now); });
   function fail(m) { throw new Error(m); }
   function findPari(id) {
@@ -898,7 +1097,7 @@ function applyAction(db, a, now) {
       if (g.j1 === a.joueur || g.j2 === a.joueur) fail('Tu as déjà une bataille en cours.');
       if (g.j1 === a.cible || g.j2 === a.cible) fail(a.cible + ' a déjà une bataille en cours.');
     });
-    db.bn.push({ id: uid_('b'), j1: a.joueur, j2: a.cible, statut: 'attente', flotte: {}, tirs: { 1: [], 2: [] }, pret: { 1: false, 2: false }, tour: 0, gagnant: '', gain: 0, abandon: '', dernier: null, ts: now, maj: now });
+    db.bn.push({ id: uid_('b'), mise: miseLue_(db, a), j1: a.joueur, j2: a.cible, statut: 'attente', flotte: {}, tirs: { 1: [], 2: [] }, pret: { 1: false, 2: false }, tour: 0, gagnant: '', gain: 0, abandon: '', dernier: null, ts: now, maj: now });
     return;
   }
   if (a.action === 'bn_repondre') {
@@ -906,6 +1105,7 @@ function applyAction(db, a, now) {
     if (b0.statut !== 'attente') fail('Cette partie n\'attend plus de réponse.');
     if (a.joueur !== b0.j2) fail('Cette invitation ne t\'est pas adressée.');
     if (!a.accepte) { b0.statut = 'refuse'; b0.maj = now; return; }
+    misePeut_(db, a.joueur, b0.mise);
     b0.flotte = { 1: bnFlotte_(), 2: bnFlotte_() }; b0.statut = 'place'; b0.maj = now;
     return;
   }
@@ -945,7 +1145,7 @@ function applyAction(db, a, now) {
     var res = 'eau';
     if (navire) res = navire.every(function (x) { return b3.tirs[r3].indexOf(x) >= 0; }) ? 'coule' : 'touche';
     b3.dernier = { joueur: a.joueur, cell: cell, res: res };
-    if (bnCoules_(cible, b3.tirs[r3]).length === cible.length) { b3.statut = 'fini'; b3.gagnant = a.joueur; b3.gain = BN_GAIN; }
+    if (bnCoules_(cible, b3.tirs[r3]).length === cible.length) { b3.statut = 'fini'; b3.gagnant = a.joueur; fin_(db, 'bn', b3); }
     else b3.tour = 3 - r3;
     return;
   }
@@ -955,7 +1155,7 @@ function applyAction(db, a, now) {
     if (b4.statut === 'attente') { b4.statut = 'annule'; b4.maj = now; return; }
     if (!bnActif_(b4)) return;
     if (b4.statut === 'place') { b4.statut = 'annule'; b4.maj = now; return; }
-    b4.statut = 'fini'; b4.abandon = a.joueur; b4.gagnant = a.joueur === b4.j1 ? b4.j2 : b4.j1; b4.gain = BN_GAIN; b4.maj = now;
+    b4.statut = 'fini'; b4.abandon = a.joueur; b4.gagnant = a.joueur === b4.j1 ? b4.j2 : b4.j1; fin_(db, 'bn', b4); b4.maj = now;
     return;
   }
   if (a.action === 'p4_lancer') {
@@ -966,7 +1166,7 @@ function applyAction(db, a, now) {
       if (g.j1 === a.joueur || g.j2 === a.joueur) fail('Tu as déjà une partie en cours.');
       if (g.j1 === a.cible || g.j2 === a.cible) fail(a.cible + ' a déjà une partie en cours.');
     });
-    db.p4.push({ id: uid_('g'), j1: a.joueur, j2: a.cible, statut: 'attente', grille: [], tour: 0, coups: 0, dernier: -1, gagnant: '', gain: 0, ligne: [], abandon: '', ts: now, maj: now });
+    db.p4.push({ id: uid_('g'), mise: miseLue_(db, a), j1: a.joueur, j2: a.cible, statut: 'attente', grille: [], tour: 0, coups: 0, dernier: -1, gagnant: '', gain: 0, ligne: [], abandon: '', ts: now, maj: now });
     return;
   }
   if (a.action === 'p4_repondre') {
@@ -974,6 +1174,7 @@ function applyAction(db, a, now) {
     if (g0.statut !== 'attente') fail('Cette partie n\'attend plus de réponse.');
     if (a.joueur !== g0.j2) fail('Cette invitation ne t\'est pas adressée.');
     if (!a.accepte) { g0.statut = 'refuse'; g0.maj = now; return; }
+    misePeut_(db, a.joueur, g0.mise);
     var cases = []; for (var i = 0; i < 42; i++) cases.push(0);
     g0.grille = cases; g0.tour = Math.random() < 0.5 ? 1 : 2; g0.statut = 'jeu'; g0.maj = now;
     return;
@@ -991,7 +1192,7 @@ function applyAction(db, a, now) {
     if (idx < 0) fail('Cette colonne est pleine.');
     g1.grille[idx] = role; g1.coups++; g1.dernier = idx; g1.maj = now;
     var ligne = p4Ligne_(g1.grille, idx);
-    if (ligne) { g1.statut = 'fini'; g1.gagnant = a.joueur; g1.gain = P4_GAIN; g1.ligne = ligne; }
+    if (ligne) { g1.statut = 'fini'; g1.gagnant = a.joueur; fin_(db, 'p4', g1); g1.ligne = ligne; }
     else if (g1.coups >= 42) { g1.statut = 'fini'; g1.gagnant = ''; }
     else g1.tour = 3 - role;
     return;
@@ -1001,7 +1202,7 @@ function applyAction(db, a, now) {
     if (a.joueur !== g2.j1 && a.joueur !== g2.j2) fail('Tu ne joues pas cette partie.');
     if (g2.statut === 'attente') { g2.statut = 'annule'; g2.maj = now; return; }
     if (g2.statut !== 'jeu') return;
-    g2.statut = 'fini'; g2.abandon = a.joueur; g2.gagnant = a.joueur === g2.j1 ? g2.j2 : g2.j1; g2.gain = P4_GAIN; g2.maj = now;
+    g2.statut = 'fini'; g2.abandon = a.joueur; g2.gagnant = a.joueur === g2.j1 ? g2.j2 : g2.j1; fin_(db, 'p4', g2); g2.maj = now;
     return;
   }
   if (a.action === 'defi_lancer') {
@@ -1014,7 +1215,8 @@ function applyAction(db, a, now) {
       if (d.de === a.joueur || d.a === a.joueur) fail('Tu as déjà un défi en cours.');
       if (d.de === a.cible || d.a === a.cible) fail(a.cible + ' a déjà un défi en cours.');
     });
-    db.defis.push({ id: uid_('d'), de: a.joueur, a: a.cible, defi: txt, reverse: false, max: 0, statut: 'attente', manches: [], perdant: '', gain: PC_GAIN, ts: now, maj: now });
+    db.defis.push({ id: uid_('d'), de: a.joueur, a: a.cible, defi: txt, reverse: false, max: 0, statut: 'attente', manches: [], perdant: '', gain: 0, perte: 0, mise: miseLue_(db, a), ts: now, maj: now });
+    fin_(db, 'pc', db.defis[db.defis.length - 1]);
     return;
   }
   if (a.action === 'defi_repondre') {
@@ -1022,6 +1224,7 @@ function applyAction(db, a, now) {
     if (r0.statut !== 'attente') fail('Ce défi n\'attend plus de réponse.');
     if (a.joueur !== r0.a) fail('Ce défi ne t\'est pas adressé.');
     if (!a.accepte) { r0.statut = 'refuse'; r0.maj = now; return; }
+    misePeut_(db, a.joueur, r0.mise);
     var mx = Math.floor(Number(a.max));
     if (!(mx >= 2 && mx <= 1000)) fail('Le max doit être entre 2 et 1000.');
     r0.reverse = !!a.reverse; r0.max = mx; r0.manches = [{ max: mx, de: 0, a: 0, revealAt: 0 }]; r0.statut = 'jeu'; r0.maj = now;
@@ -1068,13 +1271,93 @@ function applyAction(db, a, now) {
     db.paris = db.paris.filter(function (x) { return x.id !== pr.id; });
     return;
   }
+  if (a.action === 'pfc_lancer' || a.action === 'pendu_lancer') {
+    var pend = a.action === 'pendu_lancer', L0 = pend ? db.pendu : db.pfc;
+    if (db.joueurs.indexOf(a.joueur) < 0 || db.joueurs.indexOf(a.cible) < 0) fail('Joueur inconnu.');
+    if (a.joueur === a.cible) fail('Tu ne peux pas jouer contre toi-même.');
+    L0.forEach(function (g) {
+      if (!jxActif_(g)) return;
+      if (g.j1 === a.joueur || g.j2 === a.joueur) fail('Tu as déjà une partie en cours.');
+      if (g.j1 === a.cible || g.j2 === a.cible) fail(a.cible + ' a déjà une partie en cours.');
+    });
+    var base = { id: uid_(pend ? 'h' : 'f'), mise: miseLue_(db, a), j1: a.joueur, j2: a.cible, statut: 'attente', gagnant: '', gain: 0, abandon: '', ts: now, maj: now };
+    if (pend) {
+      var mot = penduNorm_(a.mot), nl = mot.replace(/[^A-Z]/g, '').length;
+      if (nl < 3) fail('Le mot doit faire au moins 3 lettres.');
+      if (mot.length > 30) fail('30 caractères maximum.');
+      base.mot = mot; base.lettres = []; base.erreurs = 0;
+    } else { base.manches = []; base.score = { 1: 0, 2: 0 }; }
+    L0.push(base);
+    return;
+  }
+  if (a.action === 'pfc_repondre' || a.action === 'pendu_repondre') {
+    var gr = (a.action === 'pfc_repondre' ? db.pfc : db.pendu).filter(function (x) { return x.id === a.id; })[0];
+    if (!gr) fail('Cette partie n\'existe plus.');
+    if (gr.statut !== 'attente') fail('Cette partie n\'attend plus de réponse.');
+    if (a.joueur !== gr.j2) fail('Cette invitation ne t\'est pas adressée.');
+    gr.maj = now;
+    if (!a.accepte) { gr.statut = 'refuse'; return; }
+    misePeut_(db, a.joueur, gr.mise);
+    gr.statut = 'jeu';
+    if (gr.manches) gr.manches = [{ 1: '', 2: '' }];
+    return;
+  }
+  if (a.action === 'pfc_jouer') {
+    var gf = db.pfc.filter(function (x) { return x.id === a.id; })[0];
+    if (!gf) fail('Cette partie n\'existe plus.');
+    if (gf.statut !== 'jeu') fail('Cette partie n\'est pas en cours.');
+    var rf = a.joueur === gf.j1 ? 1 : (a.joueur === gf.j2 ? 2 : 0);
+    if (!rf) fail('Tu ne joues pas cette partie.');
+    if (!PFC_BAT[a.choix]) fail('Choix invalide.');
+    var mf = gf.manches[gf.manches.length - 1];
+    if (mf[rf]) fail('Tu as déjà joué cette manche.');
+    mf[rf] = a.choix; gf.maj = now;
+    if (mf[1] && mf[2]) {
+      if (PFC_BAT[mf[1]] === mf[2]) gf.score[1]++;
+      else if (PFC_BAT[mf[2]] === mf[1]) gf.score[2]++;
+      if (gf.score[1] >= 2 || gf.score[2] >= 2) { gf.statut = 'fini'; gf.gagnant = gf.score[1] >= 2 ? gf.j1 : gf.j2; fin_(db, 'pfc', gf); }
+      else gf.manches.push({ 1: '', 2: '' });
+    }
+    return;
+  }
+  if (a.action === 'pendu_jouer') {
+    var gp = db.pendu.filter(function (x) { return x.id === a.id; })[0];
+    if (!gp) fail('Cette partie n\'existe plus.');
+    if (gp.statut !== 'jeu') fail('Cette partie n\'est pas en cours.');
+    if (a.joueur !== gp.j2) fail('C\'est ' + gp.j2 + ' qui devine.');
+    var le = String(a.lettre || '').toUpperCase();
+    if (!/^[A-Z]$/.test(le)) fail('Lettre invalide.');
+    if (gp.lettres.indexOf(le) >= 0) fail('Lettre déjà proposée.');
+    gp.lettres.push(le); gp.maj = now;
+    if (gp.mot.indexOf(le) < 0) gp.erreurs++;
+    if (penduMotif_(gp).indexOf('_') < 0) { gp.statut = 'fini'; gp.gagnant = gp.j2; fin_(db, 'pendu', gp); }
+    else if (gp.erreurs >= PENDU_ERR) { gp.statut = 'fini'; gp.gagnant = gp.j1; fin_(db, 'pendu', gp); }
+    return;
+  }
+  if (a.action === 'pfc_abandon' || a.action === 'pendu_abandon') {
+    var ga = (a.action === 'pfc_abandon' ? db.pfc : db.pendu).filter(function (x) { return x.id === a.id; })[0];
+    if (!ga) fail('Cette partie n\'existe plus.');
+    if (a.joueur !== ga.j1 && a.joueur !== ga.j2) fail('Tu ne joues pas cette partie.');
+    if (ga.statut === 'attente') { ga.statut = 'annule'; ga.maj = now; return; }
+    if (ga.statut !== 'jeu') return;
+    ga.statut = 'fini'; ga.abandon = a.joueur; ga.gagnant = a.joueur === ga.j1 ? ga.j2 : ga.j1; fin_(db, a.action === 'pfc_abandon' ? 'pfc' : 'pendu', ga); ga.maj = now;
+    return;
+  }
+  if (a.action === 'roue') {
+    if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.');
+    var jrr = jourSBH_(now);
+    if (db.roue.some(function (x) { return x.joueur === a.joueur && x.jour === jrr; })) fail('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.');
+    var cases = cfgJeux_(db).roue, ix = Math.floor(Math.random() * cases.length);
+    db.roue.push({ joueur: a.joueur, jour: jrr, idx: ix, montant: cases[ix], ts: now });
+    return;
+  }
   if (a.action === 'push_sub' || a.action === 'push_unsub') return;
   if (a.action === 'bonus') {
     if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.');
     db.bonus = db.bonus || [];
     var jb = jourSBH_(now);
     if (db.bonus.some(function (b) { return b.joueur === a.joueur && b.jour === jb; })) fail('Bonus déjà récupéré aujourd\'hui. Reviens demain.');
-    db.bonus.push({ joueur: a.joueur, jour: jb, montant: BONUS_JOUR, ts: now });
+    db.bonus.push({ joueur: a.joueur, jour: jb, montant: cfgJeux_(db).ration, ts: now });
     return;
   }
   if (a.action === 'miser') {
@@ -1126,6 +1409,26 @@ function applyAction(db, a, now) {
   if (a.action === 'bn_supprimer') {
     findBN(a.id);
     db.bn = db.bn.filter(function (x) { return x.id !== a.id; });
+    return;
+  }
+  if (a.action === 'pfc_supprimer' || a.action === 'pendu_supprimer') {
+    var k0 = a.action === 'pfc_supprimer' ? 'pfc' : 'pendu';
+    if (!db[k0].some(function (x) { return x.id === a.id; })) fail('Cette partie n\'existe plus.');
+    db[k0] = db[k0].filter(function (x) { return x.id !== a.id; });
+    return;
+  }
+  if (a.action === 'jeux_config') {
+    var nj = {}, src = a.jeux || {};
+    var num = function (v, min, max, nom) { var n = Math.round(Number(v)); if (!(n >= min && n <= max)) fail(nom + ' : nombre entre ' + min + ' et ' + max + '.'); return n; };
+    var noms = { pc: 'Pour combien', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu' };
+    JEUX_K.forEach(function (k) {
+      var x = src[k] || {};
+      nj[k] = { gain: num(x.gain, 0, 100000, noms[k] + ' (gain)'), perteOn: !!x.perteOn, perte: num(x.perte || 0, 0, 100000, noms[k] + ' (perte)') };
+    });
+    nj.ration = num(src.ration, 0, 100000, 'Ration du jour');
+    if (!Array.isArray(src.roue) || src.roue.length < 4 || src.roue.length > 12) fail('La roue doit avoir entre 4 et 12 cases.');
+    nj.roue = src.roue.map(function (v, i) { return num(v, -100000, 100000, 'Roue (case ' + (i + 1) + ')'); });
+    db.config.jeux = nj;
     return;
   }
   if (a.action === 'defis_vider') {
@@ -1223,7 +1526,7 @@ async function refresh(){
 let toastT;
 function toast(m, err){ const t = $('toast'); t.textContent = m; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 2600); }
 function openSheet(id){ document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $(id).classList.add('open'); $('scrim').classList.add('open'); }
-function closeSheets(){ const bb = myBN(); if ($('shBN').classList.contains('open') && bb && !bnActif(bb)) markSeenBN(bb.id); const gg = myGame(); if ($('shP4').classList.contains('open') && gg && !p4Actif(gg)) markSeenP4(gg.id); const dd = myDuel(); if ($('shDuel').classList.contains('open') && dd && !actif(dd)) markSeen(dd.id); document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $('scrim').classList.remove('open'); }
+function closeSheets(){ jxSeenOnClose(); const bb = myBN(); if ($('shBN').classList.contains('open') && bb && !bnActif(bb)) markSeenBN(bb.id); const gg = myGame(); if ($('shP4').classList.contains('open') && gg && !p4Actif(gg)) markSeenP4(gg.id); const dd = myDuel(); if ($('shDuel').classList.contains('open') && dd && !actif(dd)) markSeen(dd.id); document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $('scrim').classList.remove('open'); }
 function pools(p){ const o = {}; let t = 0; p.options.forEach(x => o[x] = 0); state.mises.forEach(m => { if (m.pari === p.id) { o[m.option] = (o[m.option] || 0) + m.montant; t += m.montant; } }); return { o, t }; }
 function creditDispo(){ if (!me || !state) return false; const j = jourSBH_(sNow()); return !state.paris.some(p => p.auteur === me && p.jour === j); }
 function coteNow(p, o){ const c = state.cotes && state.cotes[p.id]; return c && c[o] ? c[o] : multPari_(p, coteDe(p.options.length, 0, 0)); }
@@ -1242,7 +1545,7 @@ function render(){
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
   $('btnAdmin').textContent = pin ? 'Réglages admin' : 'Administration';
-  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderHub(); syncDuel(); syncP4(); syncBN();
+  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu');
 }
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
@@ -1330,14 +1633,18 @@ const SRC = [
   { k: 'paris', l: 'Paris', c: '#c8f169' },
   { k: 'pc', l: 'Pour combien', c: '#f2c14e' },
   { k: 'p4', l: '4 en ligne', c: '#4fd1c5' },
-  { k: 'bn', l: 'Bataille', c: '#b18cff' }
+  { k: 'bn', l: 'Bataille', c: '#b18cff' },
+  { k: 'pfc', l: 'Pierre-feuille-ciseaux', c: '#ff9fb2' },
+  { k: 'pendu', l: 'Pendu', c: '#ffb86b' },
+  { k: 'roue', l: 'Roue', c: '#9ad0f5' }
 ];
 const openRank = new Set();
 function renderRank(){
   const D = state.detail || {};
   const rows = state.joueurs.map(j => {
     const d = D[j] || { depart: state.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0 };
-    const total = d.depart + d.ration + d.paris + d.pc + d.p4 + d.bn;
+    SRC.forEach(x => { d[x.k] = d[x.k] || 0; });
+    const total = d.depart + SRC.reduce((t, x) => t + (d[x.k] || 0), 0);
     return { j, d, total, dispo: state.soldes[j] || 0 };
   }).sort((a, b) => b.total - a.total);
   const top = rows[0] ? rows[0].total : 0;
@@ -1353,13 +1660,15 @@ function renderRank(){
   h += rows.map((r, i) => {
     const bar = SRC.map(x => r.d[x.k] > 0 ? '<i style="width:' + (100 * r.d[x.k] / maxGain).toFixed(1) + '%;background:' + x.c + '"></i>' : '').join('');
     const net = r.total - r.d.depart, op = openRank.has(r.j);
-    const sp = (state.statsPC || {})[r.j] || {}, s4 = (state.statsP4 || {})[r.j] || {}, sb = (state.statsBN || {})[r.j] || {};
+    const sp = (state.statsPC || {})[r.j] || {}, s4 = (state.statsP4 || {})[r.j] || {}, sb = (state.statsBN || {})[r.j] || {}, sf = (state.statsPFC || {})[r.j] || {}, sd = (state.statsPendu || {})[r.j] || {};
     const det = !op ? '' : '<div class="rdet">' +
       '<div><span>Départ</span><b>' + fmt(r.d.depart) + '</b></div>' +
       SRC.map(x => {
         const extra = x.k === 'pc' ? (sp.inflige || sp.subi ? ' <small>' + (sp.inflige || 0) + ' infligé' + ((sp.inflige || 0) > 1 ? 's' : '') + ', ' + (sp.subi || 0) + ' subi' + ((sp.subi || 0) > 1 ? 's' : '') + '</small>' : '')
           : x.k === 'p4' ? (s4.v || s4.d || s4.n ? ' <small>' + (s4.v || 0) + 'V ' + (s4.d || 0) + 'D' + (s4.n ? ' ' + s4.n + 'N' : '') + '</small>' : '')
-          : x.k === 'bn' ? (sb.v || sb.d ? ' <small>' + (sb.v || 0) + 'V ' + (sb.d || 0) + 'D</small>' : '') : '';
+          : x.k === 'bn' ? (sb.v || sb.d ? ' <small>' + (sb.v || 0) + 'V ' + (sb.d || 0) + 'D</small>' : '')
+          : x.k === 'pfc' ? (sf.v || sf.d ? ' <small>' + (sf.v || 0) + 'V ' + (sf.d || 0) + 'D</small>' : '')
+          : x.k === 'pendu' ? (sd.v || sd.d ? ' <small>' + (sd.v || 0) + 'V ' + (sd.d || 0) + 'D</small>' : '') : '';
         return '<div><span><i style="background:' + x.c + '"></i>' + x.l + extra + '</span><b class="' + (r.d[x.k] > 0 ? 'pos' : r.d[x.k] < 0 ? 'neg' : '') + '">' + sgn(r.d[x.k]) + '</b></div>';
       }).join('') +
       (r.d.enJeu ? '<div class="muted"><span>Actuellement en jeu</span><b>' + fmt(r.d.enJeu) + '</b></div>' : '') +
@@ -1403,7 +1712,7 @@ function verdictHtml(d, perdant){
 function duelHtml(d){
   const iDe = d.de === me, other = iDe ? d.a : d.de;
   let h = '<div class="dq"><div class="dwho">' + esc(d.de) + ' défie ' + esc(d.a) + '</div><div class="dtxt">Pour combien tu ' + esc(d.defi) + ' ?</div>' +
-    '<div class="dtags">' + (d.max ? '<span>1 à ' + d.max + '</span>' : '') + (d.reverse ? '<span>Reverse</span>' : '') + '</div></div>';
+    '<div class="dtags">' + (d.max ? '<span>1 à ' + d.max + '</span>' : '') + (d.reverse ? '<span>Reverse</span>' : '') + (d.mise ? '<span>Mise ' + d.mise + ' skegs</span>' : d.perte ? '<span>Perdant −' + d.perte + '</span>' : '') + '</div></div>';
   const n = d.manches.length;
   d.manches.forEach((m, i) => { if (i < n - 1 && rev(m)) h += '<div class="mline"><span>Manche ' + (i + 1) + ' (1 à ' + m.max + ')</span><b>' + m.de + ' / ' + m.a + '</b></div>'; });
   const fermer = '<button class="btn btn-s" data-d="close">Fermer</button>';
@@ -1512,13 +1821,13 @@ $('pcPlayers').addEventListener('click', e => {
   const d = myDuel();
   if (d && actif(d)) { toast('Tu as déjà un défi en cours.', true); return openSheet('shDuel'); }
   launchTarget = state.joueurs[+b.dataset.i];
-  $('lTarget').textContent = launchTarget; $('lDefi').value = '';
+  $('lTarget').textContent = launchTarget; $('lDefi').value = ''; $('lMise').value = ''; $('lNote').textContent = baseTxt('pc');
   openSheet('shLaunch');
 });
 $('lSend').addEventListener('click', async () => {
   const t = $('lDefi').value.trim().replace(/^pour combien( tu)?\s*/i, '').replace(/\s*\?+$/, '');
   if (!t) return toast('Écris le défi.', true);
-  if (await send({ action:'defi_lancer', joueur: me, cible: launchTarget, defi: t }, 'Défi envoyé', $('lSend'))) { closeSheets(); openSheet('shDuel'); }
+  if (await send({ action:'defi_lancer', joueur: me, cible: launchTarget, defi: t, mise: miseVal('lMise') }, 'Défi envoyé', $('lSend'))) { closeSheets(); openSheet('shDuel'); }
 });
 
 function renderRankPC(){
@@ -1565,7 +1874,7 @@ function p4Html(g){
     '<span class="' + (g.tour === 2 && g.statut === 'jeu' ? 'on' : 'off') + '" style="justify-content:flex-end;text-align:right">' + esc(g.j2) + '<i style="background:var(--bad)"></i></span></div>';
   const fermer = '<button class="btn btn-s" data-p="close">Fermer</button>';
   if (g.statut === 'attente') {
-    if (g.j2 === me) return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + esc(g.j1) + ' te défie au 4 en ligne</div><div class="dtags"><span>Victoire +' + (state.p4Gain || 10) + ' skegs</span></div></div>' +
+    if (g.j2 === me) return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + esc(g.j1) + ' te défie au 4 en ligne</div><div class="dtags">' + miseTags('p4', g) + '</div></div>' +
       '<button class="btn btn-p" data-p="accept">Accepter</button><button class="btn btn-d" data-p="refuse">Refuser</button>';
     return '<p class="wait">En attente de la réponse de <b>' + esc(autre) + '</b></p><button class="btn btn-s" data-p="abandon">Annuler l\'invitation</button>';
   }
@@ -1645,8 +1954,9 @@ $('p4Players').addEventListener('click', async e => {
   const g = myGame();
   if (g && p4Actif(g)) { toast('Tu as déjà une partie en cours.', true); return openSheet('shP4'); }
   const cible = state.joueurs[+b.dataset.i];
-  if (!confirm('Inviter ' + cible + ' au 4 en ligne ?')) return;
-  if (await send({ action:'p4_lancer', joueur: me, cible }, 'Invitation envoyée')) { p4Key = ''; closeSheets(); syncP4(); openSheet('shP4'); }
+  openInv('p4', '4 en ligne', cible, async (mise, b) => {
+    if (await send({ action:'p4_lancer', joueur: me, cible, mise }, 'Invitation envoyée', b)) { p4Key = ''; closeSheets(); syncP4(); openSheet('shP4'); }
+  });
 });
 $('p4Hist').addEventListener('click', async e => {
   const b = e.target.closest('[data-del4]'); if (!b) return;
@@ -1735,7 +2045,7 @@ function bnHtml(g){
   const v = g.vue || {}, autre = g.j1 === me ? g.j2 : g.j1, moi = v.moi;
   const fermer = '<button class="btn btn-s" data-b="close">Fermer</button>';
   if (g.statut === 'attente') {
-    if (g.j2 === me) return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + esc(g.j1) + ' te défie à la bataille navale</div><div class="dtags"><span>Victoire +' + (state.bnGain || 30) + ' skegs</span></div></div>' +
+    if (g.j2 === me) return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + esc(g.j1) + ' te défie à la bataille navale</div><div class="dtags">' + miseTags('bn', g) + '</div></div>' +
       '<button class="btn btn-p" data-b="accept">Accepter</button><button class="btn btn-d" data-b="refuse">Refuser</button>';
     return '<p class="wait">En attente de la réponse de <b>' + esc(autre) + '</b></p><button class="btn btn-s" data-b="abandon">Annuler l\'invitation</button>';
   }
@@ -1858,8 +2168,9 @@ $('bnPlayers').addEventListener('click', async e => {
   const g = myBN();
   if (g && bnActif(g)) { toast('Tu as déjà une bataille en cours.', true); return openSheet('shBN'); }
   const cible = state.joueurs[+b.dataset.i];
-  if (!confirm('Inviter ' + cible + ' à la bataille navale ?')) return;
-  if (await send({ action:'bn_lancer', joueur: me, cible }, 'Invitation envoyée')) { bnKey = ''; closeSheets(); syncBN(); openSheet('shBN'); }
+  openInv('bn', 'Bataille navale', cible, async (mise, b) => {
+    if (await send({ action:'bn_lancer', joueur: me, cible, mise }, 'Invitation envoyée', b)) { bnKey = ''; closeSheets(); syncBN(); openSheet('shBN'); }
+  });
 });
 $('bnHist').addEventListener('click', async e => {
   const b = e.target.closest('[data-delbn]'); if (!b) return;
@@ -1880,8 +2191,8 @@ function renderRankBN(){
 
 /* ---------- Hub jeux ---------- */
 function setJeu(k){
-  ['Hub','PC','P4','BN','F7'].forEach(x => $('w' + x).hidden = true);
-  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7' }[k] || 'wHub').hidden = false;
+  ['Hub','PC','P4','BN','F7','PFC','PD','Roue'].forEach(x => $('w' + x).hidden = true);
+  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7', pfc: 'wPFC', pd: 'wPD', roue: 'wRoue' }[k] || 'wHub').hidden = false;
   if (k === 'f7') f7Enter(); else if (typeof f7Close === 'function') f7Close();
   window.scrollTo(0, 0);
 }
@@ -1896,8 +2207,252 @@ function renderHub(){
   $('hubBN').textContent = gb && bnActif(gb) ? (gb.statut === 'jeu' && gb.vue && gb.tour === gb.vue.moi ? 'À toi de tirer' : 'Partie en cours') : '+' + (state.bnGain || 30) + ' skegs';
   const f = f7Load();
   $('hubF7').textContent = f && f.started ? (f7Gagnant(f) ? 'Partie terminée' : 'Manche ' + (f.rounds.length + 1)) : 'Hors ligne';
-  document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi/.test(t.querySelector('.gs').textContent)));
+  const gf = jxMine('pfc'), gp = jxMine('pendu'), rr = me && (state.roueJour || []).find(x => x.joueur === me);
+  $('hubPFC').textContent = gf && jxActif(gf) ? (jxATonTour('pfc', gf) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.pfc.gain() + ' skegs';
+  $('hubPD').textContent = gp && jxActif(gp) ? (jxATonTour('pendu', gp) ? 'À toi de deviner' : 'Partie en cours') : '+' + JX.pendu.gain() + ' skegs';
+  $('hubRoue').textContent = !me ? '1 tour par jour' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
+  document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi|dispo/.test(t.querySelector('.gs').textContent)));
 }
+
+/* ---------- Mises sur les jeux ---------- */
+let invCb = null;
+const miseVal = id => Math.max(0, Math.floor(Number($(id).value) || 0));
+function baseTxt(k){
+  const c = jc(k), w = k === 'pc' ? 'celui qui ne fait pas le défi' : 'le gagnant', l = k === 'pc' ? 'celui qui le fait' : 'le perdant';
+  return 'Sans mise : +' + c.gain + ' pour ' + w + (c.perteOn && c.perte ? ', −' + c.perte + ' pour ' + l : '') + '. Avec une mise, ' + w + ' prend la mise et ' + l + ' la perd. Tu as ' + fmt(state.soldes[me] || 0) + ' skegs.';
+}
+function miseTags(k, g){
+  return g.mise ? '<span>Mise ' + g.mise + ' skegs</span>' : '<span>Victoire +' + jc(k).gain + ' skegs</span>' + perteTag(k);
+}
+function openInv(k, nom, cible, cb){
+  $('invT').textContent = nom; $('invTarget').textContent = cible; $('invMise').value = '';
+  $('invNote').textContent = baseTxt(k); invCb = cb; openSheet('shInv');
+}
+$('invSend').addEventListener('click', async () => { if (invCb) await invCb(miseVal('invMise'), $('invSend')); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'invMise') $('invSend').click(); });
+
+/* ---------- Pierre-feuille-ciseaux & Pendu ---------- */
+const JX = {
+  pfc: { nom: 'Pierre-feuille-ciseaux', list: () => state.pfc || [], gain: () => state.pfcGain || 10, sheet: 'shPFC', body: 'pfcBody', bar: 'pfcBar', players: 'pfcPlayers', hist: 'pfcHist', seenKey: 'biteclic_pfcvus', key: '' },
+  pendu: { nom: 'Pendu', list: () => state.pendu || [], gain: () => state.penduGain || 20, sheet: 'shPD', body: 'pdBody', bar: 'pdBar', players: 'pdPlayers', hist: 'pdHist', seenKey: 'biteclic_pdvus', key: '' }
+};
+const BARS = ['duelBar', 'p4Bar', 'bnBar', 'pfcBar', 'pdBar'];
+const PFC_ICO = {
+  pierre: '<svg viewBox="0 0 64 64"><path d="M9 43L15 24L29 13L46 17L57 32L53 48L36 55L17 52Z" fill="#9AABB2" stroke="#6E8188" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 13L31 30L15 24M31 30L46 17M31 30L36 55M31 30L57 32" stroke="#7D8F97" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M31 30L57 32L46 17Z" fill="#B7C4CA"/></svg>',
+  feuille: '<svg viewBox="0 0 64 64"><path d="M15 7h25l10 10v40H15z" fill="#fff" stroke="#0B5E7E" stroke-width="3" stroke-linejoin="round"/><path d="M40 7v10h10" fill="none" stroke="#0B5E7E" stroke-width="3" stroke-linejoin="round"/><path d="M22 29h21M22 37h21M22 45h14" stroke="#1FA79E" stroke-width="3" stroke-linecap="round"/></svg>',
+  ciseaux: '<svg viewBox="0 0 64 64"><path d="M24 39L49 7M40 39L15 7" stroke="#0E2A36" stroke-width="4.5" stroke-linecap="round"/><circle cx="19" cy="47" r="8.5" fill="#fff" stroke="#F2603F" stroke-width="4.5"/><circle cx="45" cy="47" r="8.5" fill="#fff" stroke="#F2603F" stroke-width="4.5"/></svg>',
+  '?': '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#B9C5CA" stroke-width="3" stroke-dasharray="6 5"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#B9C5CA" font-family="Unbounded,sans-serif">?</text></svg>'
+};
+const PFC_NOM = { pierre: 'Pierre', feuille: 'Feuille', ciseaux: 'Ciseaux' };
+const PFC_BAT_C = { pierre: 'ciseaux', feuille: 'pierre', ciseaux: 'feuille' };
+let pdLaunch = '';
+const jxActif = g => g.statut === 'attente' || g.statut === 'jeu';
+const court = j => esc(String(j).replace(/^[A-Z]{2,3} /, ''));
+function jxSeen(k){ try { return JSON.parse(store.get(JX[k].seenKey)) || []; } catch(e){ return []; } }
+function jxMarkSeen(k, id){ const s = jxSeen(k); if (s.indexOf(id) < 0) { s.push(id); store.set(JX[k].seenKey, JSON.stringify(s.slice(-60))); } }
+function jxMine(k){
+  if (!state || !me) return null;
+  const mine = JX[k].list().filter(g => g.j1 === me || g.j2 === me);
+  return mine.find(jxActif) || mine.find(g => jxSeen(k).indexOf(g.id) < 0 && sNow() - g.maj < 15 * 60000) || null;
+}
+function jxSeenOnClose(){
+  pdLaunch = '';
+  if (!state) return;
+  ['pfc', 'pendu'].forEach(k => { const g = jxMine(k); if ($(JX[k].sheet).classList.contains('open') && g && !jxActif(g)) jxMarkSeen(k, g.id); });
+}
+function jxATonTour(k, g){
+  if (!g || g.statut !== 'jeu') return false;
+  if (k === 'pfc') { const m = g.manches[g.manches.length - 1]; return !m[g.j1 === me ? 1 : 2]; }
+  return g.j2 === me;
+}
+function jxCommon(k, g){
+  const autre = g.j1 === me ? g.j2 : g.j1, fermer = '<button class="btn btn-s" data-p="close">Fermer</button>';
+  if (g.statut === 'attente') {
+    if (g.j2 === me) {
+      const txt = k === 'pfc' ? esc(g.j1) + ' te défie à pierre-feuille-ciseaux' : esc(g.j1) + ' t\'a choisi un mot à deviner';
+      const tags = k === 'pfc' ? '<span>2 manches gagnantes</span>' + miseTags('pfc', g)
+        : '<span>' + g.motif.replace(/[^_A-Z]/g, '').length + ' lettres</span><span>' + (state.penduErr || 7) + ' erreurs max</span>' + miseTags('pendu', g);
+      return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + txt + '</div><div class="dtags">' + tags + '</div></div>' +
+        '<button class="btn btn-p" data-p="accept">Accepter</button><button class="btn btn-d" data-p="refuse">Refuser</button>';
+    }
+    return '<p class="wait">En attente de la réponse de <b>' + esc(autre) + '</b></p>' + (k === 'pendu' ? '<p class="note" style="text-align:center">Ton mot : <b>' + esc(g.mot || '') + '</b></p>' : '') + '<button class="btn btn-s" data-p="abandon">Annuler l\'invitation</button>';
+  }
+  if (g.statut === 'refuse') return '<p class="wait">' + (g.j2 === me ? 'Tu as refusé la partie.' : esc(g.j2) + ' a refusé la partie.') + '</p>' + fermer;
+  if (g.statut === 'annule') return '<p class="wait">Invitation annulée.</p>' + fermer;
+  if (g.statut === 'expire') return '<p class="wait">Partie expirée (pas de réponse ou plus de coup joué à temps).</p>' + fermer;
+  return null;
+}
+function pfcHtml(g){
+  const c = jxCommon('pfc', g); if (c) return c;
+  const moi = g.j1 === me ? 1 : 2, lui = 3 - moi, autre = moi === 1 ? g.j2 : g.j1;
+  let h = '<div class="pfsc"><div><small>Toi</small><b>' + g.score[moi] + '</b></div><span>-</span><div><small>' + court(autre) + '</small><b>' + g.score[lui] + '</b></div></div>';
+  const faites = g.manches.filter(m => m[1] && m[2] && m[1] !== '?' && m[2] !== '?');
+  const der = faites[faites.length - 1];
+  if (der) {
+    const r = der[moi] === der[lui] ? 'Égalité' : PFC_BAT_C[der[moi]] === der[lui] ? 'Manche gagnée' : 'Manche perdue';
+    h += '<div class="pfrev"><div>' + PFC_ICO[der[moi]] + '<small>Toi · ' + PFC_NOM[der[moi]] + '</small></div><b class="' + (r === 'Manche gagnée' ? 'pos' : r === 'Manche perdue' ? 'neg' : '') + '">' + r + '</b><div>' + PFC_ICO[der[lui]] + '<small>' + court(autre) + ' · ' + PFC_NOM[der[lui]] + '</small></div></div>';
+  }
+  if (g.statut === 'jeu') {
+    const m = g.manches[g.manches.length - 1];
+    if (!m[moi]) h += '<p class="wait" style="margin:14px 0 10px"><b>Manche ' + g.manches.length + ' : fais ton choix</b></p><div class="pfch">' + ['pierre', 'feuille', 'ciseaux'].map(x => '<button data-c="' + x + '">' + PFC_ICO[x] + '<span>' + PFC_NOM[x] + '</span></button>').join('') + '</div>';
+    else h += '<p class="wait" style="margin-top:14px">Tu as joué <b>' + PFC_NOM[m[moi]] + '</b>.<br>' + (m[lui] ? 'Révélation...' : 'En attente de ' + esc(autre) + '...') + '</p>';
+    return h + '<button class="link" data-p="abandon">Abandonner</button>';
+  }
+  const v = g.gagnant;
+  h += '<div class="verdict' + (v === me ? ' hit' : '') + '">' + (v === me ? 'Victoire ! +' + g.gain + ' skegs' : esc(v) + ' gagne') + '</div>';
+  if (g.abandon) h += '<p class="wait" style="margin-top:0">' + esc(g.abandon) + ' a abandonné.</p>';
+  return h + '<button class="btn btn-s" data-p="close">Fermer</button>';
+}
+function penduSvg(e){
+  const p = ['<circle cx="70" cy="40" r="10"/>', '<path d="M70 50v30"/>', '<path d="M70 58l-14 12"/>', '<path d="M70 58l14 12"/>', '<path d="M70 80l-12 18"/>', '<path d="M70 80l12 18"/>', '<path d="M65 37l4 4M69 37l-4 4M71 37l4 4M75 37l-4 4" stroke-width="2"/>'];
+  return '<svg class="pdsvg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 112h60M30 112V10h40v20" stroke="#0B5E7E" stroke-width="5"/><g stroke="#F2603F" stroke-width="4">' + p.slice(0, e).join('') + '</g></svg>';
+}
+function penduHtml(g){
+  const c = jxCommon('pendu', g); if (c) return c;
+  const max = state.penduErr || 7, devine = g.j2 === me, autre = g.j1 === me ? g.j2 : g.j1;
+  let h = '<div class="pdtop">' + penduSvg(g.erreurs) + '<div><div class="dwho">' + (devine ? 'Mot de ' + court(g.j1) : 'Ton mot pour ' + court(g.j2)) + '</div><div class="pderr"><b>' + g.erreurs + '</b> / ' + max + ' erreurs</div></div></div>';
+  const vis = g.statut === 'fini' && g.mot ? g.mot : g.motif;
+  const lmax = Math.max(...vis.split(' ').map(w => w.length)), cw = Math.max(15, Math.min(26, Math.floor(320 / lmax) - 4));
+  h += '<div class="pdmot" style="--w:' + cw + 'px">' + vis.split(' ').map(w => '<span>' + w.split('').map((ch, i) => '<i class="' + (ch === '_' ? 'v' : '') + '">' + (ch === '_' ? '' : esc(ch)) + '</i>').join('') + '</span>').join('') + '</div>';
+  if (!devine && g.mot && g.statut === 'jeu') h += '<p class="note" style="text-align:center;margin:0 0 8px">Ton mot : <b>' + esc(g.mot) + '</b></p>';
+  if (g.statut === 'jeu') {
+    if (devine) {
+      h += '<div class="pdkb">' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => { const u = g.lettres.indexOf(l) >= 0, ok = u && g.motif.indexOf(l) >= 0; return '<button data-l="' + l + '"' + (u ? ' disabled class="' + (ok ? 'ok' : 'ko') + '"' : '') + '>' + l + '</button>'; }).join('') + '</div>';
+    } else {
+      h += '<p class="wait">' + esc(autre) + ' devine...</p>' + (g.lettres.length ? '<p class="note" style="text-align:center">Lettres proposées : ' + g.lettres.map(l => '<b class="' + (g.motif.indexOf(l) >= 0 ? 'pos' : 'neg') + '">' + l + '</b>').join(' ') + '</p>' : '');
+    }
+    return h + '<button class="link" data-p="abandon">Abandonner</button>';
+  }
+  const v = g.gagnant;
+  h += '<div class="verdict' + (v === me ? ' hit' : '') + '">' + (v === me ? 'Victoire ! +' + g.gain + ' skegs' : esc(v) + ' gagne') + '</div>';
+  if (g.abandon) h += '<p class="wait" style="margin-top:0">' + esc(g.abandon) + ' a abandonné.</p>';
+  return h + '<button class="btn btn-s" data-p="close">Fermer</button>';
+}
+const jxHtml = (k, g) => k === 'pfc' ? pfcHtml(g) : penduHtml(g);
+function jxSync(k){
+  const J = JX[k], g = jxMine(k);
+  if (k === 'pendu' && pdLaunch) { $(J.bar).hidden = true; return; }
+  const key = g ? [g.id, g.statut, JSON.stringify(g.manches || g.lettres), g.erreurs, me].join('|') : '';
+  if (key !== J.key) {
+    J.key = key;
+    if (g) { $(J.body).innerHTML = jxHtml(k, g); if (!document.querySelector('.sheet.open')) openSheet(J.sheet); }
+    else if ($(J.sheet).classList.contains('open')) closeSheets();
+  }
+  const open = $(J.sheet).classList.contains('open');
+  $(J.bar).hidden = !g || open || BARS.some(b => b !== J.bar && !$(b).hidden);
+  if (g && !open) $(J.bar).textContent = (jxActif(g) ? (jxATonTour(k, g) ? (k === 'pfc' ? 'À toi de jouer à pierre-feuille-ciseaux' : 'À toi de deviner le mot') : J.nom + ' en cours avec ' + (g.j1 === me ? g.j2 : g.j1)) : 'Résultat : ' + J.nom.toLowerCase()) + ' - ouvrir';
+}
+function renderJx(k){
+  const J = JX[k];
+  if (!me) { $(J.players).innerHTML = '<p class="empty">Choisis ton nom en haut à droite pour jouer.</p>'; $(J.hist).innerHTML = ''; return; }
+  const on = state.enLigne || [];
+  const others = state.joueurs.filter(j => j !== me).sort((a, b) => (on.indexOf(b) >= 0) - (on.indexOf(a) >= 0));
+  $(J.players).innerHTML = others.map(j => {
+    const o = on.indexOf(j) >= 0;
+    return '<button class="row pljx" data-i="' + state.joueurs.indexOf(j) + '"><i class="dot' + (o ? ' on' : '') + '"></i><div class="mid"><div class="t">' + esc(j) + '</div><div class="s">' + (o ? 'En ligne' : 'Hors ligne') + '</div></div><span class="chip">' + (k === 'pendu' ? 'Choisir un mot' : 'Inviter') + '</span></button>';
+  }).join('');
+  const hs = pin ? J.list() : J.list().filter(g => g.statut === 'fini' || jxActif(g)).slice(0, 15);
+  $(J.hist).innerHTML = hs.length ? hs.map(g => {
+    const res = jxActif(g) ? 'En cours' : g.statut === 'fini' ? esc(g.gagnant) + ' gagne' : g.statut === 'refuse' ? 'Refusé' : g.statut === 'annule' ? 'Annulé' : 'Expiré';
+    const det = k === 'pfc' ? (g.score ? g.score[1] + ' - ' + g.score[2] : '') : (g.mot && !jxActif(g) ? 'Mot : ' + esc(g.mot) + ' - ' : '') + g.erreurs + ' erreur' + (g.erreurs > 1 ? 's' : '');
+    return '<div class="row"><div class="mid"><div class="t">' + esc(g.j1) + ' vs ' + esc(g.j2) + '</div><div class="s">' + (g.mise ? 'Mise ' + g.mise + ' - ' : '') + det + (g.abandon ? ' - abandon de ' + esc(g.abandon) : '') + '</div></div>' +
+      '<div class="val' + (g.gagnant ? ' pos' : '') + '" style="font-size:13px;max-width:45%;text-align:right;white-space:normal">' + res +
+      (pin ? '<br><button class="chip danger" style="margin-top:6px" data-delx="' + esc(g.id) + '">Supprimer</button>' : '') + '</div></div>';
+  }).join('') : '<p class="empty">Aucune partie pour le moment.</p>';
+}
+['pfc', 'pendu'].forEach(k => {
+  const J = JX[k];
+  $(J.bar).addEventListener('click', () => openSheet(J.sheet));
+  $(J.players).addEventListener('click', async e => {
+    const b = e.target.closest('.pljx'); if (!b) return;
+    const g = jxMine(k);
+    if (g && jxActif(g)) { toast('Tu as déjà une partie en cours.', true); return openSheet(J.sheet); }
+    const cible = state.joueurs[+b.dataset.i];
+    if (k === 'pendu') {
+      pdLaunch = cible;
+      $(J.body).innerHTML = '<div class="slip"><div class="q">Mot à faire deviner à</div><div class="o">' + esc(cible) + '</div></div>' +
+        '<label class="lbl" for="pdMot">Ton mot (ou une petite expression)</label><input type="text" id="pdMot" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="GENDARMERIE">' +
+        '<p class="note">Les accents sont retirés tout seuls. Espaces et tirets autorisés. ' + (state.penduErr || 7) + ' erreurs avant d\'être pendu.</p>' +
+        '<label class="lbl" for="pdMise">Mise en skegs (optionnel)</label><input type="number" id="pdMise" inputmode="numeric" min="0" placeholder="Pas de mise"><p class="note">' + esc(baseTxt('pendu')) + '</p><button class="btn btn-p" data-p="send">Envoyer le mot</button>';
+      openSheet(J.sheet); setTimeout(() => { const i = $('pdMot'); if (i) i.focus(); }, 250);
+      return;
+    }
+    openInv('pfc', 'Pierre-feuille-ciseaux', cible, async (mise, bb) => {
+      if (await send({ action: 'pfc_lancer', joueur: me, cible, mise }, 'Invitation envoyée', bb)) { J.key = ''; closeSheets(); jxSync(k); openSheet(J.sheet); }
+    });
+  });
+  $(J.hist).addEventListener('click', async e => {
+    const b = e.target.closest('[data-delx]'); if (!b) return;
+    if (!confirm('Supprimer cette partie ? Si elle a été gagnée, les skegs de la victoire sont retirés.')) return;
+    send({ action: k + '_supprimer', pin, id: b.dataset.delx }, 'Partie supprimée', b);
+  });
+  $(J.body).addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.p === 'send') {
+      const cible = pdLaunch, mot = ($('pdMot').value || '').trim();
+      if (!mot) return toast('Écris un mot.', true);
+      if (await send({ action: 'pendu_lancer', joueur: me, cible, mot, mise: miseVal('pdMise') }, 'Mot envoyé à ' + cible, b)) { pdLaunch = ''; J.key = ''; jxSync(k); openSheet(J.sheet); }
+      return;
+    }
+    const g = jxMine(k); if (!g) return;
+    if (b.dataset.c || b.dataset.l) {
+      $(J.body).querySelectorAll('[data-c],[data-l]').forEach(x => x.disabled = true);
+      await send(b.dataset.c ? { action: 'pfc_jouer', joueur: me, id: g.id, choix: b.dataset.c } : { action: 'pendu_jouer', joueur: me, id: g.id, lettre: b.dataset.l }, null);
+      J.key = ''; jxSync(k); return;
+    }
+    const act = b.dataset.p;
+    if (act === 'close') return closeSheets();
+    if (act === 'accept') return send({ action: k + '_repondre', joueur: me, id: g.id, accepte: true }, 'Partie lancée', b);
+    if (act === 'refuse') { jxMarkSeen(k, g.id); await send({ action: k + '_repondre', joueur: me, id: g.id, accepte: false }, 'Partie refusée', b); return closeSheets(); }
+    if (act === 'abandon') {
+      if (!confirm(g.statut === 'attente' ? 'Annuler l\'invitation ?' : 'Abandonner ? Ton adversaire gagne la partie.')) return;
+      await send({ action: k + '_abandon', joueur: me, id: g.id }, g.statut === 'attente' ? 'Invitation annulée' : 'Partie abandonnée', b);
+    }
+  });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'pdMot') { const b = $('pdBody').querySelector('[data-p="send"]'); if (b) b.click(); } });
+
+/* ---------- Roue de l’infortune ---------- */
+const ROUE_COL = ['#0B5E7E', '#F2603F', '#1FA79E', '#E39B1B', '#6A4FB3', '#D94A6A', '#2A6FB0', '#3E8E5E'];
+let roueBuilt = '', roueSpin = false, roueRot = null;
+function roueSvg(segs){
+  const n = segs.length, a = 360 / n, R = 140, pt = (deg, r) => { const t = (deg - 90) * Math.PI / 180; return [150 + r * Math.cos(t), 150 + r * Math.sin(t)]; };
+  let s = '<svg viewBox="0 0 300 300"><g id="roueG">';
+  segs.forEach((v, i) => {
+    const [x1, y1] = pt(i * a - a / 2, R), [x2, y2] = pt(i * a + a / 2, R), [tx, ty] = pt(i * a, R * 0.66);
+    s += '<path d="M150 150L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'A' + R + ' ' + R + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'Z" fill="' + ROUE_COL[i % ROUE_COL.length] + '" stroke="#fff" stroke-width="3"/>';
+    s += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" transform="rotate(' + (i * a) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="' + (String(v).length > 3 ? 19 : 22) + '">' + (v > 0 ? '+' + v : v) + '</text>';
+  });
+  return s + '</g><circle cx="150" cy="150" r="' + (R + 4) + '" fill="none" stroke="#fff" stroke-width="6"/><circle cx="150" cy="150" r="22" fill="#fff"/><circle cx="150" cy="150" r="10" fill="#0E2A36"/></svg>';
+}
+function roueSet(idx, anim){
+  const n = (state.roue || []).length || 8, base = (360 - idx * 360 / n) % 360;
+  const g = $('roueG'); if (!g) return;
+  roueRot = anim ? (Math.ceil(((roueRot || 0) + 1) / 360) + 5) * 360 + base + (Math.random() * 24 - 12) : base;
+  g.style.transition = anim ? 'transform 4.6s cubic-bezier(.15,.7,.15,1)' : 'none';
+  g.style.transform = 'rotate(' + roueRot + 'deg)';
+}
+function renderRoue(){
+  const segs = state.roue || [];
+  if (roueBuilt !== segs.join()) { roueBuilt = segs.join(); $('roueWheel').innerHTML = roueSvg(segs); roueRot = null; }
+  const jour = (state.roueJour || []).slice().sort((a, b) => b.ts - a.ts);
+  const mine = me && jour.find(x => x.joueur === me);
+  if (mine && roueRot === null && !roueSpin) roueSet(mine.idx, false);
+  $('roueGo').disabled = !me || !!mine || roueSpin;
+  $('roueGo').textContent = !me ? 'Choisis ton nom pour jouer' : mine && !roueSpin ? 'Déjà tourné aujourd\'hui' : 'Tourner la roue';
+  $('roueTxt').innerHTML = mine && !roueSpin ? 'Résultat du jour : <b class="' + (mine.montant > 0 ? 'pos' : mine.montant < 0 ? 'neg' : '') + '">' + (mine.montant > 0 ? '+' : '') + mine.montant + ' skegs</b>. Prochain tour demain.' : 'Un tour gratuit par jour. Entre ' + Math.min(...segs) + ' et +' + Math.max(...segs) + ' skegs.';
+  const vus = roueSpin ? jour.filter(x => x.joueur !== me) : jour;
+  $('roueHist').innerHTML = vus.length ? vus.map(x => '<div class="row"><div class="mid"><div class="t">' + esc(x.joueur) + '</div></div><div class="val ' + (x.montant > 0 ? 'pos' : x.montant < 0 ? 'neg' : '') + '">' + (x.montant > 0 ? '+' : '') + x.montant + '</div></div>').join('') : '<p class="empty">Personne n\'a encore tourné la roue aujourd\'hui.</p>';
+}
+$('roueGo').addEventListener('click', async () => {
+  if (roueSpin || !me) return;
+  roueSpin = true; $('roueGo').disabled = true;
+  if (!(await send({ action: 'roue', joueur: me }, null))) { roueSpin = false; return render(); }
+  const mine = (state.roueJour || []).find(x => x.joueur === me);
+  if (!mine) { roueSpin = false; return render(); }
+  roueSet(mine.idx, true);
+  setTimeout(() => { roueSpin = false; render(); toast(mine.montant > 0 ? '+' + mine.montant + ' skegs !' : mine.montant < 0 ? mine.montant + ' skegs... pas de chance' : 'Zéro. Retente demain.', mine.montant < 0); }, 4800);
+});
 
 /* ---------- Compteur Flip 7 (sur ce téléphone) ---------- */
 const LS_F7 = 'biteclic_f7b';
@@ -2230,6 +2785,42 @@ $('aSave').addEventListener('click', async () => {
     closeSheets();
   }
 });
+/* ---------- Réglages des récompenses (admin) ---------- */
+const GC_NOMS = { pc: 'Pour combien ?', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu' };
+const GC_GAGNE = { pc: 'Gain (celui qui ne fait pas le défi)', p4: 'Gain du gagnant', bn: 'Gain du gagnant', pfc: 'Gain du gagnant', pendu: 'Gain du gagnant' };
+const GC_PERD = { pc: 'Perte (celui qui fait le défi)', p4: 'Perte du perdant', bn: 'Perte du perdant', pfc: 'Perte du perdant', pendu: 'Perte du perdant' };
+let gcRoue = [];
+const jc = k => (state && state.jeux && state.jeux[k]) || { gain: 0, perteOn: false, perte: 0 };
+const perteTxt = k => jc(k).perteOn && jc(k).perte ? ' Défaite = −' + jc(k).perte + ' skegs.' : '';
+const perteTag = k => jc(k).perteOn && jc(k).perte ? '<span>Défaite −' + jc(k).perte + '</span>' : '';
+function gcDraw(){
+  const J = state.jeux || {};
+  $('gcBody').innerHTML = Object.keys(GC_NOMS).map(k => { const c = J[k] || jc(k); return '<div class="gcfg" data-k="' + k + '"><h4>' + GC_NOMS[k] + '</h4><div class="gcrow">' +
+    '<label>' + GC_GAGNE[k] + '<input type="number" inputmode="numeric" class="gcg" min="0" value="' + c.gain + '"></label>' +
+    '<label>' + GC_PERD[k] + '<input type="number" inputmode="numeric" class="gcp" min="0" value="' + (c.perte || 0) + '"' + (c.perteOn ? '' : ' disabled') + '></label></div>' +
+    '<label class="gcsw"><input type="checkbox" class="gco"' + (c.perteOn ? ' checked' : '') + '>Activer la perte de skegs</label></div>'; }).join('') +
+    '<div class="gcfg"><h4>Ration du jour</h4><div class="gcrow"><label>Skegs par jour<input type="number" inputmode="numeric" id="gcRation" min="0" value="' + (state.bonusMontant || 50) + '"></label></div></div>' +
+    '<div class="gcfg"><h4>Roue de l’infortune</h4><p class="note" style="margin:-4px 0 10px">Une case par valeur, de 4 à 12 cases. Mets un nombre négatif pour une case qui fait perdre des skegs.</p><div class="gcroue">' +
+    gcRoue.map((v, i) => '<input type="number" inputmode="numeric" data-r="' + i + '" value="' + v + '" aria-label="Case ' + (i + 1) + '">').join('') + '</div>' +
+    '<div class="gcbtns"><button type="button" data-gr="-"' + (gcRoue.length <= 4 ? ' disabled' : '') + '>Retirer une case</button><button type="button" data-gr="+"' + (gcRoue.length >= 12 ? ' disabled' : '') + '>Ajouter une case</button></div></div>';
+}
+$('aGains').addEventListener('click', () => { gcRoue = (state.roue || []).slice(); gcDraw(); openSheet('shGains'); });
+$('gcBody').addEventListener('change', e => { if (e.target.classList.contains('gco')) e.target.closest('.gcfg').querySelector('.gcp').disabled = !e.target.checked; });
+$('gcBody').addEventListener('input', e => { if (e.target.dataset.r != null) gcRoue[+e.target.dataset.r] = e.target.value; });
+$('gcBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-gr]'); if (!b) return;
+  if (b.dataset.gr === '+' && gcRoue.length < 12) gcRoue.push(0);
+  if (b.dataset.gr === '-' && gcRoue.length > 4) gcRoue.pop();
+  const keep = {}; $('gcBody').querySelectorAll('.gcfg[data-k]').forEach(c => keep[c.dataset.k] = { gain: c.querySelector('.gcg').value, perte: c.querySelector('.gcp').value, perteOn: c.querySelector('.gco').checked });
+  const ra = $('gcRation').value;
+  state.jeux = Object.assign({}, state.jeux, keep); gcDraw(); $('gcRation').value = ra;
+});
+$('gcSave').addEventListener('click', async () => {
+  const jeux = {};
+  $('gcBody').querySelectorAll('.gcfg[data-k]').forEach(c => jeux[c.dataset.k] = { gain: c.querySelector('.gcg').value, perteOn: c.querySelector('.gco').checked, perte: c.querySelector('.gcp').value || 0 });
+  jeux.ration = $('gcRation').value; jeux.roue = gcRoue.slice();
+  if (await send({ action: 'jeux_config', pin, jeux }, 'Récompenses enregistrées', $('gcSave'))) closeSheets();
+});
 function openPari(id){
   editId = id || null;
   const p = id ? pari(id) : null;
@@ -2307,11 +2898,11 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 $('demo').hidden = !DEMO;
 function schedule(){
   clearTimeout(pollT);
-  const d = myDuel(), g = myGame(), fast = (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN()));
+  const d = myDuel(), g = myGame(), fast = (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu'].some(k => { const x = jxMine(k); return x && jxActif(x); });
   pollT = setTimeout(async () => { if (!document.hidden) await refresh(); schedule(); }, fast ? 2000 : 6000);
 }
 refresh().then(() => { if (state && !me) openWho(); schedule(); initPush(); });
-if (location.hash === '#pc' || location.hash === '#p4' || location.hash === '#bn' || location.hash === '#f7') { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
+if (['#pc','#p4','#bn','#f7','#pfc','#pd','#roue'].indexOf(location.hash) >= 0) { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().then(schedule); });
 </script>
 </body>
