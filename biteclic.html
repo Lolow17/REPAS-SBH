@@ -336,6 +336,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .ghead{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
 .ghead h2{margin:0}
 .gback{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(14,42,54,.1);font-size:20px;font-weight:700;color:var(--acc)}
+/* ---- Cadeaux ---- */
+.gift{background:linear-gradient(150deg,#D94A6A,#F2603F 60%,#E39B1B);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:12px;box-shadow:0 10px 24px rgba(242,96,63,.3)}
+.gamt{font-family:var(--disp);font-weight:800;font-size:46px;line-height:1}.gamt small{font-size:15px;margin-left:6px}
+.gift p{font-size:17px;font-weight:700;margin:14px 0 8px;line-height:1.35}
+.gift span{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
 /* ---- Réglages gains ---- */
 .gcfg{background:#fff;border-radius:20px;padding:14px;margin-top:12px;box-shadow:0 6px 22px rgba(14,42,54,.08)}
 .gcfg h4{font-family:var(--disp);font-size:15px;margin:0 0 10px}
@@ -688,6 +693,26 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<section class="sheet" id="shGift">
+  <div class="sheet-h"><h3>Offrir des skegs</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <div class="lbl" style="display:flex;justify-content:space-between;align-items:center">Pour qui ?<button type="button" class="chip" id="gfAll">Tout le monde</button></div>
+    <div class="cz" id="gfWho"></div>
+    <label class="lbl" for="gfMt">Combien de skegs ?</label>
+    <input type="number" id="gfMt" inputmode="numeric" min="1" placeholder="100">
+    <label class="lbl" for="gfMsg">Message</label>
+    <textarea id="gfMsg" maxlength="200" style="min-height:90px" placeholder="Bravo pour la patrouille d'hier !"></textarea>
+    <button class="btn btn-p" id="gfSend">Offrir</button>
+    <h2 style="margin-top:24px;font-size:17px">Derniers cadeaux</h2>
+    <div id="gfHist"></div>
+  </div>
+</section>
+
+<section class="sheet" id="shGiftRecv">
+  <div class="sheet-h"><h3>Un cadeau pour toi</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="grBody"></div>
+</section>
+
 <section class="sheet" id="shGains">
   <div class="sheet-h"><h3>Récompenses des jeux</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -711,6 +736,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <input type="text" id="aCode" autocomplete="off">
     <button class="btn btn-p" id="aSave">Enregistrer</button>
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
+    <button class="btn btn-s" id="aGift">Offrir des skegs</button>
     <button class="btn btn-s" id="aQuit">Quitter le mode admin</button>
   </div>
 </section>
@@ -798,7 +824,7 @@ function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) thr
 function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, roue: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, roue: 0, cadeau: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
@@ -810,6 +836,7 @@ function detailSoldes(db) {
     });
   });
   (db.roue || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].roue += x.montant; });
+  (db.cadeaux || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].cadeau += x.montant; });
   (db.defis || []).forEach(function (x) {
     if (x.statut !== 'fini' || !x.perdant) return;
     var w = x.perdant === x.de ? x.a : x.de;
@@ -825,7 +852,7 @@ function detailSoldes(db) {
 }
 function calcSoldes(db) {
   var d = detailSoldes(db), s = {};
-  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.roue; }
+  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.roue + x.cadeau; }
   return s;
 }
 /* --- Pour combien ? --- */
@@ -1050,6 +1077,7 @@ function publicState(db, now, code, moi) {
   return { ok: true, joueurs: db.joueurs, depart: db.config.depart, paris: paris, mises: mises, secretOk: acc, secretActif: !!db.config.codeSecret, soldes: calcSoldes(db), defis: defis, statsPC: statsPC(db), now: now, cotes: cotes, p4: p4, statsP4: statsP4(db), p4Gain: cj.p4.gain, bn: bn, statsBN: statsBN(db), bnGain: cj.bn.gain, bnN: BN_N,
     pfc: db.pfc.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return pfcVue_(g, moi || ''); }), statsPFC: statsJx_(db, db.pfc), pfcGain: cj.pfc.gain,
     pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
+    cadeaux: (db.cadeaux || []).slice(-80).reverse(),
     jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
 }
@@ -1417,6 +1445,20 @@ function applyAction(db, a, now) {
     db[k0] = db[k0].filter(function (x) { return x.id !== a.id; });
     return;
   }
+  if (a.action === 'cadeau') {
+    var dest = cleanList_(a.joueurs).filter(function (j) { return db.joueurs.indexOf(j) >= 0; });
+    var mt = Math.round(Number(a.montant)), msg = String(a.message || '').trim().slice(0, 200);
+    if (!dest.length) fail('Choisis au moins un joueur.');
+    if (!(mt >= 1 && mt <= 100000)) fail('Montant entre 1 et 100000.');
+    db.cadeaux = db.cadeaux || [];
+    var grp = uid_('c');
+    dest.forEach(function (j, i) { db.cadeaux.push({ id: grp + '_' + i, groupe: grp, joueur: j, montant: mt, message: msg, ts: now }); });
+    return;
+  }
+  if (a.action === 'cadeau_supprimer') {
+    db.cadeaux = (db.cadeaux || []).filter(function (x) { return x.id !== a.id; });
+    return;
+  }
   if (a.action === 'jeux_config') {
     var nj = {}, src = a.jeux || {};
     var num = function (v, min, max, nom) { var n = Math.round(Number(v)); if (!(n >= min && n <= max)) fail(nom + ' : nombre entre ' + min + ' et ' + max + '.'); return n; };
@@ -1526,7 +1568,7 @@ async function refresh(){
 let toastT;
 function toast(m, err){ const t = $('toast'); t.textContent = m; t.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 2600); }
 function openSheet(id){ document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $(id).classList.add('open'); $('scrim').classList.add('open'); }
-function closeSheets(){ jxSeenOnClose(); const bb = myBN(); if ($('shBN').classList.contains('open') && bb && !bnActif(bb)) markSeenBN(bb.id); const gg = myGame(); if ($('shP4').classList.contains('open') && gg && !p4Actif(gg)) markSeenP4(gg.id); const dd = myDuel(); if ($('shDuel').classList.contains('open') && dd && !actif(dd)) markSeen(dd.id); document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $('scrim').classList.remove('open'); }
+function closeSheets(){ giftOnClose(); jxSeenOnClose(); const bb = myBN(); if ($('shBN').classList.contains('open') && bb && !bnActif(bb)) markSeenBN(bb.id); const gg = myGame(); if ($('shP4').classList.contains('open') && gg && !p4Actif(gg)) markSeenP4(gg.id); const dd = myDuel(); if ($('shDuel').classList.contains('open') && dd && !actif(dd)) markSeen(dd.id); document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); $('scrim').classList.remove('open'); }
 function pools(p){ const o = {}; let t = 0; p.options.forEach(x => o[x] = 0); state.mises.forEach(m => { if (m.pari === p.id) { o[m.option] = (o[m.option] || 0) + m.montant; t += m.montant; } }); return { o, t }; }
 function creditDispo(){ if (!me || !state) return false; const j = jourSBH_(sNow()); return !state.paris.some(p => p.auteur === me && p.jour === j); }
 function coteNow(p, o){ const c = state.cotes && state.cotes[p.id]; return c && c[o] ? c[o] : multPari_(p, coteDe(p.options.length, 0, 0)); }
@@ -1545,7 +1587,7 @@ function render(){
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
   $('btnAdmin').textContent = pin ? 'Réglages admin' : 'Administration';
-  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu');
+  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
 }
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
@@ -1636,7 +1678,8 @@ const SRC = [
   { k: 'bn', l: 'Bataille', c: '#b18cff' },
   { k: 'pfc', l: 'Pierre-feuille-ciseaux', c: '#ff9fb2' },
   { k: 'pendu', l: 'Pendu', c: '#ffb86b' },
-  { k: 'roue', l: 'Roue', c: '#9ad0f5' }
+  { k: 'roue', l: 'Roue', c: '#9ad0f5' },
+  { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' }
 ];
 const openRank = new Set();
 function renderRank(){
@@ -2785,6 +2828,51 @@ $('aSave').addEventListener('click', async () => {
     closeSheets();
   }
 });
+/* ---------- Cadeaux de skegs ---------- */
+const LS_GIFT = 'biteclic_cadeaux_vus';
+let gfSel = [], giftShown = '';
+function giftSeen(){ try { return JSON.parse(store.get(LS_GIFT)) || null; } catch(e){ return null; } }
+function giftDraw(){
+  $('gfWho').innerHTML = state.joueurs.map((j, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (gfSel.indexOf(j) >= 0) + '">' + esc(j) + '</button>').join('');
+  $('gfAll').textContent = gfSel.length === state.joueurs.length ? 'Personne' : 'Tout le monde';
+  const L = state.cadeaux || [], grp = [];
+  L.forEach(c => { let g = grp.find(x => x.groupe === c.groupe); if (!g) grp.push(g = { groupe: c.groupe, montant: c.montant, message: c.message, ts: c.ts, items: [] }); g.items.push(c); });
+  $('gfHist').innerHTML = grp.length ? grp.slice(0, 20).map(g => '<div class="row"><div class="mid"><div class="t">+' + g.montant + ' skegs · ' + (g.items.length === state.joueurs.length ? 'tout le monde' : g.items.map(c => esc(c.joueur)).join(', ')) + '</div><div class="s">' + (g.message ? '« ' + esc(g.message) + ' » · ' : '') + new Date(g.ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + '</div></div><button class="chip danger" data-gdel="' + esc(g.groupe) + '">Annuler</button></div>').join('') : '<p class="empty">Aucun cadeau pour le moment.</p>';
+}
+$('aGift').addEventListener('click', () => { gfSel = []; $('gfMt').value = ''; $('gfMsg').value = ''; giftDraw(); openSheet('shGift'); });
+$('gfWho').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const j = state.joueurs[+b.dataset.i], k = gfSel.indexOf(j); k >= 0 ? gfSel.splice(k, 1) : gfSel.push(j); giftDraw(); });
+$('gfAll').addEventListener('click', () => { gfSel = gfSel.length === state.joueurs.length ? [] : state.joueurs.slice(); giftDraw(); });
+$('gfSend').addEventListener('click', async () => {
+  const mt = Math.floor(Number($('gfMt').value) || 0);
+  if (!gfSel.length) return toast('Choisis au moins un joueur.', true);
+  if (mt < 1) return toast('Indique un montant.', true);
+  if (await send({ action: 'cadeau', pin, joueurs: gfSel, montant: mt, message: $('gfMsg').value }, 'Cadeau envoyé', $('gfSend'))) { gfSel = []; $('gfMt').value = ''; $('gfMsg').value = ''; giftDraw(); }
+});
+$('gfHist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-gdel]'); if (!b) return;
+  const ids = (state.cadeaux || []).filter(c => c.groupe === b.dataset.gdel).map(c => c.id);
+  if (!confirm('Annuler ce cadeau ? Les skegs seront retirés.')) return;
+  for (const id of ids) await send({ action: 'cadeau_supprimer', pin, id }, null);
+  toast('Cadeau annulé'); giftDraw();
+});
+function giftCheck(){
+  if (!me || !state.cadeaux) return;
+  let vus = giftSeen();
+  const miens = state.cadeaux.filter(c => c.joueur === me);
+  if (vus === null) { store.set(LS_GIFT, JSON.stringify(miens.map(c => c.id))); return; }
+  const nv = miens.filter(c => vus.indexOf(c.id) < 0);
+  if (!nv.length || document.querySelector('.sheet.open')) return;
+  giftShown = nv.map(c => c.id).join(',');
+  $('grBody').innerHTML = nv.map(c => '<div class="gift"><div class="gamt">+' + c.montant + '<small>skegs</small></div>' + (c.message ? '<p>' + esc(c.message) + '</p>' : '') + '<span>Offert par l\'admin</span></div>').join('') + '<button class="btn btn-p" data-close>Merci !</button>';
+  openSheet('shGiftRecv');
+}
+$('grBody').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheets(); });
+function giftOnClose(){
+  if (!giftShown || !$('shGiftRecv').classList.contains('open')) return;
+  const vus = giftSeen() || []; giftShown.split(',').forEach(id => { if (vus.indexOf(id) < 0) vus.push(id); });
+  store.set(LS_GIFT, JSON.stringify(vus.slice(-200))); giftShown = '';
+}
+
 /* ---------- Réglages des récompenses (admin) ---------- */
 const GC_NOMS = { pc: 'Pour combien ?', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu' };
 const GC_GAGNE = { pc: 'Gain (celui qui ne fait pas le défi)', p4: 'Gain du gagnant', bn: 'Gain du gagnant', pfc: 'Gain du gagnant', pendu: 'Gain du gagnant' };
