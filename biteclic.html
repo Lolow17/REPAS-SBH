@@ -358,6 +358,35 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .gcroue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .gcroue input{text-align:center;padding:10px 4px}
 .gcbtns{display:flex;gap:8px;margin-top:10px}.gcbtns button{flex:1;padding:10px;border-radius:999px;background:var(--surf2);font-weight:700}
+/* ---- Accueil ---- */
+.hhero{background:radial-gradient(120% 140% at 100% 0%,#1FA79E 0%,transparent 55%),linear-gradient(150deg,#0B5E7E,#0E2A36);color:#fff;border-radius:28px;padding:20px 18px 16px;margin:4px 0 16px;box-shadow:0 14px 30px rgba(11,94,126,.3);position:relative;overflow:hidden}
+.hhero::after{content:'';position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hhtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.hhsal{font-weight:700;font-size:14px;opacity:.85}
+.hh1{font-family:var(--disp);font-weight:800;font-size:38px;line-height:1.05;margin-top:4px}
+.hh1 small{font-size:14px;margin-left:6px;opacity:.85}
+.hhero p{margin:8px 0 14px;opacity:.85}
+.hhbtn{background:#fff;color:var(--acc);font-weight:800;border-radius:999px;padding:12px 18px}
+.hhrank{background:rgba(255,255,255,.14);color:#fff;border-radius:18px;padding:10px 14px;text-align:center;min-width:72px}
+.hhrank b{display:block;font-family:var(--disp);font-size:22px;line-height:1.1}.hhrank small{font-size:11px;opacity:.8}
+.hhchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1}
+.hhchips span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+.hhchips .dot{margin:0}
+.hsec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 10px}
+.hsec h3{font-family:var(--disp);font-size:17px;margin:0}.hsec span{font-size:12px;color:var(--mut);font-weight:600}
+.hduo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hduo .gt{min-height:150px}
+.gt-ration{background:linear-gradient(150deg,#E39B1B,#F2C14E)}
+.gt-ration.done,.gt-roue.done{filter:saturate(.35);opacity:.85}
+.gt-row{width:100%;min-height:0;flex-direction:row;align-items:center;gap:14px}
+.gt-row .gtx{flex:1}.gt-row .gs{margin:0}
+.htodo{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.htodo::-webkit-scrollbar{display:none}
+.htodo button{flex:none;min-width:150px;text-align:left;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 6px 18px rgba(14,42,54,.08);display:flex;flex-direction:column;gap:2px}
+.htodo b{font-family:var(--disp);font-size:13px}.htodo small{font-size:12px;color:var(--mut);font-weight:600}
+.htodo span{margin-top:8px;align-self:flex-start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--surf2);color:var(--mut)}
+.htodo button.on{box-shadow:0 0 0 2px var(--coral),0 6px 18px rgba(242,96,63,.2)}
+.htodo button.on span{background:var(--coral);color:#fff}
 /* ---- Morpion ---- */
 .gt-mo{background:linear-gradient(150deg,#3E8E5E,#7CC48F)}
 .mohead{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0 8px}
@@ -374,8 +403,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 /* ---- PFC / Pendu / Roue ---- */
 .gt-pfc{background:linear-gradient(150deg,#6A4FB3,#9A7FE0)}
 .gt-pd{background:linear-gradient(150deg,#B7652B,#E39B1B)}
-.gt-roue{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(120deg,#D94A6A,#F2603F 60%,#E39B1B)}
-.gt-roue .gtx{flex:1}.gt-roue .gs{margin:0}
+.gt-roue{background:linear-gradient(150deg,#D94A6A,#F2603F)}
 .gi svg{width:34px;height:34px}
 .gpd{font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:2px}
 .pfsc{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 12px}
@@ -493,9 +521,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <div class="demo" id="demo" hidden>Mode démo : les données restent sur ce téléphone. Renseigne API_URL dans le fichier pour jouer à plusieurs.</div>
 
 <main>
-  <section id="vParis">
-    <div id="bonusBox"></div>
-    <div id="notifBox"></div>
+  <section id="vParis" hidden>
     <div class="seg" id="segParis">
       <button data-f="cours" aria-pressed="true">En cours</button>
       <button data-f="fini" aria-pressed="false">Terminés</button>
@@ -506,15 +532,26 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <p class="note" id="creditNote" style="text-align:center"></p>
     <button class="link" id="btnAdmin">Administration</button>
   </section>
-  <section id="vPC" hidden>
+  <section id="vPC">
     <div id="wHub">
-      <h2>Jeux</h2>
-      <div class="hub">
+      <div class="hhero" id="hHero"></div>
+      <div id="notifBox"></div>
+      <div class="hsec"><h3>Bonus du jour</h3></div>
+      <div class="hduo">
+        <button class="gt gt-ration" id="tRation" type="button">
+          <span class="gi"><svg viewBox="0 0 40 40"><rect x="7" y="16" width="26" height="18" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M5 11h30v6H5zM20 11v23" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M20 11c-3-6-10-6-9-1 1 3 9 1 9 1zM20 11c3-6 10-6 9-1-1 3-9 1-9 1z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+          <span class="gtx"><b>Ration du jour</b><small id="tRationTxt">Skegs offerts chaque jour</small></span>
+          <span class="gs" id="hubRation"></span>
+        </button>
         <button class="gt gt-roue" data-g="roue">
           <span class="gi"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7L8.7 31.3" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span>
-          <span class="gtx"><b>Roue de l’infortune</b><small>Un tour gratuit par jour</small></span>
+          <span class="gtx"><b>Roue de l’infortune</b><small>Un tour par jour</small></span>
           <span class="gs" id="hubRoue"></span>
         </button>
+      </div>
+      <div id="hTodo"></div>
+      <div class="hsec"><h3>Les jeux</h3><span>Défie un collègue</span></div>
+      <div class="hub">
         <button class="gt gt-pc" data-g="pc">
           <span class="gi"><span class="gq">?</span></span>
           <span class="gtx"><b>Pour combien ?</b><small>Défie un collègue, le hasard décide</small></span>
@@ -545,12 +582,13 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
           <span class="gtx"><b>Morpion</b><small>Aligne 3 symboles</small></span>
           <span class="gs" id="hubMO"></span>
         </button>
-        <button class="gt gt-f7" data-g="f7">
-          <span class="gi"><span class="gc"><i>7</i></span></span>
-          <span class="gtx"><b>Flip 7</b><small>Compteur de points, carte par carte</small></span>
-          <span class="gs" id="hubF7"></span>
-        </button>
       </div>
+      <div class="hsec"><h3>Outils</h3></div>
+      <button class="gt gt-f7 gt-row" data-g="f7">
+        <span class="gi"><span class="gc"><i>7</i></span></span>
+        <span class="gtx"><b>Flip 7</b><small>Compteur de points, carte par carte</small></span>
+        <span class="gs" id="hubF7"></span>
+      </button>
     </div>
     <div id="wPC" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Pour combien ?</h2></div>
@@ -618,8 +656,8 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 </main>
 
 <nav class="tabs" id="tabs">
-  <button data-v="vParis" aria-pressed="true">Paris</button>
-  <button data-v="vPC" aria-pressed="false">Jeux</button>
+  <button data-v="vPC" aria-pressed="true">Jeux</button>
+  <button data-v="vParis" aria-pressed="false">Paris</button>
   <button data-v="vMises" aria-pressed="false">Mes mises</button>
   <button data-v="vRank" aria-pressed="false">Classement</button>
 </nav>
@@ -1663,7 +1701,7 @@ function render(){
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
   $('btnAdmin').textContent = pin ? 'Réglages admin' : 'Administration';
-  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
+  renderBonus(); renderHome(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
 }
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
@@ -1967,15 +2005,41 @@ function renderRankPC(){
 }
 
 function renderBonus(){
-  if (!me) { $('bonusBox').innerHTML = ''; return; }
-  const m = state.bonusMontant || 50, pris = (state.bonusPris || []).indexOf(me) >= 0;
-  $('bonusBox').innerHTML = pris
-    ? '<div class="bonus done"><div><div class="t">Ration du jour récupérée</div><div class="s">+' + m + ' skegs. Prochaine ration demain.</div></div></div>'
-    : '<div class="bonus"><div><div class="t">Ration de skegs du jour</div><div class="s">' + m + ' skegs offerts, une fois par jour.</div></div><button id="btnBonus">Récupérer +' + m + '</button></div>';
+  const m = state.bonusMontant || 50, pris = me && (state.bonusPris || []).indexOf(me) >= 0;
+  $('tRation').classList.toggle('done', !!pris);
+  $('tRationTxt').textContent = pris ? 'Récupérée. Prochaine demain.' : m + ' skegs offerts chaque jour';
+  $('hubRation').textContent = !me ? 'Choisis ton nom' : pris ? 'Fait : +' + m : 'Récupérer +' + m;
+  $('tRation').classList.toggle('live', !!me && !pris);
 }
-$('bonusBox').addEventListener('click', e => {
-  const b = e.target.closest('#btnBonus'); if (!b) return;
-  send({ action:'bonus', joueur: me }, '+' + (state.bonusMontant || 50) + ' skegs', b);
+$('tRation').addEventListener('click', e => {
+  e.stopPropagation();
+  if (!me) return openWho();
+  if ((state.bonusPris || []).indexOf(me) >= 0) return toast('Ration déjà récupérée aujourd\'hui.');
+  send({ action:'bonus', joueur: me }, '+' + (state.bonusMontant || 50) + ' skegs', $('tRation'));
+});
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+  if (!me) { $('hHero').innerHTML = '<div class="hh1">Bienvenue sur BiteClic</div><p>Choisis ton nom pour jouer.</p><button class="hhbtn" id="hhWho">Choisir mon nom</button>'; $('hTodo').innerHTML = ''; return; }
+  const sold = state.soldes[me] || 0, tri = Object.keys(state.soldes).sort((a, b) => state.soldes[b] - state.soldes[a]), rang = tri.indexOf(me) + 1;
+  const todo = [];
+  const add = (k, nom, g, tour, sheet) => { if (g) todo.push({ k, nom, tour, sheet, autre: g.j1 ? (g.j1 === me ? g.j2 : g.j1) : (g.de === me ? g.a : g.de) }); };
+  const d = myDuel(); if (d && actif(d)) add('pc', 'Pour combien ?', d, d.statut === 'attente' ? d.a === me : true, 'shDuel');
+  const p = myGame(); if (p && p4Actif(p)) add('p4', '4 en ligne', p, p.statut === 'attente' ? p.j2 === me : p.tour === (p.j1 === me ? 1 : 2), 'shP4');
+  const b = myBN(); if (b && bnActif(b)) add('bn', 'Bataille navale', b, b.statut === 'attente' ? b.j2 === me : b.statut === 'place' ? true : b.tour === (b.j1 === me ? 1 : 2), 'shBN');
+  [['pfc', 'pfc'], ['pendu', 'pd'], ['morpion', 'mo']].forEach(([k, g]) => { const x = jxMine(k); if (x && jxActif(x)) add(g, JX[k].nom, x, x.statut === 'attente' ? x.j2 === me : jxATonTour(k, x), JX[k].sheet); });
+  const aMoi = todo.filter(t => t.tour).length;
+  $('hHero').innerHTML = '<div class="hhtop"><div><div class="hhsal">Salut ' + court(me) + '</div><div class="hh1">' + fmt(sold) + '<small>skegs</small></div></div><button class="hhrank" data-v="vRank"><b>' + rang + (rang === 1 ? 'er' : 'e') + '</b><small>sur ' + tri.length + '</small></button></div>' +
+    '<div class="hhchips"><span>' + (aMoi ? aMoi + ' partie' + (aMoi > 1 ? 's' : '') + ' où c\'est ton tour' : todo.length ? todo.length + ' partie' + (todo.length > 1 ? 's' : '') + ' en cours' : 'Aucune partie en cours') + '</span>' + ((state.enLigne || []).filter(j => j !== me).length ? '<span><i class="dot on"></i>' + (state.enLigne || []).filter(j => j !== me).length + ' en ligne</span>' : '') + '</div>';
+  $('hTodo').innerHTML = todo.length ? '<div class="hsec"><h3>Tes parties</h3></div><div class="htodo">' + todo.map(t => '<button class="' + (t.tour ? 'on' : '') + '" data-g="' + t.k + '" data-sh="' + t.sheet + '"><b>' + t.nom + '</b><small>vs ' + court(t.autre) + '</small><span>' + (t.tour ? 'À toi' : 'En attente') + '</span></button>').join('') + '</div>' : '';
+}
+$('hHero').addEventListener('click', e => {
+  if (e.target.closest('#hhWho')) return openWho();
+  if (e.target.closest('.hhrank')) document.querySelector('#tabs button[data-v="vRank"]').click();
+});
+$('hTodo').addEventListener('click', e => {
+  const b = e.target.closest('[data-sh]'); if (!b) return;
+  e.stopPropagation(); setJeu(b.dataset.g); openSheet(b.dataset.sh);
 });
 
 /* ---------- 4 en ligne ---------- */
@@ -2317,7 +2381,7 @@ function setJeu(k){
   if (k === 'f7') f7Enter(); else if (typeof f7Close === 'function') f7Close();
   window.scrollTo(0, 0);
 }
-$('vPC').addEventListener('click', e => { const b = e.target.closest('.gt,.gback'); if (b) setJeu(b.dataset.g); });
+$('vPC').addEventListener('click', e => { const b = e.target.closest('.gt[data-g],.gback'); if (b) setJeu(b.dataset.g); });
 function renderHub(){
   if (!state) return;
   const on = (state.enLigne || []).filter(j => j !== me).length;
@@ -2334,6 +2398,7 @@ function renderHub(){
   $('hubMO').textContent = gmo && jxActif(gmo) ? (jxATonTour('morpion', gmo) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.morpion.gain() + ' skegs';
   $('hubPD').textContent = gp && jxActif(gp) ? (jxATonTour('pendu', gp) ? 'À toi de deviner' : 'Partie en cours') : '+' + JX.pendu.gain() + ' skegs';
   $('hubRoue').textContent = !me ? '1 tour par jour' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
+  document.querySelector('.gt-roue').classList.toggle('done', !!rr);
   document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi|dispo/.test(t.querySelector('.gs').textContent)));
 }
 
