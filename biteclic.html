@@ -525,7 +525,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <div class="seg" id="segParis">
       <button data-f="cours" aria-pressed="true">En cours</button>
       <button data-f="fini" aria-pressed="false">Terminés</button>
-      <button data-f="secret" aria-pressed="false">WIP</button>
+      <button data-f="secret" aria-pressed="false">NIP</button>
     </div>
     <div id="list"><p class="empty">Chargement</p></div>
     <button class="btn btn-p" id="btnNew" hidden>Proposer un pari</button>
@@ -770,7 +770,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <section class="sheet" id="shSec">
   <div class="sheet-h"><h3>Sécurité des codes</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
-    <p class="note" style="margin-top:0">Après 3 codes faux (admin ou WIP), l'appareil est bloqué 24 h pour les codes. Il peut continuer à jouer normalement.</p>
+    <p class="note" style="margin-top:0">Après 3 codes faux (admin ou NIP), l'appareil est bloqué 24 h pour les codes. Il peut continuer à jouer normalement.</p>
     <h2 style="font-size:17px;margin:16px 0 8px">Bloqués</h2>
     <div id="secBlocs"></div>
     <h2 style="font-size:17px;margin:22px 0 8px">Derniers essais</h2>
@@ -817,7 +817,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <input type="number" id="aDepart" inputmode="numeric" min="1">
     <label class="lbl" for="aPin">Nouveau code admin (laisser vide pour garder l'actuel)</label>
     <input type="text" id="aPin" autocomplete="off">
-    <label class="lbl" for="aCode">Code d'accès « Work in progress » (laisser vide pour garder l'actuel)</label>
+    <label class="lbl" for="aCode">Code d'accès « Niche in Progress » (laisser vide pour garder l'actuel)</label>
     <input type="text" id="aCode" autocomplete="off">
     <button class="btn btn-p" id="aSave">Enregistrer</button>
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
@@ -1706,7 +1706,7 @@ function render(){
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
     if (secretCode && state._code === secretCode) { secretCode = ''; store.set(LS_SECRET, ''); }
-    $('list').innerHTML = '<div class="card"><h3>Work in progress</h3><p class="note" style="margin-top:-4px">Nouvelle section en cours de développement.</p>' +
+    $('list').innerHTML = '<div class="card"><h3>Niche in Progress</h3><p class="note" style="margin-top:-4px">Nouvelle section en cours de développement.</p>' +
       (state.secretActif ? '<label class="lbl" for="secIn">Accès bêta</label><input type="password" id="secIn" autocomplete="off" inputmode="text"><button class="btn btn-s" id="secGo">Valider</button>'
                          : '<p class="note">Bientôt disponible.</p>') + '</div>';
     return;
@@ -1731,7 +1731,7 @@ function renderParis(){
       (p.statut === 'ferme' ? '<button class="chip" data-act="ouvert" data-id="' + esc(p.id) + '">Rouvrir</button>' : '') +
       (p.statut !== 'regle' ? '<button class="chip" data-act="regler" data-id="' + esc(p.id) + '">Régler</button>' : '<button class="chip" data-act="ferme" data-id="' + esc(p.id) + '">Annuler le résultat</button>') +
       '<button class="chip danger" data-act="del" data-id="' + esc(p.id) + '">Supprimer</button></div>';
-    return '<article class="card"><div class="card-h"><span class="badge b-' + p.statut + '">' + LBL[p.statut] + '</span>' + (p.secret ? '<span class="badge" style="background:rgba(242,193,78,.14);color:var(--warn)">WIP</span>' : '') + '<span>Cagnotte <b>' + fmt(t) + '</b></span></div>' +
+    return '<article class="card"><div class="card-h"><span class="badge b-' + p.statut + '">' + LBL[p.statut] + '</span>' + (p.secret ? '<span class="badge" style="background:rgba(242,193,78,.14);color:var(--warn)">NIP</span>' : '') + '<span>Cagnotte <b>' + fmt(t) + '</b></span></div>' +
       '<h3>' + esc(p.titre) + '</h3>' + (p.auteur ? '<p class="note" style="margin:-6px 0 10px">Proposé par ' + esc(p.auteur) + '</p>' : '') +
       ((p.concernes || []).length ? '<p class="concerne">Ne peuvent pas miser : ' + p.concernes.map(esc).join(', ') + '</p>' : '') +
       '<div class="odds">' + odds + '</div>' + betsHtml(p) + adm +
@@ -2999,7 +2999,7 @@ $('aSave').addEventListener('click', async () => {
 const dtFr = d => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 function secDraw(j){
   $('secBlocs').innerHTML = j.blocs.length ? j.blocs.map(b => '<div class="row"><div class="mid"><div class="t">' + esc(b.joueur || 'Nom inconnu') + '</div><div class="s">Bloqué jusqu\'au ' + dtFr(b.jusqua) + ' · appareil ' + esc(b.ip) + '</div></div><button class="chip" data-unb="' + esc(b.ip) + '">Débloquer</button></div>').join('') : '<p class="empty">Personne n\'est bloqué.</p>';
-  $('secEssais').innerHTML = j.essais.length ? j.essais.map(e => '<div class="row"><div class="mid"><div class="t">' + esc(e.joueur || 'Nom inconnu') + ' <span class="sectag ' + e.type + '">' + (e.type === 'admin' ? 'Admin' : 'WIP') + '</span></div><div class="s">' + dtFr(e.ts) + ' · ' + esc(e.ip) + '</div></div><div class="secv ' + (e.ok ? 'ok' : 'ko') + '">' + (e.ok ? 'Correct' : esc(e.essai)) + '</div></div>').join('') : '<p class="empty">Aucun essai enregistré.</p>';
+  $('secEssais').innerHTML = j.essais.length ? j.essais.map(e => '<div class="row"><div class="mid"><div class="t">' + esc(e.joueur || 'Nom inconnu') + ' <span class="sectag ' + e.type + '">' + (e.type === 'admin' ? 'Admin' : 'NIP') + '</span></div><div class="s">' + dtFr(e.ts) + ' · ' + esc(e.ip) + '</div></div><div class="secv ' + (e.ok ? 'ok' : 'ko') + '">' + (e.ok ? 'Correct' : esc(e.essai)) + '</div></div>').join('') : '<p class="empty">Aucun essai enregistré.</p>';
 }
 async function secCall(extra){
   if (DEMO) { secDraw({ blocs: [], essais: [] }); return; }
@@ -3105,7 +3105,7 @@ function openPari(id){
   $('pDel').hidden = !p;
   czSel = new Set(p ? (p.concernes || []) : []);
   renderCz();
-  $('pNote').textContent = (!id && filtre === 'secret' && state.secretOk ? 'Pari WIP : visible uniquement par ceux qui ont l\'accès, cotes x5. ' : '') + (pin ? '' : 'Tu as 1 crédit par jour pour proposer un pari. Une fois publié, tout le monde peut miser dessus, et c\'est l\'admin qui donne le résultat.');
+  $('pNote').textContent = (!id && filtre === 'secret' && state.secretOk ? 'Pari NIP : visible uniquement par ceux qui ont l\'accès, cotes x5. ' : '') + (pin ? '' : 'Tu as 1 crédit par jour pour proposer un pari. Une fois publié, tout le monde peut miser dessus, et c\'est l\'admin qui donne le résultat.');
   openSheet('shPari');
 }
 function renderCz(){
