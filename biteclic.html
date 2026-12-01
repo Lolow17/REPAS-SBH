@@ -336,6 +336,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .ghead{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
 .ghead h2{margin:0}
 .gback{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(14,42,54,.1);font-size:20px;font-weight:700;color:var(--acc)}
+/* ---- Sécurité ---- */
+.sectag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px;background:#E3EDF8;color:#2A6FB0}
+.sectag.wip{background:#F0ECFA;color:#6A4FB3}
+.secv{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;max-width:42%;text-align:right;word-break:break-all}
+.secv.ko{color:var(--coral)}.secv.ok{color:var(--teal);font-family:inherit}
 /* ---- Cadeaux ---- */
 .gift{background:linear-gradient(150deg,#D94A6A,#F2603F 60%,#E39B1B);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:12px;box-shadow:0 10px 24px rgba(242,96,63,.3)}
 .gamt{font-family:var(--disp);font-weight:800;font-size:46px;line-height:1}.gamt small{font-size:15px;margin-left:6px}
@@ -693,6 +698,17 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<section class="sheet" id="shSec">
+  <div class="sheet-h"><h3>Sécurité des codes</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <p class="note" style="margin-top:0">Après 3 codes faux (admin ou WIP), l'appareil est bloqué 24 h pour les codes. Il peut continuer à jouer normalement.</p>
+    <h2 style="font-size:17px;margin:16px 0 8px">Bloqués</h2>
+    <div id="secBlocs"></div>
+    <h2 style="font-size:17px;margin:22px 0 8px">Derniers essais</h2>
+    <div id="secEssais"></div>
+  </div>
+</section>
+
 <section class="sheet" id="shGift">
   <div class="sheet-h"><h3>Offrir des skegs</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -737,6 +753,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <button class="btn btn-p" id="aSave">Enregistrer</button>
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
     <button class="btn btn-s" id="aGift">Offrir des skegs</button>
+    <button class="btn btn-s" id="aSec">Sécurité des codes</button>
     <button class="btn btn-s" id="aQuit">Quitter le mode admin</button>
   </div>
 </section>
@@ -2828,6 +2845,27 @@ $('aSave').addEventListener('click', async () => {
     closeSheets();
   }
 });
+/* ---------- Sécurité des codes ---------- */
+const dtFr = d => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function secDraw(j){
+  $('secBlocs').innerHTML = j.blocs.length ? j.blocs.map(b => '<div class="row"><div class="mid"><div class="t">' + esc(b.joueur || 'Nom inconnu') + '</div><div class="s">Bloqué jusqu\'au ' + dtFr(b.jusqua) + ' · appareil ' + esc(b.ip) + '</div></div><button class="chip" data-unb="' + esc(b.ip) + '">Débloquer</button></div>').join('') : '<p class="empty">Personne n\'est bloqué.</p>';
+  $('secEssais').innerHTML = j.essais.length ? j.essais.map(e => '<div class="row"><div class="mid"><div class="t">' + esc(e.joueur || 'Nom inconnu') + ' <span class="sectag ' + e.type + '">' + (e.type === 'admin' ? 'Admin' : 'WIP') + '</span></div><div class="s">' + dtFr(e.ts) + ' · ' + esc(e.ip) + '</div></div><div class="secv ' + (e.ok ? 'ok' : 'ko') + '">' + (e.ok ? 'Correct' : esc(e.essai)) + '</div></div>').join('') : '<p class="empty">Aucun essai enregistré.</p>';
+}
+async function secCall(extra){
+  if (DEMO) { secDraw({ blocs: [], essais: [] }); return; }
+  try {
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'securite', pin, joueur: me }, extra || {})) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Erreur');
+    secDraw(j); return true;
+  } catch(e){ toast(e.message || 'Erreur réseau', true); }
+}
+$('aSec').addEventListener('click', async () => { $('secBlocs').innerHTML = $('secEssais').innerHTML = '<p class="empty">Chargement...</p>'; openSheet('shSec'); secCall(); });
+$('secBlocs').addEventListener('click', async e => {
+  const b = e.target.closest('[data-unb]'); if (!b) return;
+  b.disabled = true;
+  if (await secCall({ action: 'debloquer', ip: b.dataset.unb })) toast('Débloqué');
+});
+
 /* ---------- Cadeaux de skegs ---------- */
 const LS_GIFT = 'biteclic_cadeaux_vus';
 let gfSel = [], giftShown = '';
