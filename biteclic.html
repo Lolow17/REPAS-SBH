@@ -358,6 +358,19 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .gcroue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .gcroue input{text-align:center;padding:10px 4px}
 .gcbtns{display:flex;gap:8px;margin-top:10px}.gcbtns button{flex:1;padding:10px;border-radius:999px;background:var(--surf2);font-weight:700}
+/* ---- Morpion ---- */
+.gt-mo{background:linear-gradient(150deg,#3E8E5E,#7CC48F)}
+.mohead{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0 8px}
+.mohead div{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;font-weight:800;box-shadow:0 2px 8px rgba(14,42,54,.06);opacity:.6}
+.mohead div.on{opacity:1;box-shadow:0 0 0 2px var(--acc),0 4px 14px rgba(11,94,126,.15)}
+.mohead i{width:30px;height:30px;display:block}.mohead b{font-family:var(--disp);color:var(--mut);font-size:13px}
+.moboard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,300px);margin:0 auto 14px;background:var(--acc);padding:8px;border-radius:24px;box-shadow:0 10px 24px rgba(11,94,126,.25)}
+.moboard button{aspect-ratio:1;border-radius:16px;background:#fff;display:grid;place-items:center;padding:14%;transition:transform .1s}
+.moboard button:disabled{opacity:1}
+.moboard button:not(:disabled):active{transform:scale(.93)}
+.moboard button svg{width:100%;height:100%}
+.moboard button.last{box-shadow:inset 0 0 0 3px #E39B1B}
+.moboard button.win{background:#FFF4D6;box-shadow:inset 0 0 0 3px #E39B1B}
 /* ---- PFC / Pendu / Roue ---- */
 .gt-pfc{background:linear-gradient(150deg,#6A4FB3,#9A7FE0)}
 .gt-pd{background:linear-gradient(150deg,#B7652B,#E39B1B)}
@@ -527,6 +540,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
           <span class="gtx"><b>Pendu</b><small>Fais deviner un mot</small></span>
           <span class="gs" id="hubPD"></span>
         </button>
+        <button class="gt gt-mo" data-g="mo">
+          <span class="gi"><svg viewBox="0 0 40 40"><path d="M14 5v30M26 5v30M5 14h30M5 26h30" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M7 7l5 5M12 7l-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M28 28l5 5M33 28l-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <span class="gtx"><b>Morpion</b><small>Aligne 3 symboles</small></span>
+          <span class="gs" id="hubMO"></span>
+        </button>
         <button class="gt gt-f7" data-g="f7">
           <span class="gi"><span class="gc"><i>7</i></span></span>
           <span class="gtx"><b>Flip 7</b><small>Compteur de points, carte par carte</small></span>
@@ -569,6 +587,13 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
       <h2 style="margin-top:26px">Dernières parties</h2>
       <div id="pdHist"></div>
     </div>
+    <div id="wMO" hidden>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Morpion</h2></div>
+      <p class="note" style="margin:0 0 14px">Aligne 3 symboles avant ton adversaire. En cas de grille nulle, on rejoue. Le gagnant prend <b id="moGainTxt">+10</b> skegs.<span class="ptx" data-k="morpion"></span></p>
+      <div id="moPlayers"></div>
+      <h2 style="margin-top:26px">Dernières parties</h2>
+      <div id="moHist"></div>
+    </div>
     <div id="wRoue" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Roue de l’infortune</h2></div>
       <div class="rwrap"><div class="rptr"></div><div id="roueWheel"></div></div>
@@ -604,6 +629,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <button class="duelbar" id="bnBar" hidden></button>
 <button class="duelbar" id="pfcBar" hidden></button>
 <button class="duelbar" id="pdBar" hidden></button>
+<button class="duelbar" id="moBar" hidden></button>
 <div class="scrim" id="scrim"></div>
 
 <section class="sheet" id="shLaunch">
@@ -628,6 +654,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <section class="sheet" id="shPFC">
   <div class="sheet-h"><h3>Pierre-feuille-ciseaux</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b" id="pfcBody"></div>
+</section>
+
+<section class="sheet" id="shMO">
+  <div class="sheet-h"><h3>Morpion</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="moBody"></div>
 </section>
 
 <section class="sheet" id="shPD">
@@ -817,10 +848,10 @@ function gainsPari(p, mises) {
 }
 var PC_GAIN = 100; /* skegs pour celui qui inflige un Pour combien */
 /* --- Réglages des récompenses (modifiables par l'admin) --- */
-var JEUX_K = ['pc', 'p4', 'bn', 'pfc', 'pendu'];
+var JEUX_K = ['pc', 'p4', 'bn', 'pfc', 'pendu', 'morpion'];
 function cfgJeux_(db) {
   var c = (db.config && db.config.jeux) || {}, o = {};
-  var def = { pc: PC_GAIN, p4: P4_GAIN, bn: BN_GAIN, pfc: PFC_GAIN, pendu: PENDU_GAIN };
+  var def = { pc: PC_GAIN, p4: P4_GAIN, bn: BN_GAIN, pfc: PFC_GAIN, pendu: PENDU_GAIN, morpion: MORPION_GAIN };
   JEUX_K.forEach(function (k) { var x = c[k] || {}; o[k] = { gain: x.gain != null ? x.gain : def[k], perteOn: !!x.perteOn, perte: x.perte || 0 }; });
   o.ration = c.ration != null ? c.ration : BONUS_JOUR;
   o.roue = c.roue && c.roue.length ? c.roue : ROUE;
@@ -841,11 +872,11 @@ function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) thr
 function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, roue: 0, cadeau: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
-  [['p4', db.p4], ['bn', db.bn], ['pfc', db.pfc], ['pendu', db.pendu]].forEach(function (t) {
+  [['p4', db.p4], ['bn', db.bn], ['pfc', db.pfc], ['pendu', db.pendu], ['morpion', db.morpion]].forEach(function (t) {
     (t[1] || []).forEach(function (g) {
       if (!g.gagnant) return;
       if (g.gain && d[g.gagnant]) d[g.gagnant][t[0]] += g.gain;
@@ -869,7 +900,7 @@ function detailSoldes(db) {
 }
 function calcSoldes(db) {
   var d = detailSoldes(db), s = {};
-  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.roue + x.cadeau; }
+  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.morpion + x.roue + x.cadeau; }
   return s;
 }
 /* --- Pour combien ? --- */
@@ -1073,8 +1104,15 @@ function statsJx_(db, list) {
   });
   return s;
 }
+/* --- Morpion (une grille gagnante, nul = on rejoue) --- */
+var MORPION_GAIN = 10;
+var MO_LIGNES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+function moLigne_(g, v) { for (var i = 0; i < 8; i++) { var l = MO_LIGNES[i]; if (g[l[0]] === v && g[l[1]] === v && g[l[2]] === v) return l; } return null; }
+function jxListe_(db, act) { return act.indexOf('pfc_') === 0 ? db.pfc : act.indexOf('pendu_') === 0 ? db.pendu : db.morpion; }
+function jxCle_(act) { return act.split('_')[0]; }
 function jxInit_(db, now) {
-  db.pfc = db.pfc || []; db.pendu = db.pendu || []; db.roue = db.roue || [];
+  db.pfc = db.pfc || []; db.pendu = db.pendu || []; db.roue = db.roue || []; db.morpion = db.morpion || [];
+  db.morpion.forEach(function (g) { advanceJx_(g, now, PFC_TTL_ATTENTE, PFC_TTL_COUP); });
   db.pfc.forEach(function (g) { advanceJx_(g, now, PFC_TTL_ATTENTE, PFC_TTL_COUP); });
   db.pendu.forEach(function (g) { advanceJx_(g, now, PENDU_TTL_ATTENTE, PENDU_TTL_COUP); });
 }
@@ -1093,6 +1131,7 @@ function publicState(db, now, code, moi) {
   var bn = db.bn.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return bnVue_(g, moi || ''); });
   return { ok: true, joueurs: db.joueurs, depart: db.config.depart, paris: paris, mises: mises, secretOk: acc, secretActif: !!db.config.codeSecret, soldes: calcSoldes(db), defis: defis, statsPC: statsPC(db), now: now, cotes: cotes, p4: p4, statsP4: statsP4(db), p4Gain: cj.p4.gain, bn: bn, statsBN: statsBN(db), bnGain: cj.bn.gain, bnN: BN_N,
     pfc: db.pfc.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return pfcVue_(g, moi || ''); }), statsPFC: statsJx_(db, db.pfc), pfcGain: cj.pfc.gain,
+    morpion: db.morpion.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30), statsMorpion: statsJx_(db, db.morpion), morpionGain: cj.morpion.gain,
     pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
     cadeaux: (db.cadeaux || []).slice(-80).reverse(),
     jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
@@ -1316,8 +1355,8 @@ function applyAction(db, a, now) {
     db.paris = db.paris.filter(function (x) { return x.id !== pr.id; });
     return;
   }
-  if (a.action === 'pfc_lancer' || a.action === 'pendu_lancer') {
-    var pend = a.action === 'pendu_lancer', L0 = pend ? db.pendu : db.pfc;
+  if (a.action === 'pfc_lancer' || a.action === 'pendu_lancer' || a.action === 'morpion_lancer') {
+    var pend = a.action === 'pendu_lancer', L0 = jxListe_(db, a.action);
     if (db.joueurs.indexOf(a.joueur) < 0 || db.joueurs.indexOf(a.cible) < 0) fail('Joueur inconnu.');
     if (a.joueur === a.cible) fail('Tu ne peux pas jouer contre toi-même.');
     L0.forEach(function (g) {
@@ -1325,18 +1364,19 @@ function applyAction(db, a, now) {
       if (g.j1 === a.joueur || g.j2 === a.joueur) fail('Tu as déjà une partie en cours.');
       if (g.j1 === a.cible || g.j2 === a.cible) fail(a.cible + ' a déjà une partie en cours.');
     });
-    var base = { id: uid_(pend ? 'h' : 'f'), mise: miseLue_(db, a), j1: a.joueur, j2: a.cible, statut: 'attente', gagnant: '', gain: 0, abandon: '', ts: now, maj: now };
+    var base = { id: uid_(pend ? 'h' : a.action === 'morpion_lancer' ? 'x' : 'f'), mise: miseLue_(db, a), j1: a.joueur, j2: a.cible, statut: 'attente', gagnant: '', gain: 0, abandon: '', ts: now, maj: now };
     if (pend) {
       var mot = penduNorm_(a.mot), nl = mot.replace(/[^A-Z]/g, '').length;
       if (nl < 3) fail('Le mot doit faire au moins 3 lettres.');
       if (mot.length > 30) fail('30 caractères maximum.');
       base.mot = mot; base.lettres = []; base.erreurs = 0;
-    } else { base.manches = []; base.score = { 1: 0, 2: 0 }; }
+    } else if (a.action === 'morpion_lancer') { base.grille = [0, 0, 0, 0, 0, 0, 0, 0, 0]; base.tour = 0; base.premier = 0; base.nuls = 0; base.ligne = []; }
+    else { base.manches = []; base.score = { 1: 0, 2: 0 }; }
     L0.push(base);
     return;
   }
-  if (a.action === 'pfc_repondre' || a.action === 'pendu_repondre') {
-    var gr = (a.action === 'pfc_repondre' ? db.pfc : db.pendu).filter(function (x) { return x.id === a.id; })[0];
+  if (a.action === 'pfc_repondre' || a.action === 'pendu_repondre' || a.action === 'morpion_repondre') {
+    var gr = jxListe_(db, a.action).filter(function (x) { return x.id === a.id; })[0];
     if (!gr) fail('Cette partie n\'existe plus.');
     if (gr.statut !== 'attente') fail('Cette partie n\'attend plus de réponse.');
     if (a.joueur !== gr.j2) fail('Cette invitation ne t\'est pas adressée.');
@@ -1345,6 +1385,7 @@ function applyAction(db, a, now) {
     misePeut_(db, a.joueur, gr.mise);
     gr.statut = 'jeu';
     if (gr.manches) gr.manches = [{ 1: '', 2: '' }];
+    if (gr.grille) { gr.tour = Math.random() < 0.5 ? 1 : 2; gr.premier = gr.tour; }
     return;
   }
   if (a.action === 'pfc_jouer') {
@@ -1379,13 +1420,31 @@ function applyAction(db, a, now) {
     else if (gp.erreurs >= PENDU_ERR) { gp.statut = 'fini'; gp.gagnant = gp.j1; fin_(db, 'pendu', gp); }
     return;
   }
-  if (a.action === 'pfc_abandon' || a.action === 'pendu_abandon') {
-    var ga = (a.action === 'pfc_abandon' ? db.pfc : db.pendu).filter(function (x) { return x.id === a.id; })[0];
+  if (a.action === 'morpion_jouer') {
+    var gm = db.morpion.filter(function (x) { return x.id === a.id; })[0];
+    if (!gm) fail('Cette partie n\'existe plus.');
+    if (gm.statut !== 'jeu') fail('Cette partie n\'est pas en cours.');
+    var rm = a.joueur === gm.j1 ? 1 : (a.joueur === gm.j2 ? 2 : 0);
+    if (!rm) fail('Tu ne joues pas cette partie.');
+    if (gm.tour !== rm) fail('Ce n\'est pas ton tour.');
+    var cm = Math.floor(Number(a.cell));
+    if (!(cm >= 0 && cm <= 8) || gm.grille[cm]) fail('Case déjà prise.');
+    gm.grille[cm] = rm; gm.dernier = cm; gm.maj = now;
+    var lm = moLigne_(gm.grille, rm);
+    if (lm) { gm.statut = 'fini'; gm.gagnant = a.joueur; gm.ligne = lm; fin_(db, 'morpion', gm); }
+    else if (gm.grille.every(function (v) { return v; })) {
+      gm.nuls++; gm.grille = [0, 0, 0, 0, 0, 0, 0, 0, 0]; gm.dernier = -1;
+      gm.premier = 3 - gm.premier; gm.tour = gm.premier;
+    } else gm.tour = 3 - rm;
+    return;
+  }
+  if (a.action === 'pfc_abandon' || a.action === 'pendu_abandon' || a.action === 'morpion_abandon') {
+    var ga = jxListe_(db, a.action).filter(function (x) { return x.id === a.id; })[0];
     if (!ga) fail('Cette partie n\'existe plus.');
     if (a.joueur !== ga.j1 && a.joueur !== ga.j2) fail('Tu ne joues pas cette partie.');
     if (ga.statut === 'attente') { ga.statut = 'annule'; ga.maj = now; return; }
     if (ga.statut !== 'jeu') return;
-    ga.statut = 'fini'; ga.abandon = a.joueur; ga.gagnant = a.joueur === ga.j1 ? ga.j2 : ga.j1; fin_(db, a.action === 'pfc_abandon' ? 'pfc' : 'pendu', ga); ga.maj = now;
+    ga.statut = 'fini'; ga.abandon = a.joueur; ga.gagnant = a.joueur === ga.j1 ? ga.j2 : ga.j1; fin_(db, jxCle_(a.action), ga); ga.maj = now;
     return;
   }
   if (a.action === 'roue') {
@@ -1456,8 +1515,8 @@ function applyAction(db, a, now) {
     db.bn = db.bn.filter(function (x) { return x.id !== a.id; });
     return;
   }
-  if (a.action === 'pfc_supprimer' || a.action === 'pendu_supprimer') {
-    var k0 = a.action === 'pfc_supprimer' ? 'pfc' : 'pendu';
+  if (a.action === 'pfc_supprimer' || a.action === 'pendu_supprimer' || a.action === 'morpion_supprimer') {
+    var k0 = jxCle_(a.action);
     if (!db[k0].some(function (x) { return x.id === a.id; })) fail('Cette partie n\'existe plus.');
     db[k0] = db[k0].filter(function (x) { return x.id !== a.id; });
     return;
@@ -1479,7 +1538,7 @@ function applyAction(db, a, now) {
   if (a.action === 'jeux_config') {
     var nj = {}, src = a.jeux || {};
     var num = function (v, min, max, nom) { var n = Math.round(Number(v)); if (!(n >= min && n <= max)) fail(nom + ' : nombre entre ' + min + ' et ' + max + '.'); return n; };
-    var noms = { pc: 'Pour combien', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu' };
+    var noms = { pc: 'Pour combien', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu', morpion: 'Morpion' };
     JEUX_K.forEach(function (k) {
       var x = src[k] || {};
       nj[k] = { gain: num(x.gain, 0, 100000, noms[k] + ' (gain)'), perteOn: !!x.perteOn, perte: num(x.perte || 0, 0, 100000, noms[k] + ' (perte)') };
@@ -1604,7 +1663,7 @@ function render(){
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
   $('btnAdmin').textContent = pin ? 'Réglages admin' : 'Administration';
-  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
+  renderBonus(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
 }
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
@@ -1695,6 +1754,7 @@ const SRC = [
   { k: 'bn', l: 'Bataille', c: '#b18cff' },
   { k: 'pfc', l: 'Pierre-feuille-ciseaux', c: '#ff9fb2' },
   { k: 'pendu', l: 'Pendu', c: '#ffb86b' },
+  { k: 'morpion', l: 'Morpion', c: '#7fe0c8' },
   { k: 'roue', l: 'Roue', c: '#9ad0f5' },
   { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' }
 ];
@@ -1728,6 +1788,7 @@ function renderRank(){
           : x.k === 'p4' ? (s4.v || s4.d || s4.n ? ' <small>' + (s4.v || 0) + 'V ' + (s4.d || 0) + 'D' + (s4.n ? ' ' + s4.n + 'N' : '') + '</small>' : '')
           : x.k === 'bn' ? (sb.v || sb.d ? ' <small>' + (sb.v || 0) + 'V ' + (sb.d || 0) + 'D</small>' : '')
           : x.k === 'pfc' ? (sf.v || sf.d ? ' <small>' + (sf.v || 0) + 'V ' + (sf.d || 0) + 'D</small>' : '')
+          : x.k === 'morpion' ? ((m => m.v || m.d ? ' <small>' + (m.v || 0) + 'V ' + (m.d || 0) + 'D</small>' : '')((state.statsMorpion || {})[r.j] || {}))
           : x.k === 'pendu' ? (sd.v || sd.d ? ' <small>' + (sd.v || 0) + 'V ' + (sd.d || 0) + 'D</small>' : '') : '';
         return '<div><span><i style="background:' + x.c + '"></i>' + x.l + extra + '</span><b class="' + (r.d[x.k] > 0 ? 'pos' : r.d[x.k] < 0 ? 'neg' : '') + '">' + sgn(r.d[x.k]) + '</b></div>';
       }).join('') +
@@ -2251,8 +2312,8 @@ function renderRankBN(){
 
 /* ---------- Hub jeux ---------- */
 function setJeu(k){
-  ['Hub','PC','P4','BN','F7','PFC','PD','Roue'].forEach(x => $('w' + x).hidden = true);
-  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7', pfc: 'wPFC', pd: 'wPD', roue: 'wRoue' }[k] || 'wHub').hidden = false;
+  ['Hub','PC','P4','BN','F7','PFC','PD','MO','Roue'].forEach(x => $('w' + x).hidden = true);
+  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7', pfc: 'wPFC', pd: 'wPD', mo: 'wMO', roue: 'wRoue' }[k] || 'wHub').hidden = false;
   if (k === 'f7') f7Enter(); else if (typeof f7Close === 'function') f7Close();
   window.scrollTo(0, 0);
 }
@@ -2269,6 +2330,8 @@ function renderHub(){
   $('hubF7').textContent = f && f.started ? (f7Gagnant(f) ? 'Partie terminée' : 'Manche ' + (f.rounds.length + 1)) : 'Hors ligne';
   const gf = jxMine('pfc'), gp = jxMine('pendu'), rr = me && (state.roueJour || []).find(x => x.joueur === me);
   $('hubPFC').textContent = gf && jxActif(gf) ? (jxATonTour('pfc', gf) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.pfc.gain() + ' skegs';
+  const gmo = jxMine('morpion');
+  $('hubMO').textContent = gmo && jxActif(gmo) ? (jxATonTour('morpion', gmo) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.morpion.gain() + ' skegs';
   $('hubPD').textContent = gp && jxActif(gp) ? (jxATonTour('pendu', gp) ? 'À toi de deviner' : 'Partie en cours') : '+' + JX.pendu.gain() + ' skegs';
   $('hubRoue').textContent = !me ? '1 tour par jour' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
   document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi|dispo/.test(t.querySelector('.gs').textContent)));
@@ -2294,9 +2357,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target &&
 /* ---------- Pierre-feuille-ciseaux & Pendu ---------- */
 const JX = {
   pfc: { nom: 'Pierre-feuille-ciseaux', list: () => state.pfc || [], gain: () => state.pfcGain || 10, sheet: 'shPFC', body: 'pfcBody', bar: 'pfcBar', players: 'pfcPlayers', hist: 'pfcHist', seenKey: 'biteclic_pfcvus', key: '' },
+  morpion: { nom: 'Morpion', list: () => state.morpion || [], gain: () => state.morpionGain || 10, sheet: 'shMO', body: 'moBody', bar: 'moBar', players: 'moPlayers', hist: 'moHist', seenKey: 'biteclic_movus', key: '' },
   pendu: { nom: 'Pendu', list: () => state.pendu || [], gain: () => state.penduGain || 20, sheet: 'shPD', body: 'pdBody', bar: 'pdBar', players: 'pdPlayers', hist: 'pdHist', seenKey: 'biteclic_pdvus', key: '' }
 };
-const BARS = ['duelBar', 'p4Bar', 'bnBar', 'pfcBar', 'pdBar'];
+const BARS = ['duelBar', 'p4Bar', 'bnBar', 'pfcBar', 'pdBar', 'moBar'];
 const PFC_ICO = {
   pierre: '<svg viewBox="0 0 64 64"><path d="M9 43L15 24L29 13L46 17L57 32L53 48L36 55L17 52Z" fill="#9AABB2" stroke="#6E8188" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 13L31 30L15 24M31 30L46 17M31 30L36 55M31 30L57 32" stroke="#7D8F97" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M31 30L57 32L46 17Z" fill="#B7C4CA"/></svg>',
   feuille: '<svg viewBox="0 0 64 64"><path d="M15 7h25l10 10v40H15z" fill="#fff" stroke="#0B5E7E" stroke-width="3" stroke-linejoin="round"/><path d="M40 7v10h10" fill="none" stroke="#0B5E7E" stroke-width="3" stroke-linejoin="round"/><path d="M22 29h21M22 37h21M22 45h14" stroke="#1FA79E" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -2318,19 +2382,20 @@ function jxMine(k){
 function jxSeenOnClose(){
   pdLaunch = '';
   if (!state) return;
-  ['pfc', 'pendu'].forEach(k => { const g = jxMine(k); if ($(JX[k].sheet).classList.contains('open') && g && !jxActif(g)) jxMarkSeen(k, g.id); });
+  ['pfc', 'pendu', 'morpion'].forEach(k => { const g = jxMine(k); if ($(JX[k].sheet).classList.contains('open') && g && !jxActif(g)) jxMarkSeen(k, g.id); });
 }
 function jxATonTour(k, g){
   if (!g || g.statut !== 'jeu') return false;
   if (k === 'pfc') { const m = g.manches[g.manches.length - 1]; return !m[g.j1 === me ? 1 : 2]; }
+  if (k === 'morpion') return g.tour === (g.j1 === me ? 1 : 2);
   return g.j2 === me;
 }
 function jxCommon(k, g){
   const autre = g.j1 === me ? g.j2 : g.j1, fermer = '<button class="btn btn-s" data-p="close">Fermer</button>';
   if (g.statut === 'attente') {
     if (g.j2 === me) {
-      const txt = k === 'pfc' ? esc(g.j1) + ' te défie à pierre-feuille-ciseaux' : esc(g.j1) + ' t\'a choisi un mot à deviner';
-      const tags = k === 'pfc' ? '<span>2 manches gagnantes</span>' + miseTags('pfc', g)
+      const txt = k === 'pfc' ? esc(g.j1) + ' te défie à pierre-feuille-ciseaux' : k === 'morpion' ? esc(g.j1) + ' te défie au morpion' : esc(g.j1) + ' t\'a choisi un mot à deviner';
+      const tags = k === 'pfc' ? '<span>2 manches gagnantes</span>' + miseTags('pfc', g) : k === 'morpion' ? '<span>Nul = on rejoue</span>' + miseTags('morpion', g)
         : '<span>' + g.motif.replace(/[^_A-Z]/g, '').length + ' lettres</span><span>' + (state.penduErr || 7) + ' erreurs max</span>' + miseTags('pendu', g);
       return '<div class="dq"><div class="dwho">Invitation</div><div class="dtxt">' + txt + '</div><div class="dtags">' + tags + '</div></div>' +
         '<button class="btn btn-p" data-p="accept">Accepter</button><button class="btn btn-d" data-p="refuse">Refuser</button>';
@@ -2388,11 +2453,26 @@ function penduHtml(g){
   if (g.abandon) h += '<p class="wait" style="margin-top:0">' + esc(g.abandon) + ' a abandonné.</p>';
   return h + '<button class="btn btn-s" data-p="close">Fermer</button>';
 }
-const jxHtml = (k, g) => k === 'pfc' ? pfcHtml(g) : penduHtml(g);
+const MO_X = '<svg viewBox="0 0 40 40"><path d="M9 9l22 22M31 9L9 31" stroke="#F2603F" stroke-width="6" stroke-linecap="round"/></svg>';
+const MO_O = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#1FA79E" stroke-width="6"/></svg>';
+function moHtml(g){
+  const c = jxCommon('morpion', g); if (c) return c;
+  const moi = g.j1 === me ? 1 : 2, autre = moi === 1 ? g.j2 : g.j1, sym = r => r === 1 ? MO_X : MO_O;
+  let h = '<div class="mohead"><div class="' + (g.statut === 'jeu' && g.tour === moi ? 'on' : '') + '"><i>' + sym(moi) + '</i><span>Toi</span></div><b>vs</b><div class="' + (g.statut === 'jeu' && g.tour !== moi ? 'on' : '') + '"><i>' + sym(3 - moi) + '</i><span>' + court(autre) + '</span></div></div>';
+  if (g.statut === 'jeu') h += '<p class="wait" style="margin:4px 0 12px">' + (g.tour === moi ? '<b>À toi de jouer</b>' : 'Au tour de ' + esc(autre) + '...') + (g.nuls ? '<br><small>' + g.nuls + ' grille' + (g.nuls > 1 ? 's' : '') + ' nulle' + (g.nuls > 1 ? 's' : '') + ', on rejoue</small>' : '') + '</p>';
+  const peut = g.statut === 'jeu' && g.tour === moi;
+  h += '<div class="moboard">' + g.grille.map((v, i) => '<button data-cell="' + i + '" class="' + (g.ligne && g.ligne.indexOf(i) >= 0 ? 'win ' : '') + (i === g.dernier ? 'last' : '') + '"' + (v || !peut ? ' disabled' : '') + '>' + (v ? sym(v) : '') + '</button>').join('') + '</div>';
+  if (g.statut === 'jeu') return h + '<button class="link" data-p="abandon">Abandonner</button>';
+  const v = g.gagnant;
+  h += '<div class="verdict' + (v === me ? ' hit' : '') + '">' + (v === me ? 'Victoire ! +' + g.gain + ' skegs' : esc(v) + ' gagne') + '</div>';
+  if (g.abandon) h += '<p class="wait" style="margin-top:0">' + esc(g.abandon) + ' a abandonné.</p>';
+  return h + '<button class="btn btn-s" data-p="close">Fermer</button>';
+}
+const jxHtml = (k, g) => k === 'pfc' ? pfcHtml(g) : k === 'morpion' ? moHtml(g) : penduHtml(g);
 function jxSync(k){
   const J = JX[k], g = jxMine(k);
   if (k === 'pendu' && pdLaunch) { $(J.bar).hidden = true; return; }
-  const key = g ? [g.id, g.statut, JSON.stringify(g.manches || g.lettres), g.erreurs, me].join('|') : '';
+  const key = g ? [g.id, g.statut, JSON.stringify(g.manches || g.lettres || g.grille), g.erreurs, g.nuls, g.tour, me].join('|') : '';
   if (key !== J.key) {
     J.key = key;
     if (g) { $(J.body).innerHTML = jxHtml(k, g); if (!document.querySelector('.sheet.open')) openSheet(J.sheet); }
@@ -2400,7 +2480,7 @@ function jxSync(k){
   }
   const open = $(J.sheet).classList.contains('open');
   $(J.bar).hidden = !g || open || BARS.some(b => b !== J.bar && !$(b).hidden);
-  if (g && !open) $(J.bar).textContent = (jxActif(g) ? (jxATonTour(k, g) ? (k === 'pfc' ? 'À toi de jouer à pierre-feuille-ciseaux' : 'À toi de deviner le mot') : J.nom + ' en cours avec ' + (g.j1 === me ? g.j2 : g.j1)) : 'Résultat : ' + J.nom.toLowerCase()) + ' - ouvrir';
+  if (g && !open) $(J.bar).textContent = (jxActif(g) ? (jxATonTour(k, g) ? (k === 'pfc' ? 'À toi de jouer à pierre-feuille-ciseaux' : k === 'morpion' ? 'À toi de jouer au morpion' : 'À toi de deviner le mot') : J.nom + ' en cours avec ' + (g.j1 === me ? g.j2 : g.j1)) : 'Résultat : ' + J.nom.toLowerCase()) + ' - ouvrir';
 }
 function renderJx(k){
   const J = JX[k];
@@ -2414,13 +2494,13 @@ function renderJx(k){
   const hs = pin ? J.list() : J.list().filter(g => g.statut === 'fini' || jxActif(g)).slice(0, 15);
   $(J.hist).innerHTML = hs.length ? hs.map(g => {
     const res = jxActif(g) ? 'En cours' : g.statut === 'fini' ? esc(g.gagnant) + ' gagne' : g.statut === 'refuse' ? 'Refusé' : g.statut === 'annule' ? 'Annulé' : 'Expiré';
-    const det = k === 'pfc' ? (g.score ? g.score[1] + ' - ' + g.score[2] : '') : (g.mot && !jxActif(g) ? 'Mot : ' + esc(g.mot) + ' - ' : '') + g.erreurs + ' erreur' + (g.erreurs > 1 ? 's' : '');
+    const det = k === 'morpion' ? (g.nuls ? g.nuls + ' nul' + (g.nuls > 1 ? 's' : '') : 'Sans nul') : k === 'pfc' ? (g.score ? g.score[1] + ' - ' + g.score[2] : '') : (g.mot && !jxActif(g) ? 'Mot : ' + esc(g.mot) + ' - ' : '') + g.erreurs + ' erreur' + (g.erreurs > 1 ? 's' : '');
     return '<div class="row"><div class="mid"><div class="t">' + esc(g.j1) + ' vs ' + esc(g.j2) + '</div><div class="s">' + (g.mise ? 'Mise ' + g.mise + ' - ' : '') + det + (g.abandon ? ' - abandon de ' + esc(g.abandon) : '') + '</div></div>' +
       '<div class="val' + (g.gagnant ? ' pos' : '') + '" style="font-size:13px;max-width:45%;text-align:right;white-space:normal">' + res +
       (pin ? '<br><button class="chip danger" style="margin-top:6px" data-delx="' + esc(g.id) + '">Supprimer</button>' : '') + '</div></div>';
   }).join('') : '<p class="empty">Aucune partie pour le moment.</p>';
 }
-['pfc', 'pendu'].forEach(k => {
+['pfc', 'pendu', 'morpion'].forEach(k => {
   const J = JX[k];
   $(J.bar).addEventListener('click', () => openSheet(J.sheet));
   $(J.players).addEventListener('click', async e => {
@@ -2437,8 +2517,8 @@ function renderJx(k){
       openSheet(J.sheet); setTimeout(() => { const i = $('pdMot'); if (i) i.focus(); }, 250);
       return;
     }
-    openInv('pfc', 'Pierre-feuille-ciseaux', cible, async (mise, bb) => {
-      if (await send({ action: 'pfc_lancer', joueur: me, cible, mise }, 'Invitation envoyée', bb)) { J.key = ''; closeSheets(); jxSync(k); openSheet(J.sheet); }
+    openInv(k, J.nom, cible, async (mise, bb) => {
+      if (await send({ action: k + '_lancer', joueur: me, cible, mise }, 'Invitation envoyée', bb)) { J.key = ''; closeSheets(); jxSync(k); openSheet(J.sheet); }
     });
   });
   $(J.hist).addEventListener('click', async e => {
@@ -2455,6 +2535,11 @@ function renderJx(k){
       return;
     }
     const g = jxMine(k); if (!g) return;
+    if (b.dataset.cell) {
+      $(J.body).querySelectorAll('[data-cell]').forEach(x => x.disabled = true);
+      await send({ action: 'morpion_jouer', joueur: me, id: g.id, cell: +b.dataset.cell }, null);
+      J.key = ''; jxSync(k); return;
+    }
     if (b.dataset.c || b.dataset.l) {
       $(J.body).querySelectorAll('[data-c],[data-l]').forEach(x => x.disabled = true);
       await send(b.dataset.c ? { action: 'pfc_jouer', joueur: me, id: g.id, choix: b.dataset.c } : { action: 'pendu_jouer', joueur: me, id: g.id, lettre: b.dataset.l }, null);
@@ -2912,9 +2997,9 @@ function giftOnClose(){
 }
 
 /* ---------- Réglages des récompenses (admin) ---------- */
-const GC_NOMS = { pc: 'Pour combien ?', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu' };
-const GC_GAGNE = { pc: 'Gain (celui qui ne fait pas le défi)', p4: 'Gain du gagnant', bn: 'Gain du gagnant', pfc: 'Gain du gagnant', pendu: 'Gain du gagnant' };
-const GC_PERD = { pc: 'Perte (celui qui fait le défi)', p4: 'Perte du perdant', bn: 'Perte du perdant', pfc: 'Perte du perdant', pendu: 'Perte du perdant' };
+const GC_NOMS = { pc: 'Pour combien ?', p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu', morpion: 'Morpion' };
+const GC_GAGNE = { pc: 'Gain (celui qui ne fait pas le défi)', p4: 'Gain du gagnant', bn: 'Gain du gagnant', pfc: 'Gain du gagnant', pendu: 'Gain du gagnant', morpion: 'Gain du gagnant' };
+const GC_PERD = { pc: 'Perte (celui qui fait le défi)', p4: 'Perte du perdant', bn: 'Perte du perdant', pfc: 'Perte du perdant', pendu: 'Perte du perdant', morpion: 'Perte du perdant' };
 let gcRoue = [];
 const jc = k => (state && state.jeux && state.jeux[k]) || { gain: 0, perteOn: false, perte: 0 };
 const perteTxt = k => jc(k).perteOn && jc(k).perte ? ' Défaite = −' + jc(k).perte + ' skegs.' : '';
@@ -3024,11 +3109,11 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 $('demo').hidden = !DEMO;
 function schedule(){
   clearTimeout(pollT);
-  const d = myDuel(), g = myGame(), fast = (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu'].some(k => { const x = jxMine(k); return x && jxActif(x); });
+  const d = myDuel(), g = myGame(), fast = (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu', 'morpion'].some(k => { const x = jxMine(k); return x && jxActif(x); });
   pollT = setTimeout(async () => { if (!document.hidden) await refresh(); schedule(); }, fast ? 2000 : 6000);
 }
 refresh().then(() => { if (state && !me) openWho(); schedule(); initPush(); });
-if (['#pc','#p4','#bn','#f7','#pfc','#pd','#roue'].indexOf(location.hash) >= 0) { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
+if (['#pc','#p4','#bn','#f7','#pfc','#pd','#mo','#roue'].indexOf(location.hash) >= 0) { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().then(schedule); });
 </script>
 </body>
