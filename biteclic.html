@@ -379,6 +379,13 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .cright{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .cright small{font-size:11px;color:var(--mut)}
 .cright i{font-style:normal;min-width:20px;height:20px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+/* ---- Soldes admin ---- */
+.soedit{background:#fff;border-radius:20px;padding:14px;margin-bottom:16px;box-shadow:0 6px 18px rgba(14,42,54,.1)}
+.sohead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.sohead b{font-family:var(--disp);font-size:16px}.sohead span{font-weight:700;color:var(--mut)}
+.soedit .seg{margin-bottom:10px}
+.sobtns{display:flex;gap:8px;margin-top:12px}.sobtns .btn{margin:0;flex:1}
+#soListe .row.sel{box-shadow:inset 0 0 0 2px var(--acc)}
+#shSoldes .pos{color:var(--teal);font-weight:800}#shSoldes .neg{color:var(--coral);font-weight:800}
 /* ---- Cadeaux ---- */
 .gift{background:linear-gradient(150deg,#D94A6A,#F2603F 60%,#E39B1B);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:12px;box-shadow:0 10px 24px rgba(242,96,63,.3)}
 .gamt{font-family:var(--disp);font-weight:800;font-size:46px;line-height:1}.gamt small{font-size:15px;margin-left:6px}
@@ -836,6 +843,26 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   <div class="sheet-b" id="ncList"></div>
 </section>
 
+<section class="sheet" id="shSoldes">
+  <div class="sheet-h"><h3>Modifier les soldes</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <div id="soEdit" hidden>
+      <div class="soedit">
+        <div class="sohead"><b id="soNom"></b><span id="soActuel"></span></div>
+        <div class="seg" id="soMode"><button type="button" data-m="fixer" aria-pressed="true">Fixer le solde à</button><button type="button" data-m="ajouter" aria-pressed="false">Ajouter / retirer</button></div>
+        <input type="number" id="soVal" inputmode="numeric" placeholder="1000">
+        <p class="note" id="soApercu" style="margin:6px 0 0"></p>
+        <input type="text" id="soMotif" maxlength="120" placeholder="Motif (optionnel)" style="margin-top:10px">
+        <div class="sobtns"><button type="button" class="btn btn-s" id="soAnnul">Annuler</button><button type="button" class="btn btn-p" id="soSave">Enregistrer</button></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:0">Touche un joueur pour changer son solde. La correction apparaît dans son détail au classement.</p>
+    <div id="soListe"></div>
+    <h2 style="font-size:17px;margin:22px 0 8px">Dernières corrections</h2>
+    <div id="soHist"></div>
+  </div>
+</section>
+
 <section class="sheet" id="shGift">
   <div class="sheet-h"><h3>Offrir des skegs</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -879,6 +906,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <input type="text" id="aCode" autocomplete="off">
     <button class="btn btn-p" id="aSave">Enregistrer</button>
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
+    <button class="btn btn-s" id="aSoldes">Modifier les soldes</button>
     <button class="btn btn-s" id="aGift">Offrir des skegs</button>
     <button class="btn btn-s" id="aSec">Sécurité des codes</button>
     <button class="btn btn-s" id="aQuit">Quitter le mode admin</button>
@@ -968,7 +996,7 @@ function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) thr
 function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0, ajust: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
@@ -981,6 +1009,7 @@ function detailSoldes(db) {
   });
   (db.roue || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].roue += x.montant; });
   (db.cadeaux || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].cadeau += x.montant; });
+  (db.ajust || []).forEach(function (x) { if (d[x.joueur]) d[x.joueur].ajust += x.montant; });
   (db.defis || []).forEach(function (x) {
     if (x.statut !== 'fini' || !x.perdant) return;
     var w = x.perdant === x.de ? x.a : x.de;
@@ -996,7 +1025,7 @@ function detailSoldes(db) {
 }
 function calcSoldes(db) {
   var d = detailSoldes(db), s = {};
-  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.morpion + x.roue + x.cadeau; }
+  for (var j in d) { var x = d[j]; s[j] = x.depart + x.ration + x.paris - x.enJeu + x.pc + x.p4 + x.bn + x.pfc + x.pendu + x.morpion + x.roue + x.cadeau + x.ajust; }
   return s;
 }
 /* --- Pour combien ? --- */
@@ -1229,7 +1258,7 @@ function publicState(db, now, code, moi) {
     pfc: db.pfc.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return pfcVue_(g, moi || ''); }), statsPFC: statsJx_(db, db.pfc), pfcGain: cj.pfc.gain,
     morpion: db.morpion.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30), statsMorpion: statsJx_(db, db.morpion), morpionGain: cj.morpion.gain,
     pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
-    cadeaux: (db.cadeaux || []).slice(-80).reverse(), chat: moi ? (db.chat || []).filter(function (m) { return m.joueur === moi || m.cible === moi; }).slice(-300) : [],
+    cadeaux: (db.cadeaux || []).slice(-80).reverse(), ajust: (db.ajust || []).slice(-60).reverse(), chat: moi ? (db.chat || []).filter(function (m) { return m.joueur === moi || m.cible === moi; }).slice(-300) : [],
     jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
 }
@@ -1639,6 +1668,20 @@ function applyAction(db, a, now) {
     dest.forEach(function (j, i) { db.cadeaux.push({ id: grp + '_' + i, groupe: grp, joueur: j, montant: mt, message: msg, ts: now }); });
     return;
   }
+  if (a.action === 'solde_fixer') {
+    if (db.joueurs.indexOf(a.cible) < 0) fail('Joueur inconnu.');
+    var vf = Math.round(Number(a.valeur));
+    if (!isFinite(vf) || Math.abs(vf) > 10000000) fail('Montant invalide.');
+    var delta = a.mode === 'fixer' ? vf - calcSoldes(db)[a.cible] : vf;
+    if (!delta) fail('Rien à changer.');
+    db.ajust = db.ajust || [];
+    db.ajust.push({ id: uid_('a'), joueur: a.cible, montant: delta, avant: calcSoldes(db)[a.cible], motif: String(a.motif || '').trim().slice(0, 120), ts: now });
+    return;
+  }
+  if (a.action === 'ajust_supprimer') {
+    db.ajust = (db.ajust || []).filter(function (x) { return x.id !== a.id; });
+    return;
+  }
   if (a.action === 'chat_supprimer') {
     db.chat = (db.chat || []).filter(function (x) { return x.id !== a.id; });
     return;
@@ -1868,7 +1911,8 @@ const SRC = [
   { k: 'pendu', l: 'Pendu', c: '#ffb86b' },
   { k: 'morpion', l: 'Morpion', c: '#7fe0c8' },
   { k: 'roue', l: 'Roue', c: '#9ad0f5' },
-  { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' }
+  { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' },
+  { k: 'ajust', l: 'Corrections admin', c: '#c4cdd1' }
 ];
 const openRank = new Set();
 function renderRank(){
@@ -3186,6 +3230,47 @@ $('chatBar').addEventListener('submit', async e => {
   if (!(await send({ action: 'chat', joueur: me, cible: chatWith, texte: t }, null))) $('chatIn').value = t;
   else renderChat(true);
 });
+/* ---------- Modifier les soldes (admin) ---------- */
+let soJ = '', soM = 'fixer';
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
+function soDraw(){
+  const S = state.soldes || {};
+  $('soListe').innerHTML = state.joueurs.slice().sort((a, b) => S[b] - S[a]).map(j => '<button class="row' + (j === soJ ? ' sel' : '') + '" data-so="' + esc(j) + '"><div class="mid"><div class="t">' + esc(j) + '</div></div><div class="val">' + fmt(S[j] || 0) + '</div></button>').join('');
+  const H = state.ajust || [];
+  $('soHist').innerHTML = H.length ? H.slice(0, 30).map(a => '<div class="row"><div class="mid"><div class="t">' + esc(a.joueur) + ' <span class="' + (a.montant > 0 ? 'pos' : 'neg') + '">' + sgn(a.montant) + '</span></div><div class="s">' + (a.motif ? esc(a.motif) + ' · ' : '') + new Date(a.ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · avant : ' + fmt(a.avant || 0) + '</div></div><button class="chip danger" data-sodel="' + esc(a.id) + '">Annuler</button></div>').join('') : '<p class="empty">Aucune correction pour le moment.</p>';
+  if (soJ) soApercu();
+}
+function soApercu(){
+  const cur = (state.soldes || {})[soJ] || 0, v = Math.round(Number($('soVal').value));
+  $('soNom').textContent = soJ; $('soActuel').textContent = fmt(cur) + ' skegs';
+  if ($('soVal').value === '' || !isFinite(v)) { $('soApercu').textContent = ''; return; }
+  const nv = soM === 'fixer' ? v : cur + v, d = nv - cur;
+  $('soApercu').innerHTML = 'Nouveau solde : <b>' + fmt(nv) + '</b> (' + (d ? sgn(d) : 'inchangé') + ')';
+}
+$('aSoldes').addEventListener('click', () => { soJ = ''; $('soEdit').hidden = true; soDraw(); openSheet('shSoldes'); });
+$('soListe').addEventListener('click', e => {
+  const b = e.target.closest('[data-so]'); if (!b) return;
+  soJ = b.dataset.so; $('soVal').value = ''; $('soMotif').value = ''; $('soEdit').hidden = false; soDraw();
+  document.querySelector('#shSoldes .sheet-b').scrollTop = 0; setTimeout(() => $('soVal').focus(), 150);
+});
+$('soMode').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  soM = b.dataset.m; $('soMode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('soVal').placeholder = soM === 'fixer' ? '1000' : '+100 ou -100'; soApercu();
+});
+$('soVal').addEventListener('input', soApercu);
+$('soAnnul').addEventListener('click', () => { soJ = ''; $('soEdit').hidden = true; soDraw(); });
+$('soSave').addEventListener('click', async () => {
+  const v = Math.round(Number($('soVal').value));
+  if ($('soVal').value === '' || !isFinite(v)) return toast('Indique un montant.', true);
+  if (await send({ action: 'solde_fixer', pin, joueur: me, cible: soJ, mode: soM, valeur: v, motif: $('soMotif').value }, 'Solde de ' + soJ + ' modifié', $('soSave'))) { soJ = ''; $('soEdit').hidden = true; soDraw(); }
+});
+$('soHist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sodel]'); if (!b) return;
+  if (!confirm('Annuler cette correction ? Le solde revient comme avant.')) return;
+  if (await send({ action: 'ajust_supprimer', pin, id: b.dataset.sodel }, 'Correction annulée', b)) soDraw();
+});
+
 /* ---------- Cadeaux de skegs ---------- */
 const LS_GIFT = 'biteclic_cadeaux_vus';
 let gfSel = [], giftShown = '';
