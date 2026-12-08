@@ -386,6 +386,28 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .sobtns{display:flex;gap:8px;margin-top:12px}.sobtns .btn{margin:0;flex:1}
 #soListe .row.sel{box-shadow:inset 0 0 0 2px var(--acc)}
 #shSoldes .pos{color:var(--teal);font-weight:800}#shSoldes .neg{color:var(--coral);font-weight:800}
+/* ---- Paris : tableau de bord ---- */
+.msum{background:linear-gradient(150deg,#0E2A36,#0B5E7E);color:#fff;border-radius:24px;padding:16px;margin:4px 0 14px;box-shadow:0 12px 28px rgba(11,94,126,.25)}
+.mhead{display:flex;justify-content:space-between;align-items:center}.mhead h3{font-family:var(--disp);font-size:18px;margin:0;color:#fff}
+.mlink{color:#7FE0C8;font-weight:800;font-size:13px;padding:0}
+.mstats{display:flex;margin-top:12px}.mstats div{flex:1}.mstats small{display:block;font-size:11px;font-weight:700;opacity:.75}
+.mstats b{font-family:var(--disp);font-size:21px}.msum .gp{color:#7FE0C8}.msum .mneg{color:#FFB4A2}
+.mlist{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.mli{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:600;color:#fff;text-align:left;width:100%}
+.mli b{font-weight:800}.mli small{opacity:.7;font-weight:700}.mli>span:last-child{font-family:var(--disp);font-weight:800;white-space:nowrap}
+.mvide{margin:12px 0 0;font-size:13px;opacity:.8;font-weight:600}
+.mbil{font-size:12.5px;font-weight:700;opacity:.9;margin-bottom:2px}.mbil b{font-family:var(--disp)}
+.odds.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.odd{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1px;padding:9px 6px 12px;min-height:62px}
+.odd .on{font-size:12.5px;font-weight:800;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.odds:not(.g3) .odd .on{white-space:normal;font-size:13px}
+.odd .oc{font-size:15px}
+.odd .om{font-size:10.5px;font-weight:800;color:var(--teal)}
+.odd .track{position:absolute;left:8px;right:8px;bottom:6px;height:4px;border-radius:2px;background:#fff;overflow:hidden}
+.odd .track .bar{position:absolute;left:0;top:0;bottom:0;height:auto;opacity:1;border-radius:2px}
+.odd.mine{background:var(--teal)}.odd.mine .on,.odd.mine .oc,.odd.mine .om{color:#fff}.odd.mine .track{background:rgba(255,255,255,.35)}.odd.mine .track .bar{background:#fff}
+.odd.win{box-shadow:inset 0 0 0 2px var(--teal)}.odd.win .oc{color:var(--teal);font-size:12px}
+.card.flash{box-shadow:0 0 0 3px var(--gold,#E39B1B),0 6px 22px rgba(14,42,54,.08)!important;transition:box-shadow .3s}
 /* ---- Cadeaux ---- */
 .gift{background:linear-gradient(150deg,#D94A6A,#F2603F 60%,#E39B1B);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:12px;box-shadow:0 10px 24px rgba(242,96,63,.3)}
 .gamt{font-family:var(--disp);font-weight:800;font-size:46px;line-height:1}.gamt small{font-size:15px;margin-left:6px}
@@ -569,6 +591,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 
 <main>
   <section id="vParis" hidden>
+    <div id="mises"></div>
     <div class="seg" id="segParis">
       <button data-f="cours" aria-pressed="true">En cours</button>
       <button data-f="fini" aria-pressed="false">Terminés</button>
@@ -692,10 +715,6 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
       <div id="f7"></div>
     </div>
   </section>
-  <section id="vMises" hidden>
-    <h2>Mes mises</h2>
-    <div id="mises"></div>
-  </section>
   <section id="vChat" hidden>
     <div id="chatHome">
       <div class="hsec" style="margin-top:6px"><h3 style="font-size:22px">Messages</h3><button class="cnew" id="chatNew">Nouveau</button></div>
@@ -719,7 +738,6 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <nav class="tabs" id="tabs">
   <button data-v="vPC" aria-pressed="true">Jeux</button>
   <button data-v="vParis" aria-pressed="false">Paris</button>
-  <button data-v="vMises" aria-pressed="false">Mes mises</button>
   <button data-v="vRank" aria-pressed="false">Classement</button>
   <button data-v="vChat" aria-pressed="false">Chat<i class="tbadge" id="chatBadge" hidden></i></button>
 </nav>
@@ -1837,12 +1855,15 @@ function renderParis(){
   $('list').innerHTML = lock + ps.map(p => {
     const { o, t } = pools(p);
     const mine = {}; state.mises.forEach(m => { if (m.pari === p.id && m.joueur === me) mine[m.option] = (mine[m.option] || 0) + m.montant; });
+    const g3 = p.options.length > 4 && p.options.every(x => optCourt(x).length <= 13);
     const odds = p.options.map((x, i) => {
-      const cls = p.statut === 'regle' ? (x === p.gagnant ? ' win' : ' lose') : '';
+      const cls = (p.statut === 'regle' ? (x === p.gagnant ? ' win' : ' lose') : '') + (mine[x] ? ' mine' : '');
+      const c = coteNow(p, x);
       return '<button class="odd' + cls + '" data-id="' + esc(p.id) + '" data-i="' + i + '"' + (p.statut !== 'ouvert' ? ' disabled' : '') + '>' +
-        '<span class="on">' + esc(x) + (mine[x] ? '<small>Ta mise ' + fmt(mine[x]) + '</small>' : '') + '</span>' +
-        '<span class="oc">' + (p.statut === 'regle' ? '' : 'x' + coteNow(p, x).toFixed(2)) + '</span>' +
-        (t ? '<i class="bar" style="width:' + Math.round(100 * o[x] / t) + '%"></i>' : '') + '</button>';
+        '<span class="on">' + esc(optCourt(x)) + '</span>' +
+        '<span class="oc">' + (p.statut === 'regle' ? (x === p.gagnant ? 'Gagnant' : '') : (c >= 10 ? c.toFixed(1) : c.toFixed(2))) + '</span>' +
+        (mine[x] ? '<small class="om">Ta mise ' + fmt(mine[x]) + '</small>' : '') +
+        '<i class="track"><i class="bar" style="width:' + (t ? Math.round(100 * o[x] / t) : 0) + '%"></i></i></button>';
     }).join('');
     const adm = !pin ? '' : '<div class="adm-row">' +
       (p.statut !== 'regle' ? '<button class="chip" data-act="edit" data-id="' + esc(p.id) + '">Modifier</button>' : '') +
@@ -1853,7 +1874,7 @@ function renderParis(){
     return '<article class="card"><div class="card-h"><span class="badge b-' + p.statut + '">' + LBL[p.statut] + '</span>' + (p.secret ? '<span class="badge" style="background:rgba(242,193,78,.14);color:var(--warn)">NIP</span>' : '') + '<span>Cagnotte <b>' + fmt(t) + '</b></span></div>' +
       '<h3>' + esc(p.titre) + '</h3>' + (p.auteur ? '<p class="note" style="margin:-6px 0 10px">Proposé par ' + esc(p.auteur) + '</p>' : '') +
       ((p.concernes || []).length ? '<p class="concerne">Ne peuvent pas miser : ' + p.concernes.map(esc).join(', ') + '</p>' : '') +
-      '<div class="odds">' + odds + '</div>' + betsHtml(p) + adm +
+      '<div class="odds' + (g3 ? ' g3' : '') + '">' + odds + '</div>' + betsHtml(p) + adm +
       (!pin && p.auteur && p.auteur === me && !t ? '<div class="adm-row"><button class="chip danger" data-act="retirer" data-id="' + esc(p.id) + '">Retirer mon pari</button></div>' : '') + '</article>';
   }).join('');
 }
@@ -1881,28 +1902,40 @@ $('list').addEventListener('click', async e => {
   busy = false; secretCode = v; store.set(LS_SECRET, v); toast('Accès débloqué'); await refresh();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'secIn') { const b = $('secGo'); if (b) b.click(); } });
-function renderMises(){
-  if (!me) { $('mises').innerHTML = '<p class="empty">Choisis ton nom en haut à droite pour voir tes mises.</p>'; return; }
-  const ms = state.mises.filter(m => m.joueur === me).slice().reverse();
-  if (!ms.length) { $('mises').innerHTML = '<p class="empty">Aucune mise pour le moment.</p>'; return; }
-  $('mises').innerHTML = ms.map(m => {
-    const p = pari(m.pari); if (!p) return '';
-    let val = '-' + fmt(m.montant), cls = '', st = m.cote ? 'En cours, ' + fmt(Math.floor(m.montant * m.cote)) + ' si ça passe' : 'En cours';
-    if (p.statut === 'ferme') st = 'Mises fermées, en attente du résultat';
-    if (p.statut === 'regle') {
-      if (m.cote) {
-        if (m.option === p.gagnant) { const g = Math.floor(m.montant * m.cote); st = 'Gagné'; val = '+' + fmt(g - m.montant); cls = 'pos'; }
-        else { st = 'Perdu'; cls = 'neg'; }
-      } else {
-        const { o, t } = pools(p), win = o[p.gagnant] || 0;
-        if (!win) { st = 'Remboursé (personne n\'avait le bon résultat)'; val = '0'; }
-        else if (m.option === p.gagnant) { const g = Math.floor(m.montant * t / win); st = 'Gagné'; val = '+' + fmt(g - m.montant); cls = 'pos'; }
-        else { st = 'Perdu'; cls = 'neg'; }
-      }
-    }
-    return '<div class="row"><div class="mid"><div class="t">' + esc(m.option) + '</div><div class="s">' + esc(p.titre) + '</div><div class="s">Mise ' + fmt(m.montant) + (m.cote ? ' à x' + m.cote.toFixed(2) : '') + ' - ' + st + '</div></div><div class="val ' + cls + '">' + val + '</div></div>';
-  }).join('');
+const optCourt = x => String(x).replace(/^(GND|ADC|ADJ|MDC|MAJ|LTN|CNE|SLT|BRI|MDL|GAV|GRS|CDT) /, '');
+let misesHist = false;
+function resMise(m, p){
+  let val = -m.montant, st = 'en cours', cls = '';
+  if (p.statut === 'ferme') st = 'mises fermées';
+  if (p.statut === 'regle') {
+    if (m.cote) { if (m.option === p.gagnant) { val = Math.floor(m.montant * m.cote) - m.montant; st = 'gagné'; cls = 'pos'; } else { st = 'perdu'; cls = 'neg'; } }
+    else { const { o, t } = pools(p), win = o[p.gagnant] || 0;
+      if (!win) { st = 'remboursé'; val = 0; } else if (m.option === p.gagnant) { val = Math.floor(m.montant * t / win) - m.montant; st = 'gagné'; cls = 'pos'; } else { st = 'perdu'; cls = 'neg'; } }
+  }
+  return { val, st, cls };
 }
+function renderMises(){
+  if (!me) { $('mises').innerHTML = ''; return; }
+  const ms = state.mises.filter(m => m.joueur === me && pari(m.pari)).slice().reverse();
+  const actives = ms.filter(m => pari(m.pari).statut !== 'regle'), finies = ms.filter(m => pari(m.pari).statut === 'regle');
+  const enJeu = actives.reduce((s, m) => s + m.montant, 0), gp = actives.reduce((s, m) => s + (m.cote ? Math.floor(m.montant * m.cote) : 0), 0);
+  const bilan = finies.reduce((s, m) => s + resMise(m, pari(m.pari)).val, 0);
+  const court = t => t.length > 26 ? t.slice(0, 25) + '…' : t;
+  let h = '<div class="msum"><div class="mhead"><h3>Mes mises</h3>' + (finies.length ? '<button class="mlink" id="mHist">' + (misesHist ? 'Masquer l\'historique' : 'Historique (' + finies.length + ')') + '</button>' : '') + '</div>' +
+    '<div class="mstats"><div><small>En cours</small><b>' + actives.length + '</b></div><div><small>En jeu</small><b>' + fmt(enJeu) + '</b></div><div><small>Gain possible</small><b class="gp">' + (gp ? '+' + fmt(gp) : '0') + '</b></div></div>';
+  h += actives.length ? '<div class="mlist">' + actives.map(m => { const p = pari(m.pari); return '<button class="mli" data-goto="' + esc(p.id) + '"><span>' + esc(court(p.titre)) + ' · <b>' + esc(optCourt(m.option)) + '</b></span><span>' + fmt(m.montant) + (m.cote ? '<small> x' + m.cote.toFixed(2) + '</small>' : '') + '</span></button>'; }).join('') + '</div>'
+    : '<p class="mvide">Aucune mise en cours. Touche une cote pour parier.</p>';
+  if (misesHist && finies.length) h += '<div class="mlist mh"><div class="mbil">Bilan des paris terminés : <b class="' + (bilan > 0 ? 'gp' : bilan < 0 ? 'mneg' : '') + '">' + (bilan > 0 ? '+' : '') + fmt(bilan) + '</b></div>' + finies.map(m => { const p = pari(m.pari), r = resMise(m, p); return '<div class="mli"><span>' + esc(court(p.titre)) + ' · <b>' + esc(optCourt(m.option)) + '</b><small> ' + r.st + '</small></span><span class="' + (r.cls === 'pos' ? 'gp' : r.cls === 'neg' ? 'mneg' : '') + '">' + (r.val > 0 ? '+' : '') + fmt(r.val) + '</span></div>'; }).join('') + '</div>';
+  $('mises').innerHTML = h + '</div>';
+}
+$('mises').addEventListener('click', e => {
+  if (e.target.closest('#mHist')) { misesHist = !misesHist; return renderMises(); }
+  const b = e.target.closest('[data-goto]'); if (!b) return;
+  const p = pari(b.dataset.goto); if (!p) return;
+  const f = p.secret ? 'secret' : 'cours';
+  if (filtre !== f) { const sb = document.querySelector('#segParis [data-f="' + f + '"]'); if (sb) sb.click(); }
+  setTimeout(() => { const c = document.querySelector('#list .odd[data-id="' + CSS.escape(p.id) + '"]'); if (c) { const card = c.closest('.card'); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1400); } }, 60);
+});
 const SRC = [
   { k: 'ration', l: 'Rations', c: '#7fb3ff' },
   { k: 'paris', l: 'Paris', c: '#c8f169' },
@@ -3427,7 +3460,7 @@ $('regList').addEventListener('click', async e => {
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  ['vParis','vPC','vMises','vRank','vChat'].forEach(v => $(v).hidden = v !== b.dataset.v);
+  ['vParis','vPC','vRank','vChat'].forEach(v => $(v).hidden = v !== b.dataset.v);
   if (b.dataset.v === 'vChat') { if (chatWith) closeConv(); else renderChat(true); schedule(); }
   else $('chatBar').hidden = true;
   window.scrollTo(0, 0);
