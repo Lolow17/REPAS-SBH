@@ -474,7 +474,9 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .rwrap{position:relative;width:min(100%,320px);margin:4px auto 6px}
 .rwrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(14,42,54,.2))}
 #roueG{transform-origin:150px 150px}
-.rptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--txt);z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.rptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:28px;height:40px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.rptr svg{width:100%;height:100%;filter:none}
+#roueGo{background:#E39B1B;box-shadow:0 8px 20px rgba(227,155,27,.3)}
 #roueTxt{text-align:center}
 /* ---- Flip 7 ---- */
 .x7hero{background:linear-gradient(150deg,#0B5E7E,#1A86A6);color:#fff;border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 10px 24px rgba(11,94,126,.25)}
@@ -679,7 +681,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     </div>
     <div id="wRoue" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Roue de l’infortune</h2></div>
-      <div class="rwrap"><div class="rptr"></div><div id="roueWheel"></div></div>
+      <div class="rwrap"><div class="rptr"><svg viewBox="0 0 28 40"><path d="M14 40L2 10A12 12 0 1 1 26 10Z" fill="#E39B1B" stroke="#fff" stroke-width="2"/></svg></div><div id="roueWheel"></div></div>
       <button class="btn btn-p" id="roueGo">Tourner la roue</button>
       <p class="note" id="roueTxt"></p>
       <h2 style="margin-top:22px">Aujourd'hui</h2>
@@ -2747,28 +2749,40 @@ function renderJx(k){
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'pdMot') { const b = $('pdBody').querySelector('[data-p="send"]'); if (b) b.click(); } });
 
 /* ---------- Roue de l’infortune ---------- */
-const ROUE_COL = ['#0B5E7E', '#F2603F', '#1FA79E', '#E39B1B', '#6A4FB3', '#D94A6A', '#2A6FB0', '#3E8E5E'];
 let roueBuilt = '', roueSpin = false, roueRot = null;
-function roueSvg(segs){
-  const n = segs.length, a = 360 / n, R = 140, pt = (deg, r) => { const t = (deg - 90) * Math.PI / 180; return [150 + r * Math.cos(t), 150 + r * Math.sin(t)]; };
-  let s = '<svg viewBox="0 0 300 300"><g id="roueG">';
+function roueSvg(segs, rest){
+  const n = segs.length, a = 360 / n, pt = (deg, r) => { const t = (deg - 90) * Math.PI / 180; return [150 + r * Math.cos(t), 150 + r * Math.sin(t)]; };
+  const arc = (i, R, ri) => { const [x1, y1] = pt(i * a - a / 2, R), [x2, y2] = pt(i * a + a / 2, R), [x3, y3] = pt(i * a + a / 2, ri), [x4, y4] = pt(i * a - a / 2, ri), f = v => v.toFixed(1);
+    return 'M' + f(x1) + ' ' + f(y1) + 'A' + R + ' ' + R + ' 0 0 1 ' + f(x2) + ' ' + f(y2) + 'L' + f(x3) + ' ' + f(y3) + 'A' + ri + ' ' + ri + ' 0 0 0 ' + f(x4) + ' ' + f(y4) + 'Z'; };
+  let s = '<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="148" fill="#0E2A36"/>';
+  for (let i = 0; i < 24; i++) { const [x, y] = pt(i * 15, 140); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6" fill="' + (i % 2 ? '#fff' : '#F2C14E') + '"' + (i % 2 ? ' opacity=".75"' : '') + '/>'; }
+  s += '<g id="roueG">';
   segs.forEach((v, i) => {
-    const [x1, y1] = pt(i * a - a / 2, R), [x2, y2] = pt(i * a + a / 2, R), [tx, ty] = pt(i * a, R * 0.66);
-    s += '<path d="M150 150L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'A' + R + ' ' + R + ' 0 0 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'Z" fill="' + ROUE_COL[i % ROUE_COL.length] + '" stroke="#fff" stroke-width="3"/>';
-    s += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" transform="rotate(' + (i * a) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-family="Unbounded,sans-serif" font-weight="800" font-size="' + (String(v).length > 3 ? 19 : 22) + '">' + (v > 0 ? '+' + v : v) + '</text>';
+    const dark = i % 2 === 0, t = (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+    s += '<path d="' + arc(i, 130, 38) + '" fill="' + (dark ? '#0B5E7E' : '#F2F0EA') + '" stroke="#E39B1B" stroke-width="1.5"/>';
+    const col = v > 0 ? (dark ? '#7FE0C8' : '#178F87') : v < 0 ? (dark ? '#FFB4A2' : '#D94A2E') : (dark ? '#C9D3D7' : '#6E8188');
+    const [tx, ty] = pt(i * a, 85), eff = (((i - rest) * a) % 360 + 360) % 360, rot = i * a - 90 + (eff > 180 ? 180 : 0);
+    const fs = Math.min(t.length > 4 ? 13 : t.length > 3 ? 15 : 17, Math.floor(2 * Math.PI * 85 / n * 0.62));
+    s += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" transform="rotate(' + rot.toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')" text-anchor="middle" dominant-baseline="middle" fill="' + col + '" font-family="Unbounded,sans-serif" font-weight="800" font-size="' + fs + '">' + t + '</text>';
   });
-  return s + '</g><circle cx="150" cy="150" r="' + (R + 4) + '" fill="none" stroke="#fff" stroke-width="6"/><circle cx="150" cy="150" r="22" fill="#fff"/><circle cx="150" cy="150" r="10" fill="#0E2A36"/></svg>';
+  return s + '</g><circle cx="150" cy="150" r="38" fill="#E39B1B"/><circle cx="150" cy="150" r="31" fill="#0E2A36"/><text x="150" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="8" fill="#F2C14E">ROUE DE</text><text x="150" y="158" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="7" fill="#F2C14E">L’INFORTUNE</text></svg>';
+}
+function roueBuild(rest){
+  const segs = state.roue || [];
+  $('roueWheel').innerHTML = roueSvg(segs, rest); roueBuilt = segs.join() + '|' + rest;
+  if (roueRot !== null) { const g = $('roueG'); g.style.transition = 'none'; g.style.transform = 'rotate(' + roueRot + 'deg)'; g.getBoundingClientRect(); }
 }
 function roueSet(idx, anim){
   const n = (state.roue || []).length || 8, base = (360 - idx * 360 / n) % 360;
+  roueBuild(idx);
   const g = $('roueG'); if (!g) return;
-  roueRot = anim ? (Math.ceil(((roueRot || 0) + 1) / 360) + 5) * 360 + base + (Math.random() * 24 - 12) : base;
+  roueRot = anim ? (Math.ceil(((roueRot || 0) + 1) / 360) + 5) * 360 + base + (Math.random() * 16 - 8) : base;
   g.style.transition = anim ? 'transform 4.6s cubic-bezier(.15,.7,.15,1)' : 'none';
   g.style.transform = 'rotate(' + roueRot + 'deg)';
 }
 function renderRoue(){
   const segs = state.roue || [];
-  if (roueBuilt !== segs.join()) { roueBuilt = segs.join(); $('roueWheel').innerHTML = roueSvg(segs); roueRot = null; }
+  if (!roueBuilt.startsWith(segs.join() + '|')) { roueRot = null; roueBuild(0); }
   const jour = (state.roueJour || []).slice().sort((a, b) => b.ts - a.ts);
   const mine = me && jour.find(x => x.joueur === me);
   if (mine && roueRot === null && !roueSpin) roueSet(mine.idx, false);
