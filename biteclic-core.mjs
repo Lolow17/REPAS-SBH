@@ -324,12 +324,16 @@ function jxInit_(db, now) {
 }
 /* ===================== Extras : banque, boutique, spectateurs, tournoi, actu, titres, semaine, bilan ===================== */
 var BOUTIQUE = [
-  { k: 'surnom', l: 'Surnom imposé 24 h', prix: 150, texte: true },
-  { k: 'musique', l: 'Tu choisis la musique dans le véhicule', prix: 100 },
-  { k: 'cafe', l: 'Il paie le café', prix: 80 },
-  { k: 'vaisselle', l: 'Corvée de vaisselle', prix: 200 },
-  { k: 'libre', l: 'Gage libre', prix: 300, texte: true }
+  { k: 'surnom', l: 'Surnom imposé 24 h', d: 'Son surnom s\'affiche partout pendant 24 h', prix: 150, texte: true },
+  { k: 'musique', l: 'Tu choisis la musique dans le véhicule', d: 'Au prochain trajet, c\'est toi le DJ', prix: 100 },
+  { k: 'cafe', l: 'Il paie le café', d: 'Le prochain café est pour lui', prix: 80 },
+  { k: 'vaisselle', l: 'Corvée de vaisselle', d: 'Il s\'occupe de la vaisselle', prix: 200 },
+  { k: 'libre', l: 'Gage libre', d: 'Tu écris le gage toi-même', prix: 300, texte: true }
 ];
+function boutique_(db) {
+  var c = db.config && db.config.boutique;
+  return (c && c.length ? c : BOUTIQUE).map(function (x) { return { k: x.k, l: x.l, d: x.d || '', prix: x.prix, texte: !!x.texte, off: !!x.off }; });
+}
 var PRET_TAUX = 0.2, PRET_PALIERS = [100, 250, 500], SPEC_COTE = 1.8, SPEC_MAX = 200;
 var JEU_LBL = { p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu', morpion: 'Morpion', pc: 'Pour combien' };
 function detteDe_(db, j) {
@@ -515,8 +519,8 @@ function extrasAction_(db, a, now, fail) {
   }
   if (a.action === 'acheter') {
     if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.'); cib();
-    var it = BOUTIQUE.filter(function (x) { return x.k === a.item; })[0];
-    if (!it) fail('Article inconnu.');
+    var it = boutique_(db).filter(function (x) { return x.k === a.item && !x.off; })[0];
+    if (!it) fail('Cet article n\'est plus en vente.');
     var tx = String(a.texte || '').trim().slice(0, it.k === 'surnom' ? 24 : 120);
     if (it.texte && !tx) fail(it.k === 'surnom' ? 'Écris le surnom.' : 'Écris le gage.');
     if (it.prix > sol(a.joueur)) fail('Pas assez de skegs.');
@@ -563,6 +567,19 @@ function extrasAdmin_(db, a, now, fail) {
     return true;
   }
   if (a.action === 'annonce') { var at = String(a.titre || '').trim().slice(0, 60), ax = String(a.texte || '').trim().slice(0, 200); if (!at || !ax) fail('Titre et texte obligatoires.'); db.annonces = db.annonces || []; db.annonces.push({ id: uid_('n'), titre: at, texte: ax, url: String(a.url || '').slice(0, 60), ts: now }); db.annonces = db.annonces.slice(-20); return true; }
+  if (a.action === 'boutique_config') {
+    if (a.reset) { delete db.config.boutique; return true; }
+    var L = (Array.isArray(a.items) ? a.items : []).slice(0, 20).map(function (x, i) {
+      var l = String(x.l || '').trim().slice(0, 50), prix = Math.round(Number(x.prix));
+      if (!l) fail('Article ' + (i + 1) + ' : il manque le nom.');
+      if (!(prix >= 1 && prix <= 100000)) fail('« ' + l + ' » : prix invalide.');
+      var k = String(x.k || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || uid_('i');
+      return { k: k, l: l, d: String(x.d || '').trim().slice(0, 80), prix: prix, texte: !!x.texte, off: !!x.off };
+    });
+    if (!L.length) fail('Il faut au moins un article.');
+    var vus = {}; L.forEach(function (x) { if (vus[x.k]) x.k = uid_('i'); vus[x.k] = 1; });
+    db.config.boutique = L; return true;
+  }
   if (a.action === 'tournoi_supprimer') { db.tournois = (db.tournois || []).filter(function (t) { return t.id !== a.id; }); return true; }
   if (a.action === 'gage_supprimer') { db.gages = (db.gages || []).filter(function (x) { return x.id !== a.id; }); return true; }
   return false;
@@ -577,7 +594,7 @@ function extrasEtat_(db, now, moi, soldes, detail) {
   return {
     surnoms: surn, actu: A, reac: reac, titres: titres_(db, soldes),
     semaine: gainsPeriode_(db, dS, dS + 7 * 86400000), semainePrec: gainsPeriode_(db, dS - 7 * 86400000, dS), debutSemaine: dS,
-    boutique: BOUTIQUE, gages: (db.gages || []).slice(-60).reverse(), dettes: dettes, pretTaux: PRET_TAUX, pretPaliers: PRET_PALIERS,
+    boutique: boutique_(db), gages: (db.gages || []).slice(-60).reverse(), dettes: dettes, pretTaux: PRET_TAUX, pretPaliers: PRET_PALIERS,
     prets: moi ? (db.prets || []).filter(function (p) { return p.joueur === moi; }) : [],
     virements: moi ? (db.virements || []).filter(function (v) { return v.de === moi || v.a === moi; }).slice(-30).reverse() : [],
     direct: direct, specs: (db.specs || []).slice(-150), specCote: SPEC_COTE, specMax: SPEC_MAX,

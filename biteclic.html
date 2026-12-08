@@ -684,6 +684,14 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .nwi .ni{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:800;font-size:12px}
 .nwi b{display:block;font-size:14px;font-weight:800}.nwi small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
 .nwi em{flex:none;align-self:center;font-style:normal;font-size:12px;font-weight:800;color:var(--acc)}
+/* ---- Admin boutique ---- */
+.saIt{background:#fff;border-radius:18px;padding:10px;margin-bottom:10px;box-shadow:0 4px 14px rgba(14,42,54,.06);display:flex;flex-direction:column;gap:8px}
+.saIt.off{opacity:.6}
+.saTop{display:grid;grid-template-columns:40px 1fr 84px;gap:8px;align-items:center}
+.saTop .sic{width:40px;height:40px;font-size:13px}
+.saIt input{padding:10px!important;font-size:15px!important}
+.saOpt{display:flex;flex-wrap:wrap;gap:6px}.saOpt .chip{padding:6px 10px;font-size:12px}
+.saOpt .chip[aria-pressed=true]{background:var(--acc);color:#fff}
 </style>
 </head>
 <body>
@@ -1085,6 +1093,17 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   <div class="sheet-b" id="newsBody"></div>
 </section>
 
+<section class="sheet" id="shShopAdm">
+  <div class="sheet-h"><h3>Boutique de gages</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b">
+    <p class="note" style="margin-top:0">Modifie les noms, les prix et les descriptions. « Texte à écrire » oblige l'acheteur à écrire quelque chose (comme pour le gage libre). Un article masqué n'est plus en vente mais reste dans l'historique.</p>
+    <div id="saList"></div>
+    <button class="btn btn-s" id="saAdd">Ajouter un article</button>
+    <button class="btn btn-p" id="saSave">Enregistrer</button>
+    <button class="link" id="saReset">Remettre la boutique d'origine</button>
+  </div>
+</section>
+
 <section class="sheet" id="shAdmin">
   <div class="sheet-h"><h3>Administration</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -1101,6 +1120,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
     <button class="btn btn-s" id="aSoldes">Modifier les soldes</button>
     <button class="btn btn-s" id="aGift">Offrir des skegs</button>
+    <button class="btn btn-s" id="aShop">Boutique de gages</button>
     <button class="btn btn-s" id="aSec">Sécurité des codes</button>
     <label class="lbl" for="aMiss">Fin de mission (compte à rebours)</label>
     <div class="vrow"><input type="date" id="aMiss" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px"><button class="btn btn-s" id="aMissGo" style="margin:0;width:auto;padding:12px 18px">OK</button></div>
@@ -1440,12 +1460,16 @@ function jxInit_(db, now) {
 }
 /* ===================== Extras : banque, boutique, spectateurs, tournoi, actu, titres, semaine, bilan ===================== */
 var BOUTIQUE = [
-  { k: 'surnom', l: 'Surnom imposé 24 h', prix: 150, texte: true },
-  { k: 'musique', l: 'Tu choisis la musique dans le véhicule', prix: 100 },
-  { k: 'cafe', l: 'Il paie le café', prix: 80 },
-  { k: 'vaisselle', l: 'Corvée de vaisselle', prix: 200 },
-  { k: 'libre', l: 'Gage libre', prix: 300, texte: true }
+  { k: 'surnom', l: 'Surnom imposé 24 h', d: 'Son surnom s\'affiche partout pendant 24 h', prix: 150, texte: true },
+  { k: 'musique', l: 'Tu choisis la musique dans le véhicule', d: 'Au prochain trajet, c\'est toi le DJ', prix: 100 },
+  { k: 'cafe', l: 'Il paie le café', d: 'Le prochain café est pour lui', prix: 80 },
+  { k: 'vaisselle', l: 'Corvée de vaisselle', d: 'Il s\'occupe de la vaisselle', prix: 200 },
+  { k: 'libre', l: 'Gage libre', d: 'Tu écris le gage toi-même', prix: 300, texte: true }
 ];
+function boutique_(db) {
+  var c = db.config && db.config.boutique;
+  return (c && c.length ? c : BOUTIQUE).map(function (x) { return { k: x.k, l: x.l, d: x.d || '', prix: x.prix, texte: !!x.texte, off: !!x.off }; });
+}
 var PRET_TAUX = 0.2, PRET_PALIERS = [100, 250, 500], SPEC_COTE = 1.8, SPEC_MAX = 200;
 var JEU_LBL = { p4: '4 en ligne', bn: 'Bataille navale', pfc: 'Pierre-feuille-ciseaux', pendu: 'Pendu', morpion: 'Morpion', pc: 'Pour combien' };
 function detteDe_(db, j) {
@@ -1631,8 +1655,8 @@ function extrasAction_(db, a, now, fail) {
   }
   if (a.action === 'acheter') {
     if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.'); cib();
-    var it = BOUTIQUE.filter(function (x) { return x.k === a.item; })[0];
-    if (!it) fail('Article inconnu.');
+    var it = boutique_(db).filter(function (x) { return x.k === a.item && !x.off; })[0];
+    if (!it) fail('Cet article n\'est plus en vente.');
     var tx = String(a.texte || '').trim().slice(0, it.k === 'surnom' ? 24 : 120);
     if (it.texte && !tx) fail(it.k === 'surnom' ? 'Écris le surnom.' : 'Écris le gage.');
     if (it.prix > sol(a.joueur)) fail('Pas assez de skegs.');
@@ -1679,6 +1703,19 @@ function extrasAdmin_(db, a, now, fail) {
     return true;
   }
   if (a.action === 'annonce') { var at = String(a.titre || '').trim().slice(0, 60), ax = String(a.texte || '').trim().slice(0, 200); if (!at || !ax) fail('Titre et texte obligatoires.'); db.annonces = db.annonces || []; db.annonces.push({ id: uid_('n'), titre: at, texte: ax, url: String(a.url || '').slice(0, 60), ts: now }); db.annonces = db.annonces.slice(-20); return true; }
+  if (a.action === 'boutique_config') {
+    if (a.reset) { delete db.config.boutique; return true; }
+    var L = (Array.isArray(a.items) ? a.items : []).slice(0, 20).map(function (x, i) {
+      var l = String(x.l || '').trim().slice(0, 50), prix = Math.round(Number(x.prix));
+      if (!l) fail('Article ' + (i + 1) + ' : il manque le nom.');
+      if (!(prix >= 1 && prix <= 100000)) fail('« ' + l + ' » : prix invalide.');
+      var k = String(x.k || '').replace(/[^a-z0-9]/gi, '').slice(0, 20) || uid_('i');
+      return { k: k, l: l, d: String(x.d || '').trim().slice(0, 80), prix: prix, texte: !!x.texte, off: !!x.off };
+    });
+    if (!L.length) fail('Il faut au moins un article.');
+    var vus = {}; L.forEach(function (x) { if (vus[x.k]) x.k = uid_('i'); vus[x.k] = 1; });
+    db.config.boutique = L; return true;
+  }
   if (a.action === 'tournoi_supprimer') { db.tournois = (db.tournois || []).filter(function (t) { return t.id !== a.id; }); return true; }
   if (a.action === 'gage_supprimer') { db.gages = (db.gages || []).filter(function (x) { return x.id !== a.id; }); return true; }
   return false;
@@ -1693,7 +1730,7 @@ function extrasEtat_(db, now, moi, soldes, detail) {
   return {
     surnoms: surn, actu: A, reac: reac, titres: titres_(db, soldes),
     semaine: gainsPeriode_(db, dS, dS + 7 * 86400000), semainePrec: gainsPeriode_(db, dS - 7 * 86400000, dS), debutSemaine: dS,
-    boutique: BOUTIQUE, gages: (db.gages || []).slice(-60).reverse(), dettes: dettes, pretTaux: PRET_TAUX, pretPaliers: PRET_PALIERS,
+    boutique: boutique_(db), gages: (db.gages || []).slice(-60).reverse(), dettes: dettes, pretTaux: PRET_TAUX, pretPaliers: PRET_PALIERS,
     prets: moi ? (db.prets || []).filter(function (p) { return p.joueur === moi; }) : [],
     virements: moi ? (db.virements || []).filter(function (v) { return v.de === moi || v.a === moi; }).slice(-30).reverse() : [],
     direct: direct, specs: (db.specs || []).slice(-150), specCote: SPEC_COTE, specMax: SPEC_MAX,
@@ -4031,13 +4068,51 @@ $('specBody').addEventListener('click', async e => {
 /* --- Boutique de gages --- */
 function renderShop(){
   const B = state.boutique || [], sold = me ? state.soldes[me] || 0 : 0;
-  $('shopItems').innerHTML = B.map(it => '<div class="sitem"><div class="sic">' + ({ surnom: 'Aa', musique: 'DJ', cafe: 'C', vaisselle: 'V', libre: '!' }[it.k] || '?') + '</div><div class="mid"><div class="t">' + esc(it.l) + '</div><div class="s">' + ({ surnom: 'Son surnom s\'affiche partout pendant 24 h', musique: 'Au prochain trajet, c\'est toi le DJ', cafe: 'Le prochain café est pour lui', vaisselle: 'Il s\'occupe de la vaisselle', libre: 'Tu écris le gage toi-même' }[it.k] || '') + '</div></div>' +
+  $('shopItems').innerHTML = (pin ? '<button class="chip" id="shopEdit" style="margin:0 0 12px">Modifier la boutique</button>' : '') + B.filter(it => !it.off).map(it => '<div class="sitem"><div class="sic">' + esc(shopIco(it)) + '</div><div class="mid"><div class="t">' + esc(it.l) + '</div><div class="s">' + esc(it.d || '') + '</div></div>' +
     '<button class="sbuy" data-buy="' + it.k + '"' + (me && it.prix > sold ? ' disabled' : '') + '>' + it.prix + '</button></div>').join('');
   const G = state.gages || [];
   const miens = me ? G.filter(g => g.cible === me && !g.fait && g.item !== 'surnom') : [];
   $('shopMine').innerHTML = miens.length ? '<h2 style="margin-top:22px;font-size:17px">Tes gages à faire</h2>' + miens.map(g => '<div class="row gage"><div class="mid"><div class="t">' + esc(g.label) + '</div><div class="s">Imposé par ' + court(g.par) + (g.texte ? ' · « ' + esc(g.texte) + ' »' : '') + '</div></div><button class="chip" data-gf="' + esc(g.id) + '">C\'est fait</button></div>').join('') : '';
   $('shopHist').innerHTML = G.length ? G.slice(0, 25).map(g => '<div class="row"><div class="mid"><div class="t">' + court(g.par) + ' → ' + court(g.cible) + '</div><div class="s">' + esc(g.label) + (g.texte ? ' « ' + esc(g.texte) + ' »' : '') + ' · ' + ilya(g.ts) + '</div></div><div class="val" style="font-size:13px;text-align:right">' + (g.item === 'surnom' ? '' : g.fait ? '<span class="pos">Fait</span>' : 'À faire') + (pin ? '<br><button class="chip danger" style="margin-top:6px" data-gdx="' + esc(g.id) + '">Supprimer</button>' : '') + '</div></div>').join('') : '<p class="empty">Aucun gage pour le moment.</p>';
 }
+function shopIco(it){
+  const m = { surnom: 'Aa', musique: 'DJ', cafe: 'C', vaisselle: 'V', libre: '!' }[it.k];
+  if (m) return m;
+  const w = String(it.l).replace(/^(il|tu|le|la|les|un|une)\s+/i, '').split(/\s+/);
+  return (w[0] || '?').slice(0, 2).toUpperCase();
+}
+/* --- Admin : boutique --- */
+let saDraft = [];
+function saOpen(){ saDraft = (state.boutique || []).map(x => Object.assign({}, x)); saDraw(); openSheet('shShopAdm'); }
+function saRead(){
+  document.querySelectorAll('#saList .saIt').forEach((r, i) => {
+    const x = saDraft[i]; if (!x) return;
+    x.l = r.querySelector('[data-f=l]').value; x.d = r.querySelector('[data-f=d]').value; x.prix = r.querySelector('[data-f=prix]').value;
+  });
+}
+function saDraw(){
+  $('saList').innerHTML = saDraft.map((x, i) => '<div class="saIt' + (x.off ? ' off' : '') + '">' +
+    '<div class="saTop"><span class="sic">' + esc(shopIco(x)) + '</span><input type="text" data-f="l" maxlength="50" value="' + esc(x.l) + '" placeholder="Nom du gage"><input type="number" data-f="prix" inputmode="numeric" min="1" value="' + esc(x.prix) + '" placeholder="Prix"></div>' +
+    '<input type="text" data-f="d" maxlength="80" value="' + esc(x.d || '') + '" placeholder="Petite description (optionnel)">' +
+    '<div class="saOpt"><button type="button" class="chip" data-sa="texte" data-i="' + i + '" aria-pressed="' + !!x.texte + '">' + (x.texte ? 'Texte à écrire : oui' : 'Texte à écrire : non') + '</button>' +
+    '<button type="button" class="chip" data-sa="off" data-i="' + i + '">' + (x.off ? 'Masqué' : 'En vente') + '</button>' +
+    '<button type="button" class="chip" data-sa="up" data-i="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Monter">&uarr;</button>' +
+    '<button type="button" class="chip danger" data-sa="del" data-i="' + i + '">Supprimer</button></div>' +
+    (x.k === 'surnom' ? '<p class="note" style="margin:6px 0 0">Article spécial : le texte devient le surnom affiché pendant 24 h.</p>' : '') + '</div>').join('');
+}
+$('saList').addEventListener('click', e => {
+  const b = e.target.closest('[data-sa]'); if (!b || b.disabled) return;
+  saRead(); const i = +b.dataset.i, x = saDraft[i];
+  if (b.dataset.sa === 'texte') x.texte = !x.texte;
+  if (b.dataset.sa === 'off') x.off = !x.off;
+  if (b.dataset.sa === 'up') { saDraft.splice(i - 1, 0, saDraft.splice(i, 1)[0]); }
+  if (b.dataset.sa === 'del') { if (!confirm('Supprimer « ' + (x.l || 'cet article') + ' » ?')) return; saDraft.splice(i, 1); }
+  saDraw();
+});
+$('saAdd').addEventListener('click', () => { saRead(); saDraft.push({ k: '', l: '', d: '', prix: 100, texte: false, off: false }); saDraw(); const L = document.querySelectorAll('#saList [data-f=l]'); L[L.length - 1].focus(); });
+$('saSave').addEventListener('click', async () => { saRead(); if (await send({ action: 'boutique_config', pin, items: saDraft }, 'Boutique enregistrée', $('saSave'))) closeSheets(); });
+$('saReset').addEventListener('click', () => { if (confirm('Remettre la boutique d\'origine (5 gages) ?')) send({ action: 'boutique_config', pin, reset: true }, 'Boutique d\'origine remise', $('saReset')).then(ok => ok && closeSheets()); });
+$('aShop').addEventListener('click', saOpen);
 function buyDraw(){
   const it = buyItem;
   $('buyT').textContent = it.l;
@@ -4046,6 +4121,7 @@ function buyDraw(){
     '<button class="btn btn-p" id="buyGo">Payer ' + it.prix + ' skegs</button><p class="note">Le collègue reçoit une notification et le gage s\'affiche dans le fil de l\'escadron.</p>';
 }
 $('shopItems').addEventListener('click', e => {
+  if (e.target.id === 'shopEdit') return saOpen();
   const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
   if (!me) return openWho();
   buyItem = (state.boutique || []).find(x => x.k === b.dataset.buy); buyCible = ''; buyDraw(); openSheet('shBuy');
