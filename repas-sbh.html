@@ -79,6 +79,7 @@ h2{font-family:var(--display);font-weight:700;font-size:21px;margin:0;letter-spa
 .bell{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hibiscus-soft);color:var(--hibiscus);z-index:1}
 .bell:active{transform:scale(.92)}
 .bell:disabled{opacity:.45}
+.bell.off{background:#E5ECEE;color:var(--ink-3)}
 .tile-w.has-bell .tile .n{padding-right:30px}
 .tile .who{display:flex;flex-direction:column;line-height:1.1}
 .tile .g{font-size:12px;font-weight:600;color:var(--ink-3)}
@@ -468,9 +469,10 @@ function render(){
     const s = state.saisies[n] || {};
     const st = statusOf(n);
     const [g, nm] = splitName(n);
-    const bell = st !== 'ok' && n !== me && abonnes.indexOf(n) !== -1;
+    const bell = st !== 'ok' && n !== me;
+    const off = abonnes.indexOf(n) === -1;
     return '<div class="tile-w' + (bell ? ' has-bell' : '') + '">' +
-      (bell ? '<button class="bell" data-relance="' + esc(n) + '" aria-label="Relancer ' + esc(n) + '">' + ICON_BELL + '</button>' : '') +
+      (bell ? '<button class="bell' + (off ? ' off' : '') + '" data-relance="' + esc(n) + '" aria-label="Relancer ' + esc(n) + '">' + ICON_BELL + '</button>' : '') +
       '<button class="tile st-' + st + (n === me ? ' me' : '') + '" data-nom="' + esc(n) + '">' +
       (st === 'ok' ? '<span class="flag" aria-label="Complet">' + ICON_CHECK + '</span>' : '') +
       '<span class="who"><span class="g">' + esc(g || '\u00a0') + '</span><span class="n">' + esc(nm) + '</span></span>' +
@@ -761,6 +763,10 @@ async function chargerAbonnes(force){
 }
 async function relancer(btn){
   const nom = btn.dataset.relance;
+  if (abonnes.indexOf(nom) === -1) {
+    await ask(nom + ' n\'a pas activé les rappels', 'Impossible de lui envoyer une notification. Il doit ouvrir la page sur son téléphone, choisir son nom, puis appuyer sur Activer dans la carte Rappels.', { ok:'Compris' });
+    return;
+  }
   const s = state.saisies[nom] || {};
   const quoi = !s.midi && !s.soir ? 'le midi et le soir' : (!s.midi ? 'le midi' : 'le soir');
   if (!(await ask('Relancer ' + nom + ' ?', 'Une notification lui demandera de déclarer ' + quoi + '.', { ok:'Envoyer' }))) return;
