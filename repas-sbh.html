@@ -74,6 +74,12 @@ h2{font-family:var(--display);font-weight:700;font-size:21px;margin:0;letter-spa
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{position:relative;text-align:left;background:var(--surface);border-radius:var(--r-md);padding:13px 13px 12px;border:1.5px solid transparent;display:flex;flex-direction:column;gap:9px;min-height:118px;transition:transform .12s}
 .tile:active{transform:scale(.97)}
+.tile-w{position:relative;display:flex}
+.tile-w>.tile{width:100%}
+.bell{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hibiscus-soft);color:var(--hibiscus);z-index:1}
+.bell:active{transform:scale(.92)}
+.bell:disabled{opacity:.45}
+.tile-w.has-bell .tile .n{padding-right:30px}
 .tile .who{display:flex;flex-direction:column;line-height:1.1}
 .tile .g{font-size:12px;font-weight:600;color:var(--ink-3)}
 .tile .n{font-family:var(--display);font-weight:700;font-size:17.5px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -425,6 +431,8 @@ function ask(title, text, opts){
 /* ---------- Rendu principal ---------- */
 const ICON_CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.4 2.3 4.6-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const ICON_BELL = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 11.5V7a4 4 0 0 1 8 0v4.5l1.2 1.2H2.8L4 11.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.4 14.2a1.7 1.7 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
 function mealLine(k, v){
   if (!v) return '<span class="meal empty"><span class="k">' + k + '</span><span class="v">À remplir</span></span>';
   const cls = v === state.nonUtilise ? 'meal nu' : 'meal';
@@ -460,13 +468,17 @@ function render(){
     const s = state.saisies[n] || {};
     const st = statusOf(n);
     const [g, nm] = splitName(n);
-    return '<button class="tile st-' + st + (n === me ? ' me' : '') + '" data-nom="' + esc(n) + '">' +
+    const bell = st !== 'ok' && n !== me && abonnes.indexOf(n) !== -1;
+    return '<div class="tile-w' + (bell ? ' has-bell' : '') + '">' +
+      (bell ? '<button class="bell" data-relance="' + esc(n) + '" aria-label="Relancer ' + esc(n) + '">' + ICON_BELL + '</button>' : '') +
+      '<button class="tile st-' + st + (n === me ? ' me' : '') + '" data-nom="' + esc(n) + '">' +
       (st === 'ok' ? '<span class="flag" aria-label="Complet">' + ICON_CHECK + '</span>' : '') +
       '<span class="who"><span class="g">' + esc(g || '\u00a0') + '</span><span class="n">' + esc(nm) + '</span></span>' +
       '<span class="meals">' + mealLine('Midi', s.midi) + mealLine('Soir', s.soir) + '</span>' +
-      '</button>';
+      '</button></div>';
   }).join('');
   grid.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => openDecl(t.dataset.nom)));
+  grid.querySelectorAll('.bell').forEach(b => b.addEventListener('click', () => relancer(b)));
 
   if (p.length && !miss) {
     $('allgood').innerHTML = '<div class="allgood"><span class="ic">' + ICON_CHECK.replace(/12/g,'18') + '</span><p><strong>Tout le monde a déclaré</strong>La journée peut être clôturée depuis Administration.</p></div>';
@@ -736,12 +748,39 @@ function renderNotif(){
 }
 $('notifBox').addEventListener('click', e => { const b = e.target.closest('#btnNotif'); if (b) enablePush(b); });
 
+/* ---------- Relance d'une personne ---------- */
+let abonnes = [], abonnesT = 0;
+async function chargerAbonnes(force){
+  if (!force && Date.now() - abonnesT < 120000) return;
+  abonnesT = Date.now();
+  try {
+    const r = await fetch(PUSH_API, { method:'POST', body: JSON.stringify({ action:'abonnes' }) });
+    const d = await r.json();
+    if (d.ok) { abonnes = d.abonnes || []; if (state) render(); }
+  } catch(e){}
+}
+async function relancer(btn){
+  const nom = btn.dataset.relance;
+  const s = state.saisies[nom] || {};
+  const quoi = !s.midi && !s.soir ? 'le midi et le soir' : (!s.midi ? 'le midi' : 'le soir');
+  if (!(await ask('Relancer ' + nom + ' ?', 'Une notification lui demandera de déclarer ' + quoi + '.', { ok:'Envoyer' }))) return;
+  btn.disabled = true;
+  try {
+    const r = await fetch(PUSH_API, { method:'POST', body: JSON.stringify({ action:'relance', nom, de: lsGet() }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Erreur serveur');
+    toast('Relance envoyée à ' + nom);
+  } catch(e) { toast(e.message, true); }
+  finally { btn.disabled = false; }
+}
+
 /* ---------- Synchro ---------- */
 async function refresh(){
   if (busy) return;
   try {
     state = await api('GET');
     render();
+    chargerAbonnes();
     setSync(true, 'À jour ' + hhmm());
   } catch(e) { setSync(false, 'Hors connexion'); }
 }
