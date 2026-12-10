@@ -692,12 +692,23 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .saIt input{padding:10px!important;font-size:15px!important}
 .saOpt{display:flex;flex-wrap:wrap;gap:6px}.saOpt .chip{padding:6px 10px;font-size:12px}
 .saOpt .chip[aria-pressed=true]{background:var(--acc);color:#fff}
+/* ---- Bouton admin + tours bonus ---- */
+.adm{margin-left:auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:800}
+.adm svg{width:18px;height:18px}
+.adm.on{background:#E39B1B;color:#fff}
+.top .me{max-width:52%}
+.rbv{display:flex;flex-wrap:wrap;gap:6px}
+.rbv button{min-width:56px;padding:9px 12px;border-radius:12px;background:var(--surf2);font-family:var(--disp);font-weight:800;font-size:14px}
+.rbv button[aria-pressed=true]{background:var(--acc);color:#fff}
+.rbv button.pos{color:var(--teal)}.rbv button.neg{color:var(--coral)}
+.rbv button[aria-pressed=true].pos,.rbv button[aria-pressed=true].neg{color:#fff}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="logo">Bite<span>Clic</span></div>
+  <button class="adm" id="btnAdmin" aria-label="Administration"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Admin</span></button>
   <button class="me" id="me"><span class="n" id="meName">Qui es-tu ?</span><b id="meSolde">-</b></button>
 </header>
 <div class="demo" id="demo" hidden>Mode démo : les données restent sur ce téléphone. Renseigne API_URL dans le fichier pour jouer à plusieurs.</div>
@@ -713,7 +724,6 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <div id="list"><p class="empty">Chargement</p></div>
     <button class="btn btn-p" id="btnNew" hidden>Proposer un pari</button>
     <p class="note" id="creditNote" style="text-align:center"></p>
-    <button class="link" id="btnAdmin">Administration</button>
   </section>
   <section id="vPC">
     <div id="wHub">
@@ -1104,6 +1114,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<section class="sheet" id="shRB">
+  <div class="sheet-h"><h3>Offrir un tour de roue</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="rbBody"></div>
+</section>
+
 <section class="sheet" id="shAdmin">
   <div class="sheet-h"><h3>Administration</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b">
@@ -1120,6 +1135,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
     <button class="btn btn-s" id="aGains">Récompenses des jeux</button>
     <button class="btn btn-s" id="aSoldes">Modifier les soldes</button>
     <button class="btn btn-s" id="aGift">Offrir des skegs</button>
+    <button class="btn btn-s" id="aRoueB">Offrir un tour de roue</button>
     <button class="btn btn-s" id="aShop">Boutique de gages</button>
     <button class="btn btn-s" id="aSec">Sécurité des codes</button>
     <label class="lbl" for="aMiss">Fin de mission (compte à rebours)</label>
@@ -1716,6 +1732,18 @@ function extrasAdmin_(db, a, now, fail) {
     var vus = {}; L.forEach(function (x) { if (vus[x.k]) x.k = uid_('i'); vus[x.k] = 1; });
     db.config.boutique = L; return true;
   }
+  if (a.action === 'roue_bonus') {
+    var RB = cleanList_(a.joueurs).filter(function (j) { return db.joueurs.indexOf(j) >= 0; });
+    if (!RB.length) fail('Choisis au moins un joueur.');
+    var nc = cfgJeux_(db).roue.length, ri = Math.floor(Number(a.idx));
+    if (!(ri >= -1 && ri < nc)) fail('Résultat invalide.');
+    var nb = Math.max(1, Math.min(10, Math.floor(Number(a.nb) || 1)));
+    db.roueBonus = db.roueBonus || [];
+    RB.forEach(function (j) { for (var q = 0; q < nb; q++) db.roueBonus.push({ id: uid_('r'), joueur: j, idx: ri, ts: now, fait: 0 }); });
+    db.roueBonus = db.roueBonus.filter(function (b) { return !b.fait || now - b.fait < 30 * 86400000; });
+    return true;
+  }
+  if (a.action === 'roue_bonus_suppr') { db.roueBonus = (db.roueBonus || []).filter(function (b) { return b.id !== a.id || b.fait; }); return true; }
   if (a.action === 'tournoi_supprimer') { db.tournois = (db.tournois || []).filter(function (t) { return t.id !== a.id; }); return true; }
   if (a.action === 'gage_supprimer') { db.gages = (db.gages || []).filter(function (x) { return x.id !== a.id; }); return true; }
   return false;
@@ -1735,7 +1763,9 @@ function extrasEtat_(db, now, moi, soldes, detail) {
     virements: moi ? (db.virements || []).filter(function (v) { return v.de === moi || v.a === moi; }).slice(-30).reverse() : [],
     direct: direct, specs: (db.specs || []).slice(-150), specCote: SPEC_COTE, specMax: SPEC_MAX,
     tournois: (db.tournois || []).slice(-10).reverse(), finMission: db.config.finMission || '',
-    bilan: bilan_(db, moi, detail)
+    bilan: bilan_(db, moi, detail),
+    roueBonusMoi: moi ? (db.roueBonus || []).filter(function (b) { return b.joueur === moi && !b.fait; }).length : 0,
+    roueBonusAttente: (db.roueBonus || []).filter(function (b) { return !b.fait; }).map(function (b) { return { id: b.id, joueur: b.joueur, ts: b.ts }; })
   };
 }
 function publicState(db, now, code, moi) {
@@ -2073,9 +2103,16 @@ function applyAction(db, a, now) {
   }
   if (a.action === 'roue') {
     if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.');
-    var jrr = jourSBH_(now);
-    if (db.roue.some(function (x) { return x.joueur === a.joueur && x.jour === jrr; })) fail('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.');
-    var cases = cfgJeux_(db).roue, ix = Math.floor(Math.random() * cases.length);
+    var jrr = jourSBH_(now), cases = cfgJeux_(db).roue;
+    var bon = (db.roueBonus || []).filter(function (b) { return b.joueur === a.joueur && !b.fait; })[0];
+    if (bon) {
+      var bi = bon.idx >= 0 && bon.idx < cases.length ? bon.idx : Math.floor(Math.random() * cases.length);
+      bon.fait = now;
+      db.roue.push({ joueur: a.joueur, jour: jrr, idx: bi, montant: cases[bi], ts: now, bonus: 1 });
+      return;
+    }
+    if (db.roue.some(function (x) { return x.joueur === a.joueur && x.jour === jrr && !x.bonus; })) fail('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.');
+    var ix = Math.floor(Math.random() * cases.length);
     db.roue.push({ joueur: a.joueur, jour: jrr, idx: ix, montant: cases[ix], ts: now });
     return;
   }
@@ -2318,7 +2355,7 @@ function render(){
   $('btnNew').textContent = pin ? 'Nouveau pari' : 'Proposer un pari';
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
-  $('btnAdmin').textContent = pin ? 'Réglages admin' : 'Administration';
+  $('btnAdmin').classList.toggle('on', !!pin);
   renderBonus(); renderHome(); renderChat(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); renderV2(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
 }
 function renderParis(){
@@ -3063,13 +3100,14 @@ function renderHub(){
   $('hubBN').textContent = gb && bnActif(gb) ? (gb.statut === 'jeu' && gb.vue && gb.tour === gb.vue.moi ? 'À toi de tirer' : 'Partie en cours') : '+' + (state.bnGain || 30) + ' skegs';
   const f = f7Load();
   $('hubF7').textContent = f && f.started ? (f7Gagnant(f) ? 'Partie terminée' : 'Manche ' + (f.rounds.length + 1)) : 'Hors ligne';
-  const gf = jxMine('pfc'), gp = jxMine('pendu'), rr = me && (state.roueJour || []).find(x => x.joueur === me);
+  const gf = jxMine('pfc'), gp = jxMine('pendu'), rr = me && (state.roueJour || []).filter(x => x.joueur === me).sort((a, b) => b.ts - a.ts)[0];
   $('hubPFC').textContent = gf && jxActif(gf) ? (jxATonTour('pfc', gf) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.pfc.gain() + ' skegs';
   const gmo = jxMine('morpion');
   $('hubMO').textContent = gmo && jxActif(gmo) ? (jxATonTour('morpion', gmo) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.morpion.gain() + ' skegs';
   $('hubPD').textContent = gp && jxActif(gp) ? (jxATonTour('pendu', gp) ? 'À toi de deviner' : 'Partie en cours') : '+' + JX.pendu.gain() + ' skegs';
-  $('hubRoue').textContent = !me ? '1 tour par jour' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
-  document.querySelector('.gt-roue').classList.toggle('done', !!rr);
+  const rbon = me ? state.roueBonusMoi || 0 : 0;
+  $('hubRoue').textContent = !me ? '1 tour par jour' : rbon ? 'Tour bonus dispo' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
+  document.querySelector('.gt-roue').classList.toggle('done', !!rr && !rbon);
   document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi|dispo/.test(t.querySelector('.gs').textContent)));
 }
 
@@ -3338,11 +3376,12 @@ function renderRoue(){
   const segs = state.roue || [];
   if (!roueBuilt.startsWith(segs.join() + '|')) { roueRot = null; roueBuild(0); }
   const jour = (state.roueJour || []).slice().sort((a, b) => b.ts - a.ts);
-  const mine = me && jour.find(x => x.joueur === me);
+  const mine = me && jour.find(x => x.joueur === me), fait = me && jour.some(x => x.joueur === me && !x.bonus), bon = me ? state.roueBonusMoi || 0 : 0;
   if (mine && roueRot === null && !roueSpin) roueSet(mine.idx, false);
-  $('roueGo').disabled = !me || !!mine || roueSpin;
-  $('roueGo').textContent = !me ? 'Choisis ton nom pour jouer' : mine && !roueSpin ? 'Déjà tourné aujourd\'hui' : 'Tourner la roue';
-  $('roueTxt').innerHTML = mine && !roueSpin ? 'Résultat du jour : <b class="' + (mine.montant > 0 ? 'pos' : mine.montant < 0 ? 'neg' : '') + '">' + (mine.montant > 0 ? '+' : '') + mine.montant + ' skegs</b>. Prochain tour demain.' : 'Un tour gratuit par jour. Entre ' + Math.min(...segs) + ' et +' + Math.max(...segs) + ' skegs.';
+  $('roueGo').disabled = !me || roueSpin || (fait && !bon);
+  $('roueGo').textContent = !me ? 'Choisis ton nom pour jouer' : bon && !roueSpin ? 'Tourner : tour bonus' + (bon > 1 ? ' (' + bon + ')' : '') : fait && !roueSpin ? 'Déjà tourné aujourd\'hui' : 'Tourner la roue';
+  const resTxt = mine ? 'Dernier résultat : <b class="' + (mine.montant > 0 ? 'pos' : mine.montant < 0 ? 'neg' : '') + '">' + (mine.montant > 0 ? '+' : '') + mine.montant + ' skegs</b>. ' : '';
+  $('roueTxt').innerHTML = roueSpin ? 'Ça tourne...' : bon ? resTxt + 'L\'admin t\'offre ' + (bon > 1 ? bon + ' tours bonus' : 'un tour bonus') + ' !' : mine ? resTxt + 'Prochain tour demain.' : 'Un tour gratuit par jour. Entre ' + Math.min(...segs) + ' et +' + Math.max(...segs) + ' skegs.';
   const vus = roueSpin ? jour.filter(x => x.joueur !== me) : jour;
   $('roueHist').innerHTML = vus.length ? vus.map(x => '<div class="row"><div class="mid"><div class="t">' + esc(x.joueur) + '</div></div><div class="val ' + (x.montant > 0 ? 'pos' : x.montant < 0 ? 'neg' : '') + '">' + (x.montant > 0 ? '+' : '') + x.montant + '</div></div>').join('') : '<p class="empty">Personne n\'a encore tourné la roue aujourd\'hui.</p>';
 }
@@ -3350,7 +3389,7 @@ $('roueGo').addEventListener('click', async () => {
   if (roueSpin || !me) return;
   roueSpin = true; $('roueGo').disabled = true;
   if (!(await send({ action: 'roue', joueur: me }, null))) { roueSpin = false; return render(); }
-  const mine = (state.roueJour || []).find(x => x.joueur === me);
+  const mine = (state.roueJour || []).filter(x => x.joueur === me).sort((a, b) => b.ts - a.ts)[0];
   if (!mine) { roueSpin = false; return render(); }
   roueSet(mine.idx, true);
   setTimeout(() => { roueSpin = false; render(); toast(mine.montant > 0 ? '+' + mine.montant + ' skegs !' : mine.montant < 0 ? mine.montant + ' skegs... pas de chance' : 'Zéro. Retente demain.', mine.montant < 0); }, 4800);
@@ -4310,6 +4349,33 @@ $('newsBody').addEventListener('click', e => {
 });
 function newsCheck(){ if (location.hash === '#nouveautes') { history.replaceState(null, '', location.pathname + location.search); openNews(); } else if (me && state && store.get(LS_NEWS) !== NEWS_V) openNews(); }
 window.addEventListener('hashchange', newsCheck);
+
+/* --- Admin : tours de roue bonus --- */
+let rbSel = [], rbIdx = -1;
+function rbDraw(){
+  const segs = state.roue || [], P = state.roueBonusAttente || [];
+  const keep = $('rbNb') ? $('rbNb').value : '1';
+  $('rbBody').innerHTML = '<p class="note" style="margin-top:0">Le joueur reçoit une notification et peut tourner la roue tout de suite, même s\'il a déjà fait son tour du jour. La roue s\'arrête sur le résultat que tu choisis.</p>' +
+    '<div class="lbl" style="display:flex;justify-content:space-between;align-items:center">Pour qui ? (' + rbSel.length + ')<button type="button" class="chip" id="rbAll">' + (rbSel.length === state.joueurs.length ? 'Personne' : 'Tout le monde') + '</button></div>' +
+    '<div class="cz">' + state.joueurs.map(j => '<button type="button" data-rbj="' + esc(j) + '" aria-pressed="' + (rbSel.indexOf(j) >= 0) + '">' + esc(j) + '</button>').join('') + '</div>' +
+    '<div class="lbl">Résultat</div><div class="rbv"><button type="button" data-rbi="-1" aria-pressed="' + (rbIdx === -1) + '" style="font-family:var(--body);font-size:13px">Au hasard</button>' +
+    segs.map((v, i) => '<button type="button" class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '" data-rbi="' + i + '" aria-pressed="' + (rbIdx === i) + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '</button>').join('') + '</div>' +
+    '<label class="lbl" for="rbNb">Nombre de tours par joueur</label><input type="number" id="rbNb" inputmode="numeric" min="1" max="10" value="' + esc(keep) + '">' +
+    '<button class="btn btn-p" id="rbGo">Offrir</button>' +
+    (P.length ? '<h2 style="font-size:16px;margin-top:20px">Pas encore tournés</h2>' + P.map(b => '<div class="row"><div class="mid"><div class="t">' + esc(b.joueur) + '</div><div class="s">offert ' + ilya(b.ts) + '</div></div><button class="chip danger" data-rbx="' + esc(b.id) + '">Annuler</button></div>').join('') : '');
+}
+$('aRoueB').addEventListener('click', () => { rbSel = []; rbIdx = -1; rbDraw(); openSheet('shRB'); });
+$('rbBody').addEventListener('click', async e => {
+  const t = e.target, j = t.closest('[data-rbj]'), i = t.closest('[data-rbi]'), x = t.closest('[data-rbx]');
+  if (j) { const k = rbSel.indexOf(j.dataset.rbj); k >= 0 ? rbSel.splice(k, 1) : rbSel.push(j.dataset.rbj); return rbDraw(); }
+  if (t.id === 'rbAll') { rbSel = rbSel.length === state.joueurs.length ? [] : state.joueurs.slice(); return rbDraw(); }
+  if (i) { rbIdx = +i.dataset.rbi; return rbDraw(); }
+  if (x) { if (await send({ action: 'roue_bonus_suppr', pin, id: x.dataset.rbx }, 'Tour annulé', x)) rbDraw(); return; }
+  if (t.id === 'rbGo') {
+    if (!rbSel.length) return toast('Choisis au moins un joueur.', true);
+    if (await send({ action: 'roue_bonus', pin, joueurs: rbSel, idx: rbIdx, nb: $('rbNb').value }, 'Tour de roue offert', t)) { rbSel = []; rbDraw(); }
+  }
+});
 </script>
 </body>
 </html>
