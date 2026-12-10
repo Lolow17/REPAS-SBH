@@ -400,7 +400,7 @@ function actu_(db) {
     if (d.statut === 'fini' && d.perdant) add('pc' + d.id, d.maj, d.perdant + ' se prend le défi de ' + (d.perdant === d.de ? d.a + ' (reverse !)' : d.de) + ' : « ' + d.defi + ' »', [d.de, d.a]);
     else if (d.statut === 'refuse') add('pc' + d.id, d.maj, d.a + ' se dégonfle et refuse le Pour combien de ' + d.de, [d.de, d.a]);
   });
-  (db.roue || []).forEach(function (r) { if (Math.abs(r.montant) >= 50) add('ro' + r.joueur + r.ts, r.ts, r.joueur + ' tourne la roue : ' + (r.montant > 0 ? '+' : '') + r.montant, [r.joueur]); });
+  (db.roue || []).forEach(function (r) { if (Math.abs(r.montant) >= 50 && !r.bonus) add('ro' + r.joueur + r.ts, r.ts, r.joueur + ' tourne la roue : ' + (r.montant > 0 ? '+' : '') + r.montant, [r.joueur]); });
   var cg = {}; (db.cadeaux || []).forEach(function (c) { (cg[c.groupe] = cg[c.groupe] || []).push(c); });
   Object.keys(cg).forEach(function (k) { var L = cg[k]; add('ca' + k, L[0].ts, 'L\'admin offre +' + L[0].montant + ' skegs à ' + (L.length === db.joueurs.length ? 'tout le monde' : L.map(function (c) { return c.joueur; }).join(', ')) + (L[0].message ? ' : « ' + L[0].message + ' »' : ''), L.map(function (c) { return c.joueur; })); });
   db.paris.forEach(function (p) { if (p.statut === 'regle' && p.regleTs && !p.secret) add('pa' + p.id, p.regleTs, 'Pari terminé : « ' + p.titre + ' » → ' + p.gagnant, []); });
@@ -634,7 +634,7 @@ function publicState(db, now, code, moi) {
     morpion: db.morpion.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30), statsMorpion: statsJx_(db, db.morpion), morpionGain: cj.morpion.gain,
     pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
     cadeaux: (db.cadeaux || []).slice(-80).reverse(), ajust: (db.ajust || []).slice(-60).reverse(), chat: moi ? (db.chat || []).filter(function (m) { return m.joueur === moi || m.cible === moi; }).slice(-300) : [],
-    jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
+    jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }).map(function (x) { return { joueur: x.joueur, jour: x.jour, idx: x.idx, montant: x.montant, ts: x.ts }; }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
   var ex = extrasEtat_(db, now, moi, st.soldes, st.detail); for (var k in ex) st[k] = ex[k];
   return st;
