@@ -1552,7 +1552,7 @@ function actu_(db) {
     if (d.statut === 'fini' && d.perdant) add('pc' + d.id, d.maj, d.perdant + ' se prend le défi de ' + (d.perdant === d.de ? d.a + ' (reverse !)' : d.de) + ' : « ' + d.defi + ' »', [d.de, d.a]);
     else if (d.statut === 'refuse') add('pc' + d.id, d.maj, d.a + ' se dégonfle et refuse le Pour combien de ' + d.de, [d.de, d.a]);
   });
-  (db.roue || []).forEach(function (r) { if (Math.abs(r.montant) >= 50) add('ro' + r.joueur + r.ts, r.ts, r.joueur + ' tourne la roue : ' + (r.montant > 0 ? '+' : '') + r.montant, [r.joueur]); });
+  (db.roue || []).forEach(function (r) { if (Math.abs(r.montant) >= 50 && !r.bonus) add('ro' + r.joueur + r.ts, r.ts, r.joueur + ' tourne la roue : ' + (r.montant > 0 ? '+' : '') + r.montant, [r.joueur]); });
   var cg = {}; (db.cadeaux || []).forEach(function (c) { (cg[c.groupe] = cg[c.groupe] || []).push(c); });
   Object.keys(cg).forEach(function (k) { var L = cg[k]; add('ca' + k, L[0].ts, 'L\'admin offre +' + L[0].montant + ' skegs à ' + (L.length === db.joueurs.length ? 'tout le monde' : L.map(function (c) { return c.joueur; }).join(', ')) + (L[0].message ? ' : « ' + L[0].message + ' »' : ''), L.map(function (c) { return c.joueur; })); });
   db.paris.forEach(function (p) { if (p.statut === 'regle' && p.regleTs && !p.secret) add('pa' + p.id, p.regleTs, 'Pari terminé : « ' + p.titre + ' » → ' + p.gagnant, []); });
@@ -1786,7 +1786,7 @@ function publicState(db, now, code, moi) {
     morpion: db.morpion.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30), statsMorpion: statsJx_(db, db.morpion), morpionGain: cj.morpion.gain,
     pendu: db.pendu.slice().sort(function (x, y) { return y.ts - x.ts; }).slice(0, 30).map(function (g) { return penduVue_(g, moi || ''); }), statsPendu: statsJx_(db, db.pendu), penduGain: cj.pendu.gain, penduErr: PENDU_ERR,
     cadeaux: (db.cadeaux || []).slice(-80).reverse(), ajust: (db.ajust || []).slice(-60).reverse(), chat: moi ? (db.chat || []).filter(function (m) { return m.joueur === moi || m.cible === moi; }).slice(-300) : [],
-    jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }),
+    jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }).map(function (x) { return { joueur: x.joueur, jour: x.jour, idx: x.idx, montant: x.montant, ts: x.ts }; }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
   var ex = extrasEtat_(db, now, moi, st.soldes, st.detail); for (var k in ex) st[k] = ex[k];
   return st;
@@ -3106,7 +3106,7 @@ function renderHub(){
   $('hubMO').textContent = gmo && jxActif(gmo) ? (jxATonTour('morpion', gmo) ? 'À toi de jouer' : 'Partie en cours') : '+' + JX.morpion.gain() + ' skegs';
   $('hubPD').textContent = gp && jxActif(gp) ? (jxATonTour('pendu', gp) ? 'À toi de deviner' : 'Partie en cours') : '+' + JX.pendu.gain() + ' skegs';
   const rbon = me ? state.roueBonusMoi || 0 : 0;
-  $('hubRoue').textContent = !me ? '1 tour par jour' : rbon ? 'Tour bonus dispo' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
+  $('hubRoue').textContent = !me ? '1 tour par jour' : rbon ? 'Tour dispo' : rr ? 'Fait : ' + (rr.montant > 0 ? '+' : '') + rr.montant : 'Tour dispo';
   document.querySelector('.gt-roue').classList.toggle('done', !!rr && !rbon);
   document.querySelectorAll('.gt').forEach(t => t.classList.toggle('live', /cours|À toi|dispo/.test(t.querySelector('.gs').textContent)));
 }
@@ -3376,13 +3376,12 @@ function renderRoue(){
   const segs = state.roue || [];
   if (!roueBuilt.startsWith(segs.join() + '|')) { roueRot = null; roueBuild(0); }
   const jour = (state.roueJour || []).slice().sort((a, b) => b.ts - a.ts);
-  const mine = me && jour.find(x => x.joueur === me), fait = me && jour.some(x => x.joueur === me && !x.bonus), bon = me ? state.roueBonusMoi || 0 : 0;
+  const mine = me && jour.find(x => x.joueur === me), fait = !!mine, bon = me ? state.roueBonusMoi || 0 : 0;
   if (mine && roueRot === null && !roueSpin) roueSet(mine.idx, false);
   $('roueGo').disabled = !me || roueSpin || (fait && !bon);
-  $('roueGo').textContent = !me ? 'Choisis ton nom pour jouer' : bon && !roueSpin ? 'Tourner : tour bonus' + (bon > 1 ? ' (' + bon + ')' : '') : fait && !roueSpin ? 'Déjà tourné aujourd\'hui' : 'Tourner la roue';
-  const resTxt = mine ? 'Dernier résultat : <b class="' + (mine.montant > 0 ? 'pos' : mine.montant < 0 ? 'neg' : '') + '">' + (mine.montant > 0 ? '+' : '') + mine.montant + ' skegs</b>. ' : '';
-  $('roueTxt').innerHTML = roueSpin ? 'Ça tourne...' : bon ? resTxt + 'L\'admin t\'offre ' + (bon > 1 ? bon + ' tours bonus' : 'un tour bonus') + ' !' : mine ? resTxt + 'Prochain tour demain.' : 'Un tour gratuit par jour. Entre ' + Math.min(...segs) + ' et +' + Math.max(...segs) + ' skegs.';
-  const vus = roueSpin ? jour.filter(x => x.joueur !== me) : jour;
+  $('roueGo').textContent = !me ? 'Choisis ton nom pour jouer' : fait && !bon && !roueSpin ? 'Déjà tourné aujourd\'hui' : 'Tourner la roue';
+  $('roueTxt').innerHTML = roueSpin ? 'Ça tourne...' : mine && !bon ? 'Résultat du jour : <b class="' + (mine.montant > 0 ? 'pos' : mine.montant < 0 ? 'neg' : '') + '">' + (mine.montant > 0 ? '+' : '') + mine.montant + ' skegs</b>. Prochain tour demain.' : 'Un tour gratuit par jour. Entre ' + Math.min(...segs) + ' et +' + Math.max(...segs) + ' skegs.';
+  const vus = (roueSpin ? jour.filter(x => x.joueur !== me) : jour).filter((x, i, L) => L.findIndex(y => y.joueur === x.joueur) === i);
   $('roueHist').innerHTML = vus.length ? vus.map(x => '<div class="row"><div class="mid"><div class="t">' + esc(x.joueur) + '</div></div><div class="val ' + (x.montant > 0 ? 'pos' : x.montant < 0 ? 'neg' : '') + '">' + (x.montant > 0 ? '+' : '') + x.montant + '</div></div>').join('') : '<p class="empty">Personne n\'a encore tourné la roue aujourd\'hui.</p>';
 }
 $('roueGo').addEventListener('click', async () => {
@@ -4355,7 +4354,7 @@ let rbSel = [], rbIdx = -1;
 function rbDraw(){
   const segs = state.roue || [], P = state.roueBonusAttente || [];
   const keep = $('rbNb') ? $('rbNb').value : '1';
-  $('rbBody').innerHTML = '<p class="note" style="margin-top:0">Le joueur reçoit une notification et peut tourner la roue tout de suite, même s\'il a déjà fait son tour du jour. La roue s\'arrête sur le résultat que tu choisis.</p>' +
+  $('rbBody').innerHTML = '<p class="note" style="margin-top:0">Le joueur peut retourner la roue, même s\'il a déjà fait son tour du jour. Rien ne lui indique que c\'est un tour offert, et la roue s\'arrête sur le résultat que tu choisis.</p>' +
     '<div class="lbl" style="display:flex;justify-content:space-between;align-items:center">Pour qui ? (' + rbSel.length + ')<button type="button" class="chip" id="rbAll">' + (rbSel.length === state.joueurs.length ? 'Personne' : 'Tout le monde') + '</button></div>' +
     '<div class="cz">' + state.joueurs.map(j => '<button type="button" data-rbj="' + esc(j) + '" aria-pressed="' + (rbSel.indexOf(j) >= 0) + '">' + esc(j) + '</button>').join('') + '</div>' +
     '<div class="lbl">Résultat</div><div class="rbv"><button type="button" data-rbi="-1" aria-pressed="' + (rbIdx === -1) + '" style="font-family:var(--body);font-size:13px">Au hasard</button>' +
