@@ -580,6 +580,18 @@ function extrasAdmin_(db, a, now, fail) {
     var vus = {}; L.forEach(function (x) { if (vus[x.k]) x.k = uid_('i'); vus[x.k] = 1; });
     db.config.boutique = L; return true;
   }
+  if (a.action === 'roue_bonus') {
+    var RB = cleanList_(a.joueurs).filter(function (j) { return db.joueurs.indexOf(j) >= 0; });
+    if (!RB.length) fail('Choisis au moins un joueur.');
+    var nc = cfgJeux_(db).roue.length, ri = Math.floor(Number(a.idx));
+    if (!(ri >= -1 && ri < nc)) fail('Résultat invalide.');
+    var nb = Math.max(1, Math.min(10, Math.floor(Number(a.nb) || 1)));
+    db.roueBonus = db.roueBonus || [];
+    RB.forEach(function (j) { for (var q = 0; q < nb; q++) db.roueBonus.push({ id: uid_('r'), joueur: j, idx: ri, ts: now, fait: 0 }); });
+    db.roueBonus = db.roueBonus.filter(function (b) { return !b.fait || now - b.fait < 30 * 86400000; });
+    return true;
+  }
+  if (a.action === 'roue_bonus_suppr') { db.roueBonus = (db.roueBonus || []).filter(function (b) { return b.id !== a.id || b.fait; }); return true; }
   if (a.action === 'tournoi_supprimer') { db.tournois = (db.tournois || []).filter(function (t) { return t.id !== a.id; }); return true; }
   if (a.action === 'gage_supprimer') { db.gages = (db.gages || []).filter(function (x) { return x.id !== a.id; }); return true; }
   return false;
@@ -599,7 +611,9 @@ function extrasEtat_(db, now, moi, soldes, detail) {
     virements: moi ? (db.virements || []).filter(function (v) { return v.de === moi || v.a === moi; }).slice(-30).reverse() : [],
     direct: direct, specs: (db.specs || []).slice(-150), specCote: SPEC_COTE, specMax: SPEC_MAX,
     tournois: (db.tournois || []).slice(-10).reverse(), finMission: db.config.finMission || '',
-    bilan: bilan_(db, moi, detail)
+    bilan: bilan_(db, moi, detail),
+    roueBonusMoi: moi ? (db.roueBonus || []).filter(function (b) { return b.joueur === moi && !b.fait; }).length : 0,
+    roueBonusAttente: (db.roueBonus || []).filter(function (b) { return !b.fait; }).map(function (b) { return { id: b.id, joueur: b.joueur, ts: b.ts }; })
   };
 }
 function publicState(db, now, code, moi) {
@@ -937,9 +951,16 @@ function applyAction(db, a, now) {
   }
   if (a.action === 'roue') {
     if (db.joueurs.indexOf(a.joueur) < 0) fail('Joueur inconnu.');
-    var jrr = jourSBH_(now);
-    if (db.roue.some(function (x) { return x.joueur === a.joueur && x.jour === jrr; })) fail('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.');
-    var cases = cfgJeux_(db).roue, ix = Math.floor(Math.random() * cases.length);
+    var jrr = jourSBH_(now), cases = cfgJeux_(db).roue;
+    var bon = (db.roueBonus || []).filter(function (b) { return b.joueur === a.joueur && !b.fait; })[0];
+    if (bon) {
+      var bi = bon.idx >= 0 && bon.idx < cases.length ? bon.idx : Math.floor(Math.random() * cases.length);
+      bon.fait = now;
+      db.roue.push({ joueur: a.joueur, jour: jrr, idx: bi, montant: cases[bi], ts: now, bonus: 1 });
+      return;
+    }
+    if (db.roue.some(function (x) { return x.joueur === a.joueur && x.jour === jrr && !x.bonus; })) fail('Tu as déjà tourné la roue aujourd\'hui. Reviens demain.');
+    var ix = Math.floor(Math.random() * cases.length);
     db.roue.push({ joueur: a.joueur, jour: jrr, idx: ix, montant: cases[ix], ts: now });
     return;
   }
