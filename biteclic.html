@@ -495,7 +495,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #shPFC .pos,#shPD .pos,#wRoue .pos{color:var(--teal)}#shPFC .neg,#shPD .neg,#wRoue .neg{color:var(--coral)}
 .rwrap{position:relative;width:min(100%,320px);margin:4px auto 6px}
 .rwrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(14,42,54,.2))}
-#roueG{transform-origin:150px 150px}
+
 .rptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:28px;height:40px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .rptr svg{width:100%;height:100%;filter:none}
 #roueGo{background:#E39B1B;box-shadow:0 8px 20px rgba(227,155,27,.3)}
@@ -3315,18 +3315,24 @@ function roueSvg(segs, rest){
   });
   return s + '</g><circle cx="150" cy="150" r="38" fill="#E39B1B"/><circle cx="150" cy="150" r="31" fill="#0E2A36"/><text x="150" y="146" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="8" fill="#F2C14E">ROUE DE</text><text x="150" y="158" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="7" fill="#F2C14E">L’INFORTUNE</text></svg>';
 }
+function roueApply(deg){ const g = $('roueG'); if (g) { g.removeAttribute('style'); g.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' 150 150)'); } }
 function roueBuild(rest){
   const segs = state.roue || [];
   $('roueWheel').innerHTML = roueSvg(segs, rest); roueBuilt = segs.join() + '|' + rest;
-  if (roueRot !== null) { const g = $('roueG'); g.style.transition = 'none'; g.style.transform = 'rotate(' + roueRot + 'deg)'; g.getBoundingClientRect(); }
+  if (roueRot !== null) roueApply(roueRot);
 }
+let roueRaf = 0;
 function roueSet(idx, anim){
   const n = (state.roue || []).length || 8, base = (360 - idx * 360 / n) % 360;
-  roueBuild(idx);
-  const g = $('roueG'); if (!g) return;
-  roueRot = anim ? (Math.ceil(((roueRot || 0) + 1) / 360) + 5) * 360 + base + (Math.random() * 16 - 8) : base;
-  g.style.transition = anim ? 'transform 4.6s cubic-bezier(.15,.7,.15,1)' : 'none';
-  g.style.transform = 'rotate(' + roueRot + 'deg)';
+  cancelAnimationFrame(roueRaf);
+  const from = roueRot || 0;
+  roueBuild(idx); roueApply(from);
+  if (!anim) { roueRot = base; roueApply(base); return; }
+  const to = (Math.ceil((from + 1) / 360) + 5) * 360 + base + (Math.random() * 16 - 8), dur = 4600, t0 = performance.now();
+  roueRot = to;
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  const step = now => { const t = Math.min(1, (now - t0) / dur); roueApply(from + (to - from) * ease(t)); if (t < 1) roueRaf = requestAnimationFrame(step); };
+  roueRaf = requestAnimationFrame(step);
 }
 function renderRoue(){
   const segs = state.roue || [];
