@@ -410,7 +410,7 @@ function actu_(db) {
   (db.virements || []).forEach(function (v) { add('vi' + v.id, v.ts, v.de + ' envoie ' + v.montant + ' skegs à ' + v.a + (v.message ? ' : « ' + v.message + ' »' : ''), [v.de, v.a]); });
   (db.prets || []).forEach(function (p) { add('pr' + p.id, p.ts, p.joueur + ' emprunte ' + p.montant + ' skegs à la banque', [p.joueur]); });
   (db.tournois || []).forEach(function (t) { add('to' + t.id, t.ts, 'Nouveau tournoi : ' + t.nom + ' (' + JEU_LBL[t.jeu] + ')' + (t.prix ? ', ' + t.prix + ' skegs au vainqueur' : ''), []); if (t.gagnant) add('tw' + t.id, t.fin || t.ts, t.gagnant + ' remporte le tournoi ' + t.nom + (t.prix ? ' (+' + t.prix + ')' : ''), [t.gagnant]); });
-  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le Kahoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le CacaHoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
   return E.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 80);
 }
 /* --- Semaine (du lundi 0 h heure de Saint-Barth) --- */

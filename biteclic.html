@@ -857,7 +857,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
         </button>
         <button class="gt gt-kh" data-g="kh">
           <span class="gi"><span class="gkh"><i></i><i></i><i></i><i></i></span></span>
-          <span class="gtx"><b>Kahoot</b><small>Quiz en direct, tous ensemble</small></span>
+          <span class="gtx"><b>CacaHoot</b><small>Quiz en direct, tous ensemble</small></span>
           <span class="gs" id="hubKH"></span>
         </button>
       </div>
@@ -961,7 +961,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
       <div id="tourBody"></div>
     </div>
     <div id="wKH" hidden>
-      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Kahoot</h2></div>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>CacaHoot</h2></div>
       <div id="khBody"></div>
     </div>
     <div id="wF7" hidden>
@@ -1658,7 +1658,7 @@ function actu_(db) {
   (db.virements || []).forEach(function (v) { add('vi' + v.id, v.ts, v.de + ' envoie ' + v.montant + ' skegs à ' + v.a + (v.message ? ' : « ' + v.message + ' »' : ''), [v.de, v.a]); });
   (db.prets || []).forEach(function (p) { add('pr' + p.id, p.ts, p.joueur + ' emprunte ' + p.montant + ' skegs à la banque', [p.joueur]); });
   (db.tournois || []).forEach(function (t) { add('to' + t.id, t.ts, 'Nouveau tournoi : ' + t.nom + ' (' + JEU_LBL[t.jeu] + ')' + (t.prix ? ', ' + t.prix + ' skegs au vainqueur' : ''), []); if (t.gagnant) add('tw' + t.id, t.fin || t.ts, t.gagnant + ' remporte le tournoi ' + t.nom + (t.prix ? ' (+' + t.prix + ')' : ''), [t.gagnant]); });
-  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le Kahoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le CacaHoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
   return E.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 80);
 }
 /* --- Semaine (du lundi 0 h heure de Saint-Barth) --- */
@@ -2738,7 +2738,7 @@ const SRC = [
   { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' },
   { k: 'spec', l: 'Paris en direct', c: '#ff8a65' },
   { k: 'tournoi', l: 'Tournois', c: '#e3b84b' },
-  { k: 'kh', l: 'Kahoot', c: '#864CBF' },
+  { k: 'kh', l: 'CacaHoot', c: '#864CBF' },
   { k: 'vir', l: 'Virements', c: '#9be7a8' },
   { k: 'banque', l: 'Banque', c: '#5aa58a' },
   { k: 'boutique', l: 'Boutique', c: '#e57aa6' },
@@ -4754,7 +4754,7 @@ function renderKH(force){
   $('hubKH').textContent = p && p.statut === 'lobby' ? 'Partie ouverte !' : p && p.statut === 'jeu' ? 'Partie en cours' : 'Quiz en direct';
   const bar = $('khBar');
   bar.hidden = !khActif(p) || khOnPage();
-  if (!bar.hidden) bar.textContent = p.statut === 'lobby' ? (khIn(p) ? 'Kahoot : en attente du départ - ouvrir' : 'Kahoot « ' + p.titre + ' » : rejoindre la partie') : (khIn(p) ? 'Kahoot en cours - retourner au jeu' : 'Kahoot en cours - regarder');
+  if (!bar.hidden) bar.textContent = p.statut === 'lobby' ? (khIn(p) ? 'CacaHoot : en attente du départ - ouvrir' : 'CacaHoot « ' + p.titre + ' » : rejoindre la partie') : (khIn(p) ? 'CacaHoot en cours - retourner au jeu' : 'CacaHoot en cours - regarder');
   if ($('wKH').hidden) { khKey = ''; return; }
   if (pin && !khLib) khLoadLib();
   const key = JSON.stringify([p && [p.id, p.statut, p.qi, p.phase, p.joueurs.join(), p.moi && p.moi.c, p.statut === 'fini' ? p.fin : 0], !!pin, me, khLib && khLib.map(q => q.id + q.titre + q.qs.length).join(), (state.kh.hist || []).map(x => x.id).join()]);
