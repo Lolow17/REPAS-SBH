@@ -702,6 +702,86 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .rbv button[aria-pressed=true]{background:var(--acc);color:#fff}
 .rbv button.pos{color:var(--teal)}.rbv button.neg{color:var(--coral)}
 .rbv button[aria-pressed=true].pos,.rbv button[aria-pressed=true].neg{color:#fff}
+/* ===== Kahoot ===== */
+.gt-kh{background:linear-gradient(150deg,#46178F,#864CBF)}
+.gkh{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:30px;height:30px}
+.gkh i{display:block;border-radius:3px}
+.gkh i:nth-child(1){background:#E21B3C}.gkh i:nth-child(2){background:#1368CE}.gkh i:nth-child(3){background:#D89E00}.gkh i:nth-child(4){background:#26890C}
+.khc{background:var(--surf);border-radius:22px;box-shadow:0 6px 22px rgba(14,42,54,.08);padding:16px;margin-bottom:14px}
+.khtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.khtit{font-family:var(--disp);font-size:20px;line-height:1.2;margin:8px 0 4px;letter-spacing:-.02em}
+.khlive{display:inline-flex;align-items:center;gap:6px;color:#864CBF}
+.khlive:before{content:'';width:8px;height:8px;border-radius:50%;background:#864CBF;animation:khp 1.2s infinite}
+@keyframes khp{50%{opacity:.25}}
+.khprix{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.khprix span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surf2)}
+.khwho{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.khwho span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(134,76,191,.12);color:#5B2C99;animation:khin .35s ease}
+.khwho span.khme{background:#864CBF;color:#fff}
+@keyframes khin{from{transform:scale(.6);opacity:0}}
+.khq{font-family:var(--disp);font-size:19px;line-height:1.3;text-align:center;margin:12px 4px 14px;letter-spacing:-.01em}
+.khimg{display:block;width:100%;max-height:230px;object-fit:contain;border-radius:16px;background:var(--surf2);margin:0 0 12px}
+.khcd{display:flex;align-items:center;justify-content:center;width:92px;height:92px;margin:6px auto 4px;border-radius:50%;background:#864CBF;color:#fff;font-family:var(--disp);font-size:40px;font-weight:700}
+.khtime{height:8px;border-radius:99px;background:var(--surf2);overflow:hidden;margin:4px 0 12px}
+.khtime i{display:block;height:100%;background:#864CBF;border-radius:99px;transition:width .25s linear}
+.khmeta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.khans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.khans.vf{grid-template-columns:1fr 1fr}
+.khb{position:relative;display:flex;align-items:center;gap:10px;min-height:92px;padding:12px;border-radius:16px;color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s,opacity .2s}
+.khb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.khb svg{flex:none;width:26px;height:26px}
+.khb span{min-width:0;overflow-wrap:anywhere}
+.khb.k0{background:#E21B3C}.khb.k1{background:#1368CE}.khb.k2{background:#D89E00}.khb.k3{background:#26890C}
+.khb.off{opacity:.28}
+.khb.sel{outline:4px solid var(--txt);outline-offset:2px}
+.khb .cnt{position:absolute;right:10px;top:8px;font-size:12px;background:rgba(0,0,0,.22);border-radius:99px;padding:2px 8px}
+.khb .okm{position:absolute;right:10px;bottom:8px;font-size:20px}
+.khwait{text-align:center;padding:18px 6px 4px}
+.khwait b{display:block;font-family:var(--disp);font-size:18px;margin-bottom:4px}
+.khwait small{color:var(--mut);font-size:13px}
+.khres{text-align:center;border-radius:18px;padding:14px;margin:12px 0 4px;color:#fff;font-weight:700}
+.khres b{display:block;font-family:var(--disp);font-size:22px}
+.khres.ok{background:#26890C}.khres.ko{background:#E21B3C}.khres.nr{background:#6E8188}
+.khrk{margin-top:12px}
+.khr{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.khr:last-child{border-bottom:0}
+.khr .n{width:22px;font-weight:800;color:var(--mut);text-align:center}
+.khr .j{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.khr .s{font-family:var(--disp);font-weight:700}
+.khr .d{font-size:12px;font-weight:700;color:#26890C;min-width:44px;text-align:right}
+.khr.khme{background:rgba(134,76,191,.08);border-radius:10px}
+.khpod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 6px}
+.khpod div{flex:1;max-width:120px;text-align:center}
+.khpod b{display:block;font-size:13px;line-height:1.15;margin-bottom:6px;overflow-wrap:anywhere}
+.khpod small{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
+.khpod i{display:flex;align-items:flex-start;justify-content:center;padding-top:8px;border-radius:14px 14px 4px 4px;color:#fff;font-style:normal;font-family:var(--disp);font-weight:800;font-size:22px}
+.khpod .p1 i{height:110px;background:#D89E00}.khpod .p2 i{height:80px;background:#8FA2A8}.khpod .p3 i{height:58px;background:#B9774A}
+.khpod em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#26890C;margin-top:6px}
+.khlib{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.khlib:last-child{border-bottom:0}
+.khlib div{flex:1;min-width:0}
+.khlib b{display:block;font-size:15px}
+.khlib small{color:var(--mut);font-size:12px}
+.khlib .chip{padding:7px 10px}
+.khpx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.khpx label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.kheq{background:var(--surf);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(14,42,54,.06)}
+.kheq .hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.kheq .hd b{flex:1;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.kheq .hd button{width:32px;height:32px;border-radius:10px;background:var(--surf2);font-weight:800}
+.kheq textarea{min-height:64px;resize:vertical}
+.khch{display:flex;align-items:center;gap:8px;margin-top:8px}
+.khch .sw{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.khch .sw svg{width:18px;height:18px}
+.khch input{flex:1;padding:10px}
+.khch .ok{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);font-size:18px;color:transparent}
+.khch .ok[aria-pressed=true]{background:#26890C;border-color:#26890C;color:#fff}
+.khvf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.khvf button{padding:12px;border-radius:12px;font-weight:700;background:var(--surf2);border:2px solid transparent}
+.khvf button[aria-pressed=true]{border-color:#26890C;color:#26890C;background:rgba(38,137,12,.08)}
+.khim{display:flex;align-items:center;gap:10px;margin-top:8px}
+.khim img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.khtp{display:flex;gap:6px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -774,6 +854,11 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
           <span class="gi"><svg viewBox="0 0 40 40"><path d="M14 5v30M26 5v30M5 14h30M5 26h30" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M7 7l5 5M12 7l-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M28 28l5 5M33 28l-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
           <span class="gtx"><b>Morpion</b><small>Aligne 3 symboles</small></span>
           <span class="gs" id="hubMO"></span>
+        </button>
+        <button class="gt gt-kh" data-g="kh">
+          <span class="gi"><span class="gkh"><i></i><i></i><i></i><i></i></span></span>
+          <span class="gtx"><b>Kahoot</b><small>Quiz en direct, tous ensemble</small></span>
+          <span class="gs" id="hubKH"></span>
         </button>
       </div>
       <div id="hDirect"></div>
@@ -875,6 +960,10 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour">&larr;</button><h2>Tournois</h2></div>
       <div id="tourBody"></div>
     </div>
+    <div id="wKH" hidden>
+      <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Kahoot</h2></div>
+      <div id="khBody"></div>
+    </div>
     <div id="wF7" hidden>
       <div class="ghead"><button class="gback" data-g="home" aria-label="Retour aux jeux">&larr;</button><h2>Compteur Flip 7</h2></div>
       <div id="f7"></div>
@@ -914,6 +1003,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <button class="duelbar" id="pfcBar" hidden></button>
 <button class="duelbar" id="pdBar" hidden></button>
 <button class="duelbar" id="moBar" hidden></button>
+<button class="duelbar" id="khBar" hidden></button>
 <div class="scrim" id="scrim"></div>
 
 <section class="sheet" id="shLaunch">
@@ -953,6 +1043,12 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 <section class="sheet" id="shBN">
   <div class="sheet-h"><h3>Bataille navale</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
   <div class="sheet-b" id="bnBody"></div>
+</section>
+
+<section class="sheet" id="shKHE">
+  <div class="sheet-h"><h3 id="khET">Quiz</h3><button class="x" data-close aria-label="Fermer">&times;</button></div>
+  <div class="sheet-b" id="khEBody"></div>
+  <input type="file" id="khFile" accept="image/*" hidden>
 </section>
 
 <section class="sheet" id="shDuel">
@@ -1227,7 +1323,7 @@ function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) thr
 function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0, ajust: 0, banque: 0, vir: 0, boutique: 0, spec: 0, tournoi: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0, ajust: 0, banque: 0, vir: 0, boutique: 0, spec: 0, tournoi: 0, kh: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
@@ -1252,6 +1348,7 @@ function detailSoldes(db) {
     var g = gainsPari(p, db.mises);
     for (var j in g) if (d[j]) d[j].paris += g[j];
   });
+  khGains_(db, function (j, v) { if (d[j]) d[j].kh += v; });
   extrasDetail_(db, d);
   return d;
 }
@@ -1473,6 +1570,7 @@ function jxInit_(db, now) {
   db.pfc.forEach(function (g) { advanceJx_(g, now, PFC_TTL_ATTENTE, PFC_TTL_COUP); });
   db.pendu.forEach(function (g) { advanceJx_(g, now, PENDU_TTL_ATTENTE, PENDU_TTL_COUP); });
   tournoiMaj_(db);
+  khInit_(db, now);
 }
 /* ===================== Extras : banque, boutique, spectateurs, tournoi, actu, titres, semaine, bilan ===================== */
 var BOUTIQUE = [
@@ -1560,6 +1658,7 @@ function actu_(db) {
   (db.virements || []).forEach(function (v) { add('vi' + v.id, v.ts, v.de + ' envoie ' + v.montant + ' skegs à ' + v.a + (v.message ? ' : « ' + v.message + ' »' : ''), [v.de, v.a]); });
   (db.prets || []).forEach(function (p) { add('pr' + p.id, p.ts, p.joueur + ' emprunte ' + p.montant + ' skegs à la banque', [p.joueur]); });
   (db.tournois || []).forEach(function (t) { add('to' + t.id, t.ts, 'Nouveau tournoi : ' + t.nom + ' (' + JEU_LBL[t.jeu] + ')' + (t.prix ? ', ' + t.prix + ' skegs au vainqueur' : ''), []); if (t.gagnant) add('tw' + t.id, t.fin || t.ts, t.gagnant + ' remporte le tournoi ' + t.nom + (t.prix ? ' (+' + t.prix + ')' : ''), [t.gagnant]); });
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le Kahoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
   return E.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 80);
 }
 /* --- Semaine (du lundi 0 h heure de Saint-Barth) --- */
@@ -1572,6 +1671,7 @@ function gainsPeriode_(db, de, a) {
   (db.roue || []).forEach(function (r) { if (dans(r.ts) && r.joueur in s) s[r.joueur] += r.montant; });
   db.paris.forEach(function (p) { if (p.statut !== 'regle' || !p.regleTs || !dans(p.regleTs)) return; var g = gainsPari(p, db.mises); db.mises.forEach(function (m) { if (m.pari === p.id && m.joueur in s) s[m.joueur] -= m.montant; }); for (var j in g) if (j in s) s[j] += g[j]; });
   (db.specs || []).forEach(function (x) { var g = (db[x.jeu] || []).filter(function (y) { return y.id === x.partie; })[0]; if (g && g.statut === 'fini' && dans(g.maj) && x.joueur in s) s[x.joueur] += specRegle_(db, x); });
+  khGains_(db, function (j, v, p) { if (dans(p.fin) && j in s) s[j] += v; });
   return s;
 }
 /* --- Titres --- */
@@ -1789,6 +1889,7 @@ function publicState(db, now, code, moi) {
     jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }).map(function (x) { return { joueur: x.joueur, jour: x.jour, idx: x.idx, montant: x.montant, ts: x.ts }; }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
   var ex = extrasEtat_(db, now, moi, st.soldes, st.detail); for (var k in ex) st[k] = ex[k];
+  st.kh = khVue_(db, now, moi);
   return st;
 }
 function applyAction(db, a, now) {
@@ -1822,6 +1923,7 @@ function applyAction(db, a, now) {
     if (!d) fail('Ce défi n\'existe plus.');
     return d;
   }
+  if (String(a.action || '').indexOf('kh_') === 0) return khAction_(db, a, now);
   if (a.action === 'secret_check') {
     if (!db.config.codeSecret) fail('Section pas encore disponible.');
     if (!acces_(db, a.code)) fail('Code incorrect.');
@@ -2275,6 +2377,175 @@ function applyAction(db, a, now) {
   }
   fail('Action inconnue.');
 }
+/* ===================== Kahoot : quiz en direct ===================== */
+var KH_PREP = 4000, KH_REP = 8000, KH_LOBBY_TTL = 45 * 60000, KH_PRIX = [300, 150, 75], KH_DUREES = [10, 20, 30, 60];
+function khInit_(db, now) {
+  db.kh = db.kh || {}; db.kh.quiz = db.kh.quiz || []; db.kh.parties = db.kh.parties || [];
+  db.kh.parties.forEach(function (p) { khAvance_(p, now); });
+}
+function khActive_(db) { return db.kh.parties.filter(function (p) { return p.statut === 'lobby' || p.statut === 'jeu'; })[0] || null; }
+function khAvance_(p, now) {
+  if (p.statut === 'lobby') { if (now - p.ts > KH_LOBBY_TTL) { p.statut = 'annule'; p.fin = p.ts + KH_LOBBY_TTL; } return; }
+  if (p.statut !== 'jeu') return;
+  for (var g = 0; g < 1000; g++) {
+    var q = p.qs[p.qi];
+    if (p.phase === 'prep') {
+      if (now < p.ph + KH_PREP) return;
+      p.phase = 'q'; p.ph += KH_PREP; p.tq[p.qi] = p.ph; continue;
+    }
+    if (p.phase === 'q') {
+      var fin = p.ph + q.d * 1000, R = p.rep[p.qi] || {}, n = 0, last = 0;
+      for (var j in R) { n++; if (R[j].ts > last) last = R[j].ts; }
+      if (p.joueurs.length && n >= p.joueurs.length) fin = Math.min(fin, last);
+      if (now < fin) return;
+      p.phase = 'rep'; p.ph = fin; continue;
+    }
+    if (p.phase === 'rep') {
+      if (now < p.ph + KH_REP) return;
+      if (p.qi < p.qs.length - 1) { p.qi++; p.phase = 'prep'; p.ph += KH_REP; continue; }
+      p.statut = 'fini'; p.fin = p.ph + KH_REP; khPodium_(p); return;
+    }
+    return;
+  }
+}
+/* Points façon Kahoot : 1000 si réponse immédiate, 500 au gong */
+function khPts_(p, qi, r) {
+  var q = p.qs[qi];
+  if (!r || r.c !== q.ok || !p.tq[qi]) return 0;
+  var t = Math.max(0, Math.min(1, (r.ts - p.tq[qi]) / (q.d * 1000)));
+  return Math.round(1000 * (1 - t / 2));
+}
+function khScores_(p) {
+  var S = {}, n = p.statut === 'fini' ? p.qs.length : (p.statut === 'jeu' ? p.qi + (p.phase === 'rep' ? 1 : 0) : 0);
+  p.joueurs.forEach(function (j) { S[j] = { j: j, s: 0, bons: 0, tps: 0, der: 0 }; });
+  for (var i = 0; i < n; i++) {
+    var R = p.rep[i] || {};
+    p.joueurs.forEach(function (j) {
+      var r = R[j], pt = khPts_(p, i, r);
+      S[j].s += pt; if (pt) S[j].bons++;
+      S[j].tps += r && p.tq[i] ? r.ts - p.tq[i] : p.qs[i].d * 1000;
+      if (i === n - 1) S[j].der = pt;
+    });
+  }
+  return Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return b.s - a.s || a.tps - b.tps; });
+}
+function khPodium_(p) {
+  p.podium = khScores_(p).filter(function (x) { return x.s > 0; }).slice(0, 3).map(function (x, i) { return { j: x.j, s: x.s, prix: (p.prix || [])[i] || 0 }; });
+}
+function khGains_(db, cb) {
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini') (p.podium || []).forEach(function (x) { if (x.prix) cb(x.j, x.prix, p); }); });
+}
+function khVue_(db, now, moi) {
+  khInit_(db, now);
+  var act = khActive_(db), fini = db.kh.parties.filter(function (p) { return p.statut === 'fini'; }).sort(function (a, b) { return b.fin - a.fin; });
+  var p = act || (fini[0] && now - fini[0].fin < 30 * 60000 ? fini[0] : null), c = null;
+  if (p) {
+    c = { id: p.id, titre: p.titre, statut: p.statut, joueurs: p.joueurs, n: p.qs.length, prix: p.prix, ts: p.ts, fin: p.fin || 0, podium: p.podium || [] };
+    if (p.statut === 'jeu') {
+      var q = p.qs[p.qi], R = p.rep[p.qi] || {};
+      c.qi = p.qi; c.phase = p.phase; c.ph = p.ph; c.tq = p.tq[p.qi] || 0;
+      c.fin = p.phase === 'prep' ? p.ph + KH_PREP : p.phase === 'q' ? p.ph + q.d * 1000 : p.ph + KH_REP;
+      c.q = { t: q.t, q: q.q, img: q.img || '', ch: p.phase === 'prep' ? [] : q.ch, d: q.d };
+      c.repondu = Object.keys(R).length;
+      if (moi && R[moi]) c.moi = { c: R[moi].c };
+      if (p.phase === 'rep') {
+        c.q.ok = q.ok; c.dist = q.ch.map(function (x, i) { var k = 0; for (var j in R) if (R[j].c === i) k++; return k; });
+        if (c.moi) c.moi.pts = khPts_(p, p.qi, R[moi]);
+      }
+    }
+    c.classement = khScores_(p).map(function (x) { return { j: x.j, s: x.s, bons: x.bons, der: x.der }; });
+  }
+  return {
+    partie: c, prep: KH_PREP, rep: KH_REP, prixDef: KH_PRIX, durees: KH_DUREES,
+    quiz: db.kh.quiz.map(function (q) { return { id: q.id, titre: q.titre, n: q.qs.length }; }),
+    hist: fini.slice(0, 6).map(function (x) { return { id: x.id, titre: x.titre, fin: x.fin, n: x.joueurs.length, podium: x.podium || [] }; })
+  };
+}
+function khQuizLu_(q) {
+  var fail = function (m) { throw new Error(m); };
+  var titre = String(q && q.titre || '').trim().slice(0, 60);
+  if (!titre) fail('Donne un titre au quiz.');
+  var qs = (q.qs || []).map(function (x, i) {
+    var n = 'Question ' + (i + 1) + ' : ';
+    var t = x.t === 'vf' ? 'vf' : 'qcm', txt = String(x.q || '').trim().slice(0, 200);
+    if (!txt) fail(n + 'il manque l\'énoncé.');
+    var ch = t === 'vf' ? ['Vrai', 'Faux'] : (x.ch || []).map(function (c) { return String(c || '').trim().slice(0, 80); });
+    if (t === 'qcm' && (ch.length < 2 || ch.length > 4 || ch.some(function (c) { return !c; }))) fail(n + 'il faut 2 à 4 réponses remplies.');
+    var ok = Math.floor(Number(x.ok));
+    if (!(ok >= 0 && ok < ch.length)) fail(n + 'choisis la bonne réponse.');
+    var d = Number(x.d); if (KH_DUREES.indexOf(d) < 0) d = 20;
+    var img = String(x.img || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+    return { t: t, q: txt, img: img, ch: ch, ok: ok, d: d };
+  });
+  if (!qs.length) fail('Ajoute au moins une question.');
+  if (qs.length > 50) fail('50 questions maximum.');
+  return { titre: titre, qs: qs };
+}
+function khAction_(db, a, now) {
+  var fail = function (m) { throw new Error(m); };
+  var admin = function () { if (String(a.pin || '') !== String(db.config.pin)) fail('Code admin incorrect.'); };
+  var K = db.kh, act = khActive_(db);
+  var trouve = function () { var p = K.parties.filter(function (x) { return x.id === a.id; })[0]; if (!p) fail('Cette partie n\'existe plus.'); return p; };
+  if (a.action === 'kh_quiz_save') {
+    admin(); var v = khQuizLu_(a.quiz || {});
+    var ex = a.quiz.id && K.quiz.filter(function (x) { return x.id === a.quiz.id; })[0];
+    if (ex) { ex.titre = v.titre; ex.qs = v.qs; ex.maj = now; }
+    else { if (K.quiz.length >= 60) fail('60 quiz maximum.'); K.quiz.push({ id: uid_('k'), titre: v.titre, qs: v.qs, ts: now, maj: now }); }
+    return;
+  }
+  if (a.action === 'kh_quiz_suppr') { admin(); K.quiz = K.quiz.filter(function (x) { return x.id !== a.id; }); return; }
+  if (a.action === 'kh_lancer') {
+    admin();
+    if (act) fail('Une partie est déjà en cours.');
+    var qz = K.quiz.filter(function (x) { return x.id === a.quizId; })[0];
+    if (!qz) fail('Ce quiz n\'existe plus.');
+    var prix = [0, 1, 2].map(function (i) { var v2 = Math.floor(Number((a.prix || [])[i]) || 0); if (v2 < 0 || v2 > 100000) fail('Récompense invalide.'); return v2; });
+    K.parties.push({ id: uid_('kp'), quizId: qz.id, titre: qz.titre, qs: JSON.parse(JSON.stringify(qz.qs)), prix: prix, statut: 'lobby', joueurs: [], rep: {}, tq: [], qi: 0, phase: '', ph: 0, ts: now, fin: 0, podium: [] });
+    if (K.parties.length > 60) K.parties = K.parties.slice(-50);
+    return;
+  }
+  if (a.action === 'kh_rejoindre') {
+    if (db.joueurs.indexOf(a.joueur) < 0) fail('Choisis d\'abord ton nom.');
+    var p1 = trouve();
+    if (p1.statut !== 'lobby' && p1.statut !== 'jeu') fail('Cette partie est terminée.');
+    if (p1.joueurs.indexOf(a.joueur) < 0) p1.joueurs.push(a.joueur);
+    return;
+  }
+  if (a.action === 'kh_quitter') {
+    var p5 = trouve();
+    if (p5.statut !== 'lobby') fail('La partie a déjà commencé.');
+    p5.joueurs = p5.joueurs.filter(function (j) { return j !== a.joueur; });
+    return;
+  }
+  if (a.action === 'kh_demarrer') {
+    admin(); var p2 = trouve();
+    if (p2.statut !== 'lobby') fail('Cette partie a déjà commencé.');
+    if (!p2.joueurs.length) fail('Personne n\'a encore rejoint la partie.');
+    p2.statut = 'jeu'; p2.qi = 0; p2.phase = 'prep'; p2.ph = now; p2.debut = now;
+    return;
+  }
+  if (a.action === 'kh_repondre') {
+    var p3 = trouve();
+    if (p3.joueurs.indexOf(a.joueur) < 0) fail('Rejoins la partie pour répondre.');
+    if (p3.statut === 'jeu' && p3.phase === 'prep' && p3.qi === Number(a.qi)) fail('Attends que les réponses s\'affichent.');
+    if (p3.statut !== 'jeu' || p3.phase !== 'q' || p3.qi !== Number(a.qi)) fail('Trop tard pour cette question !');
+    var R = p3.rep[p3.qi] = p3.rep[p3.qi] || {};
+    if (R[a.joueur]) fail('Tu as déjà répondu.');
+    var c = Math.floor(Number(a.c));
+    if (!(c >= 0 && c < p3.qs[p3.qi].ch.length)) fail('Réponse invalide.');
+    R[a.joueur] = { c: c, ts: now };
+    khAvance_(p3, now);
+    return;
+  }
+  if (a.action === 'kh_annuler') {
+    admin(); var p4 = trouve();
+    if (p4.statut !== 'lobby' && p4.statut !== 'jeu') fail('Cette partie est déjà terminée.');
+    p4.statut = 'annule'; p4.fin = now;
+    return;
+  }
+  if (a.action === 'kh_partie_suppr') { admin(); trouve(); K.parties = K.parties.filter(function (x) { return x.id !== a.id; }); return; }
+  fail('Action inconnue.');
+}
 /* ===== Fin de la logique commune ===== */
 
 
@@ -2356,7 +2627,7 @@ function render(){
   $('btnNew').disabled = !pin && !cr;
   $('creditNote').textContent = pin || !me || (filtre === 'secret' && !state.secretOk) ? '' : (cr ? '1 crédit disponible aujourd\'hui pour proposer un pari.' : 'Crédit du jour utilisé. Prochain crédit demain.');
   $('btnAdmin').classList.toggle('on', !!pin);
-  renderBonus(); renderHome(); renderChat(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); renderV2(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw();
+  renderBonus(); renderHome(); renderChat(); renderNotif(); renderParis(); renderMises(); renderRank(); renderPC(); renderP4(); renderBN(); renderJx('pfc'); renderJx('pendu'); renderJx('morpion'); $('moGainTxt').textContent = '+' + JX.morpion.gain(); renderRoue(); $('pfcGainTxt').textContent = '+' + JX.pfc.gain(); $('pdGainTxt').textContent = '+' + JX.pendu.gain(); document.querySelectorAll('.ptx').forEach(x => x.textContent = perteTxt(x.dataset.k)); renderHub(); renderV2(); syncDuel(); syncP4(); syncBN(); jxSync('pfc'); jxSync('pendu'); jxSync('morpion'); giftCheck(); if ($('shGift').classList.contains('open')) giftDraw(); renderKH();
 }
 function renderParis(){
   if (filtre === 'secret' && !state.secretOk) {
@@ -2467,6 +2738,7 @@ const SRC = [
   { k: 'cadeau', l: 'Cadeaux', c: '#f5b3ff' },
   { k: 'spec', l: 'Paris en direct', c: '#ff8a65' },
   { k: 'tournoi', l: 'Tournois', c: '#e3b84b' },
+  { k: 'kh', l: 'Kahoot', c: '#864CBF' },
   { k: 'vir', l: 'Virements', c: '#9be7a8' },
   { k: 'banque', l: 'Banque', c: '#5aa58a' },
   { k: 'boutique', l: 'Boutique', c: '#e57aa6' },
@@ -3084,9 +3356,10 @@ function renderRankBN(){
 
 /* ---------- Hub jeux ---------- */
 function setJeu(k){
-  ['Hub','PC','P4','BN','F7','PFC','PD','MO','Roue','Shop','Bank','Tour'].forEach(x => $('w' + x).hidden = true);
-  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7', pfc: 'wPFC', pd: 'wPD', mo: 'wMO', roue: 'wRoue', shop: 'wShop', bank: 'wBank', tour: 'wTour' }[k] || 'wHub').hidden = false;
+  ['Hub','PC','P4','BN','F7','PFC','PD','MO','Roue','Shop','Bank','Tour','KH'].forEach(x => $('w' + x).hidden = true);
+  $({ home: 'wHub', pc: 'wPC', p4: 'wP4', bn: 'wBN', f7: 'wF7', pfc: 'wPFC', pd: 'wPD', mo: 'wMO', roue: 'wRoue', shop: 'wShop', bank: 'wBank', tour: 'wTour', kh: 'wKH' }[k] || 'wHub').hidden = false;
   if (k === 'f7') f7Enter(); else if (typeof f7Close === 'function') f7Close();
+  if (typeof renderKH === 'function') { renderKH(true); if (k === 'kh' && pollT) schedule(); }
   window.scrollTo(0, 0);
 }
 $('vPC').addEventListener('click', e => { const b = e.target.closest('.gt[data-g],.gback'); if (b) setJeu(b.dataset.g); });
@@ -4037,11 +4310,13 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 $('demo').hidden = !DEMO;
 function schedule(){
   clearTimeout(pollT);
-  const d = myDuel(), g = myGame(), fast = (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu', 'morpion'].some(k => { const x = jxMine(k); return x && jxActif(x); });
+  const kp = khP();
+  if (kp && kp.statut === 'jeu' && khOnPage()) { pollT = setTimeout(async () => { if (!document.hidden) await khRefresh(); schedule(); }, 1000); return; }
+  const d = myDuel(), g = myGame(), fast = khActif(kp) || (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu', 'morpion'].some(k => { const x = jxMine(k); return x && jxActif(x); });
   pollT = setTimeout(async () => { if (!document.hidden) await refresh(); schedule(); }, fast || !$('vChat').hidden ? 2000 : 6000);
 }
 refresh().then(() => { if (state && !me) openWho(); schedule(); initPush(); setTimeout(newsCheck, 0); });
-if (['#pc','#p4','#bn','#f7','#pfc','#pd','#mo','#roue'].indexOf(location.hash) >= 0) { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
+if (['#pc','#p4','#bn','#f7','#pfc','#pd','#mo','#roue','#kh'].indexOf(location.hash) >= 0) { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb) tb.click(); setJeu(location.hash.slice(1)); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().then(schedule); });
 /* ====================== V2 : fil, titres, banque, boutique, direct, tournois, bilan ====================== */
 const REACS = ['GG', 'MDR', 'RIP', 'AÏE'];
@@ -4374,6 +4649,284 @@ $('rbBody').addEventListener('click', async e => {
     if (!rbSel.length) return toast('Choisis au moins un joueur.', true);
     if (await send({ action: 'roue_bonus', pin, joueurs: rbSel, idx: rbIdx, nb: $('rbNb').value }, 'Tour de roue offert', t)) { rbSel = []; rbDraw(); }
   }
+});
+/* ====================== Kahoot : quiz en direct ====================== */
+const KH_SH = [
+  '<svg viewBox="0 0 24 24"><path d="M12 3L22.5 20.5H1.5z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 1.5L22.5 12 12 22.5 1.5 12z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#fff"/></svg>'
+];
+const KH_COL = ['#E21B3C', '#1368CE', '#D89E00', '#26890C'];
+const LS_KHPX = 'biteclic_khprix', LS_DEMO_IMG = 'biteclic_demo_img';
+let khKey = '', khLib = null, khLibLoading = false, khEd = null, khBusy = false, khKick = 0, khImgFor = -1;
+let khPrix = (() => { try { const v = JSON.parse(store.get(LS_KHPX)); if (Array.isArray(v) && v.length === 3) return v; } catch(e){} return [300, 150, 75]; })();
+const khP = () => state && state.kh ? state.kh.partie : null;
+const khActif = p => !!p && (p.statut === 'lobby' || p.statut === 'jeu');
+const khIn = p => !!(p && me && p.joueurs.indexOf(me) >= 0);
+const khOnPage = () => !$('vPC').hidden && !$('wKH').hidden;
+function khDemoImgs(){ try { return JSON.parse(store.get(LS_DEMO_IMG)) || {}; } catch(e){ return {}; } }
+const khImgSrc = id => !id ? '' : DEMO ? (khDemoImgs()[id] || '') : API_URL + '?img=' + encodeURIComponent(id);
+const khImg = id => id ? '<img class="khimg" src="' + esc(khImgSrc(id)) + '" alt="">' : '';
+const khSec = ms => Math.max(0, Math.ceil(ms / 1000));
+const khPlace = n => n === 1 ? '1er' : n + 'e';
+
+function khAnsBtns(p, mode){
+  const q = p.q;
+  return '<div class="khans' + (q.t === 'vf' ? ' vf' : '') + '">' + q.ch.map((c, i) => {
+    let cls = 'khb k' + i, extra = '';
+    if (mode === 'rep') { if (i !== q.ok) cls += ' off'; extra = '<span class="cnt">' + ((p.dist || [])[i] || 0) + '</span>' + (i === q.ok ? '<span class="okm">✓</span>' : ''); if (p.moi && p.moi.c === i) cls += ' sel'; }
+    else if (mode === 'fait') { if (!p.moi || p.moi.c !== i) cls += ' off'; else cls += ' sel'; }
+    else if (mode === 'vue') cls += ' off';
+    return '<button class="' + cls + '"' + (mode === 'jeu' ? ' data-kha="' + i + '"' : ' disabled') + '>' + KH_SH[i] + '<span>' + esc(c) + '</span>' + extra + '</button>';
+  }).join('') + '</div>';
+}
+function khRank(p, n){
+  const L = p.classement || [];
+  if (!L.length) return '';
+  let rows = L.slice(0, n);
+  const mi = L.findIndex(x => x.j === me);
+  if (mi >= n) rows = rows.concat([L[mi]]);
+  return '<div class="khrk">' + rows.map(x => {
+    const i = L.indexOf(x);
+    return '<div class="khr' + (x.j === me ? ' khme' : '') + '"><span class="n">' + (i + 1) + '</span><span class="j">' + court(x.j) + '</span>' +
+      (p.statut === 'jeu' ? '<span class="d">' + (x.der ? '+' + fmt(x.der) : '') + '</span>' : '<small style="color:var(--mut);font-size:12px">' + x.bons + '/' + p.n + '</small>') +
+      '<span class="s">' + fmt(x.s) + '</span></div>';
+  }).join('') + '</div>';
+}
+function khPartieHtml(p){
+  const top = (l, r) => '<div class="khtop">' + l + '<span>' + r + '</span></div>';
+  if (p.statut === 'lobby') {
+    const prix = (p.prix || []).map((v, i) => v ? '<span>' + khPlace(i + 1) + ' : ' + fmt(v) + ' skegs</span>' : '').join('');
+    let h = '<div class="khc">' + top('<span class="khlive">Salle d\'attente</span>', p.n + ' question' + (p.n > 1 ? 's' : '')) +
+      '<div class="khtit">' + esc(p.titre) + '</div>' + (prix ? '<div class="khprix">' + prix + '</div>' : '') +
+      '<div class="khwho">' + (p.joueurs.length ? p.joueurs.map(j => '<span class="' + (j === me ? 'khme' : '') + '">' + court(j) + '</span>').join('') : '<small style="color:var(--mut)">Personne pour l\'instant</small>') + '</div>';
+    if (!me) h += '<button class="btn btn-p" data-khwho>Choisis ton nom pour jouer</button>';
+    else if (!khIn(p)) h += '<button class="btn btn-p" data-khj>Rejoindre la partie</button>';
+    else h += '<p class="note" style="text-align:center">Tu es dans la partie. Ça démarre dès que l\'admin lance. <button class="chip" data-khq style="margin-left:6px">Quitter</button></p>';
+    if (pin) h += '<button class="btn btn-s" data-khgo' + (p.joueurs.length ? '' : ' disabled') + '>Démarrer (' + p.joueurs.length + ' joueur' + (p.joueurs.length > 1 ? 's' : '') + ')</button><button class="chip danger" data-khx style="margin-top:10px">Annuler la partie</button>';
+    return h + '</div>';
+  }
+  if (p.statut === 'jeu') {
+    const num = 'Question ' + (p.qi + 1) + '/' + p.n;
+    if (p.phase === 'prep') return '<div class="khc">' + top('<span class="khlive">En direct</span>', num) + '<div class="khq">' + esc(p.q.q) + '</div>' + khImg(p.q.img) + '<div class="khcd" id="khCd"></div><p class="note" style="text-align:center">' + (khIn(p) ? 'Les réponses arrivent...' : 'Tu regardes la partie.') + '</p></div>';
+    if (p.phase === 'q') {
+      const mode = !khIn(p) ? 'vue' : p.moi ? 'fait' : 'jeu';
+      let h = '<div class="khc"><div class="khmeta"><span>' + num + '</span><span id="khT"></span></div><div class="khtime"><i id="khBarT"></i></div>' +
+        '<div class="khq">' + esc(p.q.q) + '</div>' + khImg(p.q.img) + khAnsBtns(p, mode);
+      if (mode === 'fait') h += '<div class="khwait"><b>Réponse envoyée !</b><small id="khRep"></small></div>';
+      else if (mode === 'vue') h += me ? '<button class="btn btn-s" data-khj>Rejoindre en cours de partie</button>' : '<p class="note" style="text-align:center">Tu regardes la partie.</p>';
+      else h += '<p class="note" style="text-align:center" id="khRep"></p>';
+      return h + '</div>';
+    }
+    let res = '';
+    if (khIn(p)) res = !p.moi ? '<div class="khres nr"><b>Pas de réponse</b>Trop lent cette fois</div>' : p.moi.pts ? '<div class="khres ok"><b>Bonne réponse !</b>+' + fmt(p.moi.pts) + ' points</div>' : '<div class="khres ko"><b>Raté !</b>La bonne réponse est en vert</div>';
+    return '<div class="khc"><div class="khmeta"><span>' + num + '</span><span id="khNext"></span></div><div class="khq">' + esc(p.q.q) + '</div>' + khAnsBtns(p, 'rep') + res + khRank(p, 5) + '</div>';
+  }
+  const P = p.podium || [], pd = i => P[i] ? '<div class="p' + (i + 1) + '"><b>' + court(P[i].j) + '</b><small>' + fmt(P[i].s) + ' pts</small><i>' + (i + 1) + '</i>' + (P[i].prix ? '<em>+' + fmt(P[i].prix) + ' skegs</em>' : '') + '</div>' : '<div></div>';
+  return '<div class="khc">' + top('<span>Partie terminée</span>', ilya(p.fin)) + '<div class="khtit">' + esc(p.titre) + '</div>' +
+    (P.length ? '<div class="khpod">' + pd(1) + pd(0) + pd(2) + '</div>' : '<p class="empty">Personne n\'a marqué de points.</p>') +
+    khRank(p, 99) + (P.some(x => x.prix) ? '<p class="note">Les skegs du podium sont déjà sur les comptes.</p>' : '') + '</div>';
+}
+function khAdminHtml(p){
+  let h = '<div class="khc"><div class="khtop"><span>Admin · Mes quiz</span><button class="chip" data-khnew>+ Nouveau quiz</button></div>';
+  if (!khLib) h += '<p class="empty">Chargement...</p>';
+  else if (!khLib.length) h += '<p class="empty">Aucun quiz. Crée le premier !</p>';
+  else h += khLib.map(q => '<div class="khlib"><div><b>' + esc(q.titre) + '</b><small>' + q.qs.length + ' question' + (q.qs.length > 1 ? 's' : '') + (q.qs.some(x => x.img) ? ' · avec images' : '') + '</small></div>' +
+    '<button class="chip" data-khl="' + esc(q.id) + '"' + (khActif(p) ? ' disabled' : '') + '>Lancer</button><button class="chip" data-khe="' + esc(q.id) + '">Modifier</button><button class="chip danger" data-khdq="' + esc(q.id) + '" aria-label="Supprimer">✕</button></div>').join('');
+  h += '<label class="lbl">Récompenses du podium (skegs)</label><div class="khpx">' + [0, 1, 2].map(i => '<div><label for="khPx' + i + '">' + khPlace(i + 1) + '</label><input type="number" inputmode="numeric" min="0" id="khPx' + i + '" data-khpx="' + i + '" value="' + khPrix[i] + '"></div>').join('') + '</div>';
+  return h + '<p class="note">« Lancer » ouvre la salle d\'attente et prévient tout le monde. Tu démarres quand les joueurs sont là.</p></div>';
+}
+function khHtml(p){
+  let h = '';
+  if (p) h += khPartieHtml(p);
+  else h += '<div class="khc"><div class="khtit" style="margin-top:0">Aucune partie en cours</div><p class="note" style="margin-top:6px">Questions en direct sur ton téléphone : plus tu réponds vite, plus tu marques. Le podium gagne des skegs. Tu reçois une notification quand l\'admin ouvre une partie.</p></div>';
+  if (pin && !(p && p.statut === 'jeu')) h += khAdminHtml(p);
+  if (pin && p && p.statut === 'jeu') h += '<button class="chip danger" data-khx>Arrêter la partie</button>';
+  const H = (state.kh.hist || []).filter(x => !p || x.id !== p.id);
+  if (H.length && !(p && p.statut === 'jeu')) h += '<h2 style="margin-top:22px;font-size:17px">Dernières parties</h2>' + H.map(x => '<div class="khlib"><div><b>' + esc(x.titre) + '</b><small>' + ilya(x.fin) + ' · ' + x.n + ' joueur' + (x.n > 1 ? 's' : '') + '</small></div><small style="font-weight:700">' + (x.podium[0] ? court(x.podium[0].j) : '-') + '</small>' + (pin ? '<button class="chip danger" data-khdp="' + esc(x.id) + '" aria-label="Supprimer la partie">✕</button>' : '') + '</div>').join('');
+  return h;
+}
+function renderKH(force){
+  if (!state || !state.kh) return;
+  const p = khP();
+  if (!pin) khLib = null;
+  $('hubKH').textContent = p && p.statut === 'lobby' ? 'Partie ouverte !' : p && p.statut === 'jeu' ? 'Partie en cours' : 'Quiz en direct';
+  const bar = $('khBar');
+  bar.hidden = !khActif(p) || khOnPage();
+  if (!bar.hidden) bar.textContent = p.statut === 'lobby' ? (khIn(p) ? 'Kahoot : en attente du départ - ouvrir' : 'Kahoot « ' + p.titre + ' » : rejoindre la partie') : (khIn(p) ? 'Kahoot en cours - retourner au jeu' : 'Kahoot en cours - regarder');
+  if ($('wKH').hidden) { khKey = ''; return; }
+  if (pin && !khLib) khLoadLib();
+  const key = JSON.stringify([p && [p.id, p.statut, p.qi, p.phase, p.joueurs.join(), p.moi && p.moi.c, p.statut === 'fini' ? p.fin : 0], !!pin, me, khLib && khLib.map(q => q.id + q.titre + q.qs.length).join(), (state.kh.hist || []).map(x => x.id).join()]);
+  if (force || key !== khKey) {
+    const keep = [0, 1, 2].map(i => $('khPx' + i) ? $('khPx' + i).value : null);
+    khKey = key; $('khBody').innerHTML = khHtml(p);
+    keep.forEach((v, i) => { if (v !== null && $('khPx' + i)) $('khPx' + i).value = v; });
+  }
+  khTick();
+}
+function khTick(){
+  const p = khP();
+  if (!p || p.statut !== 'jeu' || $('wKH').hidden) return;
+  const reste = p.fin - sNow();
+  if ($('khCd')) $('khCd').textContent = Math.max(1, khSec(reste));
+  if ($('khT')) $('khT').textContent = khSec(reste) + ' s';
+  if ($('khBarT')) $('khBarT').style.width = Math.max(0, Math.min(100, reste / (p.q.d * 1000) * 100)) + '%';
+  if ($('khRep')) $('khRep').textContent = (p.repondu || 0) + '/' + p.joueurs.length + ' ont répondu' + (p.moi ? ', on attend les autres' : '');
+  if ($('khNext')) $('khNext').textContent = (p.qi + 1 < p.n ? 'Suite dans ' : 'Podium dans ') + khSec(reste) + ' s';
+  if (reste < -150 && Date.now() - khKick > 800) { khKick = Date.now(); khRefresh(); }
+}
+setInterval(() => { if (state && !document.hidden) khTick(); }, 250);
+async function khRefresh(){
+  if (busy || khBusy || !state) return;
+  khBusy = true;
+  let fini = false;
+  try {
+    let kh;
+    if (DEMO) kh = JSON.parse(JSON.stringify(khVue_(demoDb(), Date.now(), me)));
+    else {
+      const t0 = Date.now();
+      const r = await fetch(API_URL + '?kh=1' + (me ? '&moi=' + encodeURIComponent(me) : ''));
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Erreur');
+      offset = j.now - Math.round((t0 + Date.now()) / 2);
+      kh = j.kh;
+    }
+    const av = khP();
+    state.kh = kh;
+    const ap = khP();
+    fini = !!(av && ap && av.id === ap.id && av.statut !== 'fini' && ap.statut === 'fini');
+    renderKH();
+  } catch(e){} finally { khBusy = false; }
+  if (fini) await refresh();
+}
+async function khLoadLib(){
+  if (khLibLoading || !pin) return;
+  khLibLoading = true;
+  try {
+    if (DEMO) khLib = JSON.parse(JSON.stringify(((demoDb().kh || {}).quiz) || []));
+    else {
+      const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'kh_lib', pin }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Erreur');
+      khLib = j.quiz;
+    }
+    renderKH();
+  } catch(e){ toast(e.message || 'Erreur réseau', true); }
+  finally { khLibLoading = false; }
+}
+$('khBar').addEventListener('click', () => { const tb = document.querySelector('#tabs button[data-v="vPC"]'); if (tb && $('vPC').hidden) tb.click(); setJeu('kh'); });
+$('khBody').addEventListener('click', async e => {
+  const t = e.target, p = khP();
+  const a = t.closest('[data-kha]');
+  if (a && p && p.statut === 'jeu' && p.phase === 'q' && !p.moi) {
+    const c = +a.dataset.kha;
+    p.moi = { c }; renderKH(true);
+    if (!(await send({ action: 'kh_repondre', joueur: me, id: p.id, qi: p.qi, c }, null))) { const q = khP(); if (q && q.moi && q.id === p.id) delete q.moi; renderKH(true); }
+    return;
+  }
+  if (t.closest('[data-khwho]')) return openWho();
+  if (t.closest('[data-khj]')) return send({ action: 'kh_rejoindre', joueur: me, id: p.id }, 'Tu es dans la partie !', t);
+  if (t.closest('[data-khq]')) return send({ action: 'kh_quitter', joueur: me, id: p.id }, 'Tu as quitté la partie', t);
+  if (t.closest('[data-khgo]')) { if (await send({ action: 'kh_demarrer', pin, id: p.id }, 'C\'est parti !', t)) schedule(); return; }
+  if (t.closest('[data-khx]')) { if (confirm('Annuler cette partie ? Aucun skeg ne sera distribué.')) send({ action: 'kh_annuler', pin, id: p.id }, 'Partie annulée', t); return; }
+  const dp = t.closest('[data-khdp]'); if (dp) { if (confirm('Supprimer cette partie ? Les skegs du podium seront retirés.')) send({ action: 'kh_partie_suppr', pin, id: dp.dataset.khdp }, 'Partie supprimée', dp); return; }
+  if (t.closest('[data-khnew]')) return khOpenEd(null);
+  const ed = t.closest('[data-khe]'); if (ed) return khOpenEd(khLib.find(q => q.id === ed.dataset.khe));
+  const dq = t.closest('[data-khdq]'); if (dq) { if (confirm('Supprimer ce quiz ?') && await send({ action: 'kh_quiz_suppr', pin, id: dq.dataset.khdq }, 'Quiz supprimé', dq)) { khLib = null; khLoadLib(); } return; }
+  const l = t.closest('[data-khl]');
+  if (l) {
+    const prix = [0, 1, 2].map(i => Math.max(0, Math.floor(+($('khPx' + i) || {}).value || 0)));
+    khPrix = prix; store.set(LS_KHPX, JSON.stringify(prix));
+    if (await send({ action: 'kh_lancer', pin, quizId: l.dataset.khl, prix }, 'Salle d\'attente ouverte, tout le monde est prévenu', l)) window.scrollTo(0, 0);
+  }
+});
+$('khBody').addEventListener('input', e => { const x = e.target.closest('[data-khpx]'); if (x) { khPrix[+x.dataset.khpx] = Math.max(0, Math.floor(+x.value || 0)); store.set(LS_KHPX, JSON.stringify(khPrix)); } });
+
+/* --- Éditeur de quiz (admin) --- */
+function khOpenEd(q){
+  khEd = q ? JSON.parse(JSON.stringify(q)) : { titre: '', qs: [] };
+  khEd.qs.forEach(x => { if (x.t !== 'vf') while (x.ch.length < 4) x.ch.push(''); });
+  if (!khEd.qs.length) khEd.qs.push(khNewQ());
+  $('khET').textContent = q ? 'Modifier le quiz' : 'Nouveau quiz';
+  khDrawEd(); openSheet('shKHE');
+}
+const khNewQ = () => ({ t: 'qcm', q: '', img: '', ch: ['', '', '', ''], ok: 0, d: 20 });
+function khDrawEd(){
+  const D = (state.kh && state.kh.durees) || [10, 20, 30, 60];
+  $('khEBody').innerHTML = '<label class="lbl" for="khEtit" style="margin-top:4px">Titre du quiz</label><input type="text" id="khEtit" maxlength="60" placeholder="Sensibilisation NRBC" value="' + esc(khEd.titre) + '">' +
+    khEd.qs.map((q, i) => '<div class="kheq" data-qi="' + i + '"><div class="hd"><b>Question ' + (i + 1) + '</b>' +
+      (i ? '<button data-khup aria-label="Monter">↑</button>' : '') + (i < khEd.qs.length - 1 ? '<button data-khdn aria-label="Descendre">↓</button>' : '') + (khEd.qs.length > 1 ? '<button data-khdel aria-label="Supprimer">✕</button>' : '') + '</div>' +
+      '<div class="seg khtp"><button data-khtype="qcm" aria-pressed="' + (q.t !== 'vf') + '">QCM</button><button data-khtype="vf" aria-pressed="' + (q.t === 'vf') + '">Vrai / Faux</button></div>' +
+      '<textarea data-khtxt maxlength="200" placeholder="Énoncé de la question">' + esc(q.q) + '</textarea>' +
+      (q.img ? '<div class="khim"><img src="' + esc(khImgSrc(q.img)) + '" alt=""><button class="chip" data-khimgx>Retirer l\'image</button></div>' : '<div class="khim"><button class="chip" data-khimg>+ Ajouter une image</button></div>') +
+      (q.t === 'vf'
+        ? '<div class="khvf"><button data-khok="0" aria-pressed="' + (q.ok === 0) + '">Vrai</button><button data-khok="1" aria-pressed="' + (q.ok === 1) + '">Faux</button></div><p class="note" style="margin-top:6px">Touche la bonne réponse.</p>'
+        : q.ch.map((c, k) => '<div class="khch"><span class="sw" style="background:' + KH_COL[k] + '">' + KH_SH[k] + '</span><input type="text" data-khc="' + k + '" maxlength="80" placeholder="Réponse ' + (k + 1) + (k > 1 ? ' (facultative)' : '') + '" value="' + esc(c) + '"><button class="ok" data-khok="' + k + '" aria-pressed="' + (q.ok === k) + '" aria-label="Bonne réponse">✓</button></div>').join('')) +
+      '<label class="lbl">Temps pour répondre</label><div class="cz">' + D.map(d => '<button type="button" data-khd="' + d + '" aria-pressed="' + (q.d === d) + '">' + d + ' s</button>').join('') + '</div></div>').join('') +
+    '<button class="btn btn-s" data-khadd>+ Ajouter une question</button><button class="btn btn-p" data-khsave>Enregistrer le quiz</button>';
+}
+const khQi = t => { const b = t.closest('.kheq'); return b ? +b.dataset.qi : -1; };
+$('khEBody').addEventListener('input', e => {
+  const t = e.target, i = khQi(t);
+  if (t.id === 'khEtit') khEd.titre = t.value;
+  else if (t.matches('[data-khtxt]')) khEd.qs[i].q = t.value;
+  else if (t.matches('[data-khc]')) khEd.qs[i].ch[+t.dataset.khc] = t.value;
+});
+$('khEBody').addEventListener('click', async e => {
+  const t = e.target, i = khQi(t), q = khEd.qs[i];
+  const pos = () => { const el = document.querySelector('#khEBody .kheq[data-qi="' + i + '"]'); return el ? el.offsetTop : 0; };
+  if (t.closest('[data-khtype]')) { const ty = t.closest('[data-khtype]').dataset.khtype; if (ty !== q.t) { q.t = ty; q.ch = ty === 'vf' ? ['Vrai', 'Faux'] : ['', '', '', '']; q.ok = 0; khDrawEd(); } return; }
+  if (t.closest('[data-khok]')) { q.ok = +t.closest('[data-khok]').dataset.khok; khDrawEd(); return; }
+  if (t.closest('[data-khd]')) { q.d = +t.closest('[data-khd]').dataset.khd; khDrawEd(); return; }
+  if (t.closest('[data-khup]')) { khEd.qs.splice(i - 1, 0, khEd.qs.splice(i, 1)[0]); khDrawEd(); return; }
+  if (t.closest('[data-khdn]')) { khEd.qs.splice(i + 1, 0, khEd.qs.splice(i, 1)[0]); khDrawEd(); return; }
+  if (t.closest('[data-khdel]')) { if (confirm('Supprimer la question ' + (i + 1) + ' ?')) { khEd.qs.splice(i, 1); khDrawEd(); } return; }
+  if (t.closest('[data-khimgx]')) { q.img = ''; khDrawEd(); return; }
+  if (t.closest('[data-khimg]')) { khImgFor = i; $('khFile').value = ''; $('khFile').click(); return; }
+  if (t.closest('[data-khadd]')) { khEd.qs.push(khNewQ()); khDrawEd(); const b = $('khEBody'); b.scrollTop = b.scrollHeight; return; }
+  if (t.closest('[data-khsave]')) {
+    const quiz = { id: khEd.id || '', titre: khEd.titre, qs: khEd.qs.map(x => {
+      if (x.t === 'vf') return { t: 'vf', q: x.q, img: x.img, ch: ['Vrai', 'Faux'], ok: x.ok, d: x.d };
+      const ch = [], okTxt = x.ch[x.ok]; let ok = -1;
+      x.ch.forEach((c, k) => { if (String(c).trim()) { if (k === x.ok) ok = ch.length; ch.push(c); } });
+      return { t: 'qcm', q: x.q, img: x.img, ch, ok: String(okTxt || '').trim() ? ok : -1, d: x.d };
+    }) };
+    if (await send({ action: 'kh_quiz_save', pin, quiz }, 'Quiz enregistré', t.closest('[data-khsave]'))) { closeSheets(); khLib = null; khLoadLib(); }
+  }
+});
+function khCompress(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error('Image illisible'));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error('Format d\'image non pris en charge'));
+      im.onload = () => {
+        const s = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.72));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+$('khFile').addEventListener('change', async () => {
+  const f = $('khFile').files[0], i = khImgFor; if (!f || i < 0 || !khEd.qs[i]) return;
+  toast('Envoi de l\'image...');
+  try {
+    const data = await khCompress(f);
+    let id;
+    if (DEMO) { id = 'd' + Date.now().toString(36); const m = khDemoImgs(); m[id] = data; store.set(LS_DEMO_IMG, JSON.stringify(m)); }
+    else {
+      const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'kh_img', pin, data }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Erreur');
+      id = j.id;
+    }
+    khEd.qs[i].img = id; khDrawEd(); toast('Image ajoutée');
+  } catch(e){ toast(e.message || 'Erreur réseau', true); }
 });
 </script>
 </body>

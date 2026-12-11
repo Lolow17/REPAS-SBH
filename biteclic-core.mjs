@@ -75,7 +75,7 @@ function misePeut_(db, joueur, m) { if (m && !(calcSoldes(db)[joueur] >= m)) thr
 function perdantDe_(g) { return g.gagnant === g.j1 ? g.j2 : g.j1; }
 function detailSoldes(db) {
   var d = {};
-  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0, ajust: 0, banque: 0, vir: 0, boutique: 0, spec: 0, tournoi: 0 }; });
+  db.joueurs.forEach(function (j) { d[j] = { depart: db.config.depart, ration: 0, paris: 0, enJeu: 0, pc: 0, p4: 0, bn: 0, pfc: 0, pendu: 0, morpion: 0, roue: 0, cadeau: 0, ajust: 0, banque: 0, vir: 0, boutique: 0, spec: 0, tournoi: 0, kh: 0 }; });
   var regle = {}; db.paris.forEach(function (p) { if (p.statut === 'regle') regle[p.id] = 1; });
   db.mises.forEach(function (m) { var x = d[m.joueur]; if (!x) return; if (regle[m.pari]) x.paris -= m.montant; else x.enJeu += m.montant; });
   (db.bonus || []).forEach(function (b) { if (d[b.joueur]) d[b.joueur].ration += b.montant; });
@@ -100,6 +100,7 @@ function detailSoldes(db) {
     var g = gainsPari(p, db.mises);
     for (var j in g) if (d[j]) d[j].paris += g[j];
   });
+  khGains_(db, function (j, v) { if (d[j]) d[j].kh += v; });
   extrasDetail_(db, d);
   return d;
 }
@@ -321,6 +322,7 @@ function jxInit_(db, now) {
   db.pfc.forEach(function (g) { advanceJx_(g, now, PFC_TTL_ATTENTE, PFC_TTL_COUP); });
   db.pendu.forEach(function (g) { advanceJx_(g, now, PENDU_TTL_ATTENTE, PENDU_TTL_COUP); });
   tournoiMaj_(db);
+  khInit_(db, now);
 }
 /* ===================== Extras : banque, boutique, spectateurs, tournoi, actu, titres, semaine, bilan ===================== */
 var BOUTIQUE = [
@@ -408,6 +410,7 @@ function actu_(db) {
   (db.virements || []).forEach(function (v) { add('vi' + v.id, v.ts, v.de + ' envoie ' + v.montant + ' skegs à ' + v.a + (v.message ? ' : « ' + v.message + ' »' : ''), [v.de, v.a]); });
   (db.prets || []).forEach(function (p) { add('pr' + p.id, p.ts, p.joueur + ' emprunte ' + p.montant + ' skegs à la banque', [p.joueur]); });
   (db.tournois || []).forEach(function (t) { add('to' + t.id, t.ts, 'Nouveau tournoi : ' + t.nom + ' (' + JEU_LBL[t.jeu] + ')' + (t.prix ? ', ' + t.prix + ' skegs au vainqueur' : ''), []); if (t.gagnant) add('tw' + t.id, t.fin || t.ts, t.gagnant + ' remporte le tournoi ' + t.nom + (t.prix ? ' (+' + t.prix + ')' : ''), [t.gagnant]); });
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini' && p.podium && p.podium[0]) add('kh' + p.id, p.fin, p.podium[0].j + ' remporte le Kahoot « ' + p.titre + ' »' + (p.podium[0].prix ? ' (+' + p.podium[0].prix + ')' : ''), p.podium.map(function (x) { return x.j; })); });
   return E.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 80);
 }
 /* --- Semaine (du lundi 0 h heure de Saint-Barth) --- */
@@ -420,6 +423,7 @@ function gainsPeriode_(db, de, a) {
   (db.roue || []).forEach(function (r) { if (dans(r.ts) && r.joueur in s) s[r.joueur] += r.montant; });
   db.paris.forEach(function (p) { if (p.statut !== 'regle' || !p.regleTs || !dans(p.regleTs)) return; var g = gainsPari(p, db.mises); db.mises.forEach(function (m) { if (m.pari === p.id && m.joueur in s) s[m.joueur] -= m.montant; }); for (var j in g) if (j in s) s[j] += g[j]; });
   (db.specs || []).forEach(function (x) { var g = (db[x.jeu] || []).filter(function (y) { return y.id === x.partie; })[0]; if (g && g.statut === 'fini' && dans(g.maj) && x.joueur in s) s[x.joueur] += specRegle_(db, x); });
+  khGains_(db, function (j, v, p) { if (dans(p.fin) && j in s) s[j] += v; });
   return s;
 }
 /* --- Titres --- */
@@ -637,6 +641,7 @@ function publicState(db, now, code, moi) {
     jeux: cj, roue: cj.roue, roueJour: db.roue.filter(function (x) { return x.jour === jourSBH_(now); }).map(function (x) { return { joueur: x.joueur, jour: x.jour, idx: x.idx, montant: x.montant, ts: x.ts }; }),
     bonusMontant: cj.ration, detail: detailSoldes(db), pcGain: cj.pc.gain, bonusPris: (db.bonus || []).filter(function (b) { return b.jour === jourSBH_(now); }).map(function (b) { return b.joueur; }) };
   var ex = extrasEtat_(db, now, moi, st.soldes, st.detail); for (var k in ex) st[k] = ex[k];
+  st.kh = khVue_(db, now, moi);
   return st;
 }
 function applyAction(db, a, now) {
@@ -670,6 +675,7 @@ function applyAction(db, a, now) {
     if (!d) fail('Ce défi n\'existe plus.');
     return d;
   }
+  if (String(a.action || '').indexOf('kh_') === 0) return khAction_(db, a, now);
   if (a.action === 'secret_check') {
     if (!db.config.codeSecret) fail('Section pas encore disponible.');
     if (!acces_(db, a.code)) fail('Code incorrect.');
@@ -1123,6 +1129,175 @@ function applyAction(db, a, now) {
   }
   fail('Action inconnue.');
 }
+/* ===================== Kahoot : quiz en direct ===================== */
+var KH_PREP = 4000, KH_REP = 8000, KH_LOBBY_TTL = 45 * 60000, KH_PRIX = [300, 150, 75], KH_DUREES = [10, 20, 30, 60];
+function khInit_(db, now) {
+  db.kh = db.kh || {}; db.kh.quiz = db.kh.quiz || []; db.kh.parties = db.kh.parties || [];
+  db.kh.parties.forEach(function (p) { khAvance_(p, now); });
+}
+function khActive_(db) { return db.kh.parties.filter(function (p) { return p.statut === 'lobby' || p.statut === 'jeu'; })[0] || null; }
+function khAvance_(p, now) {
+  if (p.statut === 'lobby') { if (now - p.ts > KH_LOBBY_TTL) { p.statut = 'annule'; p.fin = p.ts + KH_LOBBY_TTL; } return; }
+  if (p.statut !== 'jeu') return;
+  for (var g = 0; g < 1000; g++) {
+    var q = p.qs[p.qi];
+    if (p.phase === 'prep') {
+      if (now < p.ph + KH_PREP) return;
+      p.phase = 'q'; p.ph += KH_PREP; p.tq[p.qi] = p.ph; continue;
+    }
+    if (p.phase === 'q') {
+      var fin = p.ph + q.d * 1000, R = p.rep[p.qi] || {}, n = 0, last = 0;
+      for (var j in R) { n++; if (R[j].ts > last) last = R[j].ts; }
+      if (p.joueurs.length && n >= p.joueurs.length) fin = Math.min(fin, last);
+      if (now < fin) return;
+      p.phase = 'rep'; p.ph = fin; continue;
+    }
+    if (p.phase === 'rep') {
+      if (now < p.ph + KH_REP) return;
+      if (p.qi < p.qs.length - 1) { p.qi++; p.phase = 'prep'; p.ph += KH_REP; continue; }
+      p.statut = 'fini'; p.fin = p.ph + KH_REP; khPodium_(p); return;
+    }
+    return;
+  }
+}
+/* Points façon Kahoot : 1000 si réponse immédiate, 500 au gong */
+function khPts_(p, qi, r) {
+  var q = p.qs[qi];
+  if (!r || r.c !== q.ok || !p.tq[qi]) return 0;
+  var t = Math.max(0, Math.min(1, (r.ts - p.tq[qi]) / (q.d * 1000)));
+  return Math.round(1000 * (1 - t / 2));
+}
+function khScores_(p) {
+  var S = {}, n = p.statut === 'fini' ? p.qs.length : (p.statut === 'jeu' ? p.qi + (p.phase === 'rep' ? 1 : 0) : 0);
+  p.joueurs.forEach(function (j) { S[j] = { j: j, s: 0, bons: 0, tps: 0, der: 0 }; });
+  for (var i = 0; i < n; i++) {
+    var R = p.rep[i] || {};
+    p.joueurs.forEach(function (j) {
+      var r = R[j], pt = khPts_(p, i, r);
+      S[j].s += pt; if (pt) S[j].bons++;
+      S[j].tps += r && p.tq[i] ? r.ts - p.tq[i] : p.qs[i].d * 1000;
+      if (i === n - 1) S[j].der = pt;
+    });
+  }
+  return Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return b.s - a.s || a.tps - b.tps; });
+}
+function khPodium_(p) {
+  p.podium = khScores_(p).filter(function (x) { return x.s > 0; }).slice(0, 3).map(function (x, i) { return { j: x.j, s: x.s, prix: (p.prix || [])[i] || 0 }; });
+}
+function khGains_(db, cb) {
+  ((db.kh && db.kh.parties) || []).forEach(function (p) { if (p.statut === 'fini') (p.podium || []).forEach(function (x) { if (x.prix) cb(x.j, x.prix, p); }); });
+}
+function khVue_(db, now, moi) {
+  khInit_(db, now);
+  var act = khActive_(db), fini = db.kh.parties.filter(function (p) { return p.statut === 'fini'; }).sort(function (a, b) { return b.fin - a.fin; });
+  var p = act || (fini[0] && now - fini[0].fin < 30 * 60000 ? fini[0] : null), c = null;
+  if (p) {
+    c = { id: p.id, titre: p.titre, statut: p.statut, joueurs: p.joueurs, n: p.qs.length, prix: p.prix, ts: p.ts, fin: p.fin || 0, podium: p.podium || [] };
+    if (p.statut === 'jeu') {
+      var q = p.qs[p.qi], R = p.rep[p.qi] || {};
+      c.qi = p.qi; c.phase = p.phase; c.ph = p.ph; c.tq = p.tq[p.qi] || 0;
+      c.fin = p.phase === 'prep' ? p.ph + KH_PREP : p.phase === 'q' ? p.ph + q.d * 1000 : p.ph + KH_REP;
+      c.q = { t: q.t, q: q.q, img: q.img || '', ch: p.phase === 'prep' ? [] : q.ch, d: q.d };
+      c.repondu = Object.keys(R).length;
+      if (moi && R[moi]) c.moi = { c: R[moi].c };
+      if (p.phase === 'rep') {
+        c.q.ok = q.ok; c.dist = q.ch.map(function (x, i) { var k = 0; for (var j in R) if (R[j].c === i) k++; return k; });
+        if (c.moi) c.moi.pts = khPts_(p, p.qi, R[moi]);
+      }
+    }
+    c.classement = khScores_(p).map(function (x) { return { j: x.j, s: x.s, bons: x.bons, der: x.der }; });
+  }
+  return {
+    partie: c, prep: KH_PREP, rep: KH_REP, prixDef: KH_PRIX, durees: KH_DUREES,
+    quiz: db.kh.quiz.map(function (q) { return { id: q.id, titre: q.titre, n: q.qs.length }; }),
+    hist: fini.slice(0, 6).map(function (x) { return { id: x.id, titre: x.titre, fin: x.fin, n: x.joueurs.length, podium: x.podium || [] }; })
+  };
+}
+function khQuizLu_(q) {
+  var fail = function (m) { throw new Error(m); };
+  var titre = String(q && q.titre || '').trim().slice(0, 60);
+  if (!titre) fail('Donne un titre au quiz.');
+  var qs = (q.qs || []).map(function (x, i) {
+    var n = 'Question ' + (i + 1) + ' : ';
+    var t = x.t === 'vf' ? 'vf' : 'qcm', txt = String(x.q || '').trim().slice(0, 200);
+    if (!txt) fail(n + 'il manque l\'énoncé.');
+    var ch = t === 'vf' ? ['Vrai', 'Faux'] : (x.ch || []).map(function (c) { return String(c || '').trim().slice(0, 80); });
+    if (t === 'qcm' && (ch.length < 2 || ch.length > 4 || ch.some(function (c) { return !c; }))) fail(n + 'il faut 2 à 4 réponses remplies.');
+    var ok = Math.floor(Number(x.ok));
+    if (!(ok >= 0 && ok < ch.length)) fail(n + 'choisis la bonne réponse.');
+    var d = Number(x.d); if (KH_DUREES.indexOf(d) < 0) d = 20;
+    var img = String(x.img || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+    return { t: t, q: txt, img: img, ch: ch, ok: ok, d: d };
+  });
+  if (!qs.length) fail('Ajoute au moins une question.');
+  if (qs.length > 50) fail('50 questions maximum.');
+  return { titre: titre, qs: qs };
+}
+function khAction_(db, a, now) {
+  var fail = function (m) { throw new Error(m); };
+  var admin = function () { if (String(a.pin || '') !== String(db.config.pin)) fail('Code admin incorrect.'); };
+  var K = db.kh, act = khActive_(db);
+  var trouve = function () { var p = K.parties.filter(function (x) { return x.id === a.id; })[0]; if (!p) fail('Cette partie n\'existe plus.'); return p; };
+  if (a.action === 'kh_quiz_save') {
+    admin(); var v = khQuizLu_(a.quiz || {});
+    var ex = a.quiz.id && K.quiz.filter(function (x) { return x.id === a.quiz.id; })[0];
+    if (ex) { ex.titre = v.titre; ex.qs = v.qs; ex.maj = now; }
+    else { if (K.quiz.length >= 60) fail('60 quiz maximum.'); K.quiz.push({ id: uid_('k'), titre: v.titre, qs: v.qs, ts: now, maj: now }); }
+    return;
+  }
+  if (a.action === 'kh_quiz_suppr') { admin(); K.quiz = K.quiz.filter(function (x) { return x.id !== a.id; }); return; }
+  if (a.action === 'kh_lancer') {
+    admin();
+    if (act) fail('Une partie est déjà en cours.');
+    var qz = K.quiz.filter(function (x) { return x.id === a.quizId; })[0];
+    if (!qz) fail('Ce quiz n\'existe plus.');
+    var prix = [0, 1, 2].map(function (i) { var v2 = Math.floor(Number((a.prix || [])[i]) || 0); if (v2 < 0 || v2 > 100000) fail('Récompense invalide.'); return v2; });
+    K.parties.push({ id: uid_('kp'), quizId: qz.id, titre: qz.titre, qs: JSON.parse(JSON.stringify(qz.qs)), prix: prix, statut: 'lobby', joueurs: [], rep: {}, tq: [], qi: 0, phase: '', ph: 0, ts: now, fin: 0, podium: [] });
+    if (K.parties.length > 60) K.parties = K.parties.slice(-50);
+    return;
+  }
+  if (a.action === 'kh_rejoindre') {
+    if (db.joueurs.indexOf(a.joueur) < 0) fail('Choisis d\'abord ton nom.');
+    var p1 = trouve();
+    if (p1.statut !== 'lobby' && p1.statut !== 'jeu') fail('Cette partie est terminée.');
+    if (p1.joueurs.indexOf(a.joueur) < 0) p1.joueurs.push(a.joueur);
+    return;
+  }
+  if (a.action === 'kh_quitter') {
+    var p5 = trouve();
+    if (p5.statut !== 'lobby') fail('La partie a déjà commencé.');
+    p5.joueurs = p5.joueurs.filter(function (j) { return j !== a.joueur; });
+    return;
+  }
+  if (a.action === 'kh_demarrer') {
+    admin(); var p2 = trouve();
+    if (p2.statut !== 'lobby') fail('Cette partie a déjà commencé.');
+    if (!p2.joueurs.length) fail('Personne n\'a encore rejoint la partie.');
+    p2.statut = 'jeu'; p2.qi = 0; p2.phase = 'prep'; p2.ph = now; p2.debut = now;
+    return;
+  }
+  if (a.action === 'kh_repondre') {
+    var p3 = trouve();
+    if (p3.joueurs.indexOf(a.joueur) < 0) fail('Rejoins la partie pour répondre.');
+    if (p3.statut === 'jeu' && p3.phase === 'prep' && p3.qi === Number(a.qi)) fail('Attends que les réponses s\'affichent.');
+    if (p3.statut !== 'jeu' || p3.phase !== 'q' || p3.qi !== Number(a.qi)) fail('Trop tard pour cette question !');
+    var R = p3.rep[p3.qi] = p3.rep[p3.qi] || {};
+    if (R[a.joueur]) fail('Tu as déjà répondu.');
+    var c = Math.floor(Number(a.c));
+    if (!(c >= 0 && c < p3.qs[p3.qi].ch.length)) fail('Réponse invalide.');
+    R[a.joueur] = { c: c, ts: now };
+    khAvance_(p3, now);
+    return;
+  }
+  if (a.action === 'kh_annuler') {
+    admin(); var p4 = trouve();
+    if (p4.statut !== 'lobby' && p4.statut !== 'jeu') fail('Cette partie est déjà terminée.');
+    p4.statut = 'annule'; p4.fin = now;
+    return;
+  }
+  if (a.action === 'kh_partie_suppr') { admin(); trouve(); K.parties = K.parties.filter(function (x) { return x.id !== a.id; }); return; }
+  fail('Action inconnue.');
+}
 /* ===== Fin de la logique commune ===== */
 
-export { applyAction, cfgJeux_, publicState };
+export { applyAction, cfgJeux_, publicState, khVue_ };
