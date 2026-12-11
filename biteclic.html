@@ -4311,7 +4311,7 @@ $('demo').hidden = !DEMO;
 function schedule(){
   clearTimeout(pollT);
   const kp = khP();
-  if (kp && kp.statut === 'jeu' && khOnPage()) { pollT = setTimeout(async () => { if (!document.hidden) await khRefresh(); schedule(); }, 1000); return; }
+  if (khActif(kp) && khOnPage()) { pollT = setTimeout(async () => { if (!document.hidden) await khRefresh(); schedule(); }, kp.statut === 'jeu' ? 1000 : 2000); return; }
   const d = myDuel(), g = myGame(), fast = khActif(kp) || (d && actif(d)) || (g && p4Actif(g)) || (myBN() && bnActif(myBN())) || ['pfc', 'pendu', 'morpion'].some(k => { const x = jxMine(k); return x && jxActif(x); });
   pollT = setTimeout(async () => { if (!document.hidden) await refresh(); schedule(); }, fast || !$('vChat').hidden ? 2000 : 6000);
 }
